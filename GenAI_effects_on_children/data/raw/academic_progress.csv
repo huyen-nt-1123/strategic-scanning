@@ -1,0 +1,27 @@
+source,query,n_items,time
+PubMed,generative artificial intelligence young children,39,2026-11-22 20:10:48
+PubMed,ChatGPT early childhood education,26,2026-11-22 20:10:51
+PubMed,conversational agent preschool children,15,2026-11-22 20:10:53
+PubMed,large language model children development,500,2026-11-22 20:11:03
+PubMed,AI toys children,27,2026-11-22 20:11:06
+PubMed,generative AI primary school pupils,2,2026-11-22 20:11:07
+arXiv,generative artificial intelligence young children,6,2026-11-22 20:11:15
+arXiv,ChatGPT early childhood education,0,2026-11-22 20:11:18
+arXiv,conversational agent preschool children,0,2026-11-22 20:11:22
+arXiv,large language model children development,27,2026-11-22 20:11:29
+arXiv,AI toys children,9,2026-11-22 20:11:35
+arXiv,generative AI primary school pupils,0,2026-11-22 20:11:39
+OpenAlex,generative artificial intelligence young children,500,2026-11-22 20:12:07
+OpenAlex,ChatGPT early childhood education,498,2026-11-22 20:12:11
+OpenAlex,conversational agent preschool children,499,2026-11-22 20:12:15
+OpenAlex,large language model children development,500,2026-11-22 20:12:21
+OpenAlex,AI toys children,500,2026-11-22 20:12:26
+OpenAlex,generative AI primary school pupils,499,2026-11-22 20:12:30
+OpenAlex,"(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot OR ""conversational agent"") AND (""young children"" OR preschool OR kindergarten OR ""early childhood"" OR toddler OR infant)",500,2026-11-22 21:29:00
+OpenAlex,"(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot) AND (""primary school"" OR ""elementary school"")",500,2026-11-22 21:29:05
+OpenAlex,"(""AI toy"" OR ""smart toy"" OR ""AI companion"" OR ""AI-powered toy"") AND (children OR child OR kids)",208,2026-11-22 21:29:07
+PubMed,"(""generative AI""[tiab] OR ""generative artificial intelligence""[tiab] OR ChatGPT[tiab] OR ""large language model*""[tiab] OR chatbot*[tiab] OR ""conversational agent*""[tiab]) AND (preschool*[tiab] OR toddler*[tiab] OR kindergarten*[tiab] OR ""early childhood""[tiab] OR ""young child*""[tiab] OR ""primary school*""[tiab] OR ""elementary school*""[tiab])",65,2026-11-22 21:29:10
+arXiv,"(all:children OR all:child OR all:kids OR all:preschool OR all:kindergarten) AND (all:""large language model"" OR all:chatbot OR all:""generative AI"" OR all:ChatGPT OR all:""conversational agent"")",137,2026-11-22 21:29:17
+OpenAlex,"(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot OR ""conversational agent"") AND (""young children"" OR preschool OR kindergarten OR ""early childhood"" OR toddler OR infant)",1111,2026-11-22 22:12:45
+OpenAlex,"(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot) AND (""primary school"" OR ""elementary school"")",1154,2026-11-22 22:12:52
+OpenAlex,"(""AI toy"" OR ""smart toy"" OR ""AI companion"" OR ""AI-powered toy"") AND (children OR child OR kids)",208,2026-11-22 22:12:53

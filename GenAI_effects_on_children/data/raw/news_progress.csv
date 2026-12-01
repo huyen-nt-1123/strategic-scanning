@@ -1,0 +1,501 @@
+query,window_start,window_end,n_items,time
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2022-11-01,2022-12-01,0,2026-11-22 20:07:46
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2022-12-01,2022-12-31,0,2026-11-22 20:07:47
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2022-12-31,2023-01-30,3,2026-11-22 20:07:48
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-01-30,2023-03-01,7,2026-11-22 20:07:50
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-03-01,2023-03-31,10,2026-11-22 20:07:51
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-03-31,2023-04-30,6,2026-11-22 20:07:52
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-04-30,2023-05-30,3,2026-11-22 20:07:54
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-05-30,2023-06-29,8,2026-11-22 20:07:55
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-06-29,2023-07-29,4,2026-11-22 20:07:56
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-07-29,2023-08-28,5,2026-11-22 20:07:58
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-08-28,2023-09-27,9,2026-11-22 20:07:59
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-09-27,2023-10-27,6,2026-11-22 20:08:00
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-10-27,2023-11-26,6,2026-11-22 20:08:02
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-11-26,2023-12-26,5,2026-11-22 20:08:03
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2023-12-26,2024-01-25,9,2026-11-22 20:08:04
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-01-25,2024-02-24,9,2026-11-22 20:08:06
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-02-24,2024-03-25,5,2026-11-22 20:08:07
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-03-25,2024-04-24,4,2026-11-22 20:08:08
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-04-24,2024-05-24,8,2026-11-22 20:08:10
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-05-24,2024-06-23,5,2026-11-22 20:08:11
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-06-23,2024-07-23,7,2026-11-22 20:08:12
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-07-23,2024-08-22,10,2026-11-22 20:08:14
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-08-22,2024-09-21,2,2026-11-22 20:08:15
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-09-21,2024-10-21,6,2026-11-22 20:08:16
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-10-21,2024-11-20,7,2026-11-22 20:08:18
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-11-20,2024-12-20,8,2026-11-22 20:08:19
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2024-12-20,2025-01-19,4,2026-11-22 20:08:20
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-01-19,2025-02-18,8,2026-11-22 20:08:22
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-02-18,2025-03-20,6,2026-11-22 20:08:23
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-03-20,2025-04-19,10,2026-11-22 20:08:24
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-04-19,2025-05-19,10,2026-11-22 20:08:26
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-05-19,2025-06-18,10,2026-11-22 20:08:27
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-06-18,2025-07-18,8,2026-11-22 20:08:28
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-07-18,2025-08-17,10,2026-11-22 20:08:30
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-08-17,2025-09-16,5,2026-11-22 20:08:31
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-09-16,2025-10-16,9,2026-11-22 20:08:33
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-10-16,2025-11-15,10,2026-11-22 20:08:34
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-11-15,2025-12-15,10,2026-11-22 20:08:35
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2025-12-15,2026-01-14,8,2026-11-22 20:08:37
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-01-14,2026-02-13,9,2026-11-22 20:08:38
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-02-13,2026-03-15,7,2026-11-22 20:08:39
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-03-15,2026-04-14,6,2026-11-22 20:08:40
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-04-14,2026-05-14,8,2026-11-22 20:08:42
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-05-14,2026-06-13,9,2026-11-22 20:08:43
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-06-13,2026-07-13,7,2026-11-22 20:08:45
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-07-13,2026-08-12,8,2026-11-22 20:08:46
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-08-12,2026-09-11,9,2026-11-22 20:08:47
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-09-11,2026-10-11,4,2026-11-22 20:08:49
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-10-11,2026-11-10,10,2026-11-22 20:08:50
+"(""generative AI"" OR ChatGPT OR ""AI chatbot"") (toddler OR toddlers OR preschool OR kindergarten OR ""young children"")",2026-11-10,2026-11-22,38,2026-11-22 20:08:51
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2022-11-01,2022-12-01,6,2026-11-22 20:08:53
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2022-12-01,2022-12-31,0,2026-11-22 20:08:56
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2022-12-31,2023-01-30,6,2026-11-22 20:08:58
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-01-30,2023-03-01,7,2026-11-22 20:08:59
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-03-01,2023-03-31,14,2026-11-22 20:09:00
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-03-31,2023-04-30,3,2026-11-22 20:09:02
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-04-30,2023-05-30,4,2026-11-22 20:09:03
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-05-30,2023-06-29,8,2026-11-22 20:09:04
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-06-29,2023-07-29,5,2026-11-22 20:09:06
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-07-29,2023-08-28,5,2026-11-22 20:09:07
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-08-28,2023-09-27,4,2026-11-22 20:09:08
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-09-27,2023-10-27,10,2026-11-22 20:09:10
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-10-27,2023-11-26,8,2026-11-22 20:09:11
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-11-26,2023-12-26,9,2026-11-22 20:09:12
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2023-12-26,2024-01-25,9,2026-11-22 20:09:14
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-01-25,2024-02-24,5,2026-11-22 20:09:15
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-02-24,2024-03-25,10,2026-11-22 20:09:16
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-03-25,2024-04-24,3,2026-11-22 20:09:17
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-04-24,2024-05-24,9,2026-11-22 20:09:19
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-05-24,2024-06-23,4,2026-11-22 20:09:20
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-06-23,2024-07-23,5,2026-11-22 20:09:21
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-07-23,2024-08-22,10,2026-11-22 20:09:23
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-08-22,2024-09-21,5,2026-11-22 20:09:24
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-09-21,2024-10-21,9,2026-11-22 20:09:25
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-10-21,2024-11-20,10,2026-11-22 20:09:27
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-11-20,2024-12-20,10,2026-11-22 20:09:28
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2024-12-20,2025-01-19,10,2026-11-22 20:09:29
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-01-19,2025-02-18,9,2026-11-22 20:09:31
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-02-18,2025-03-20,10,2026-11-22 20:09:32
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-03-20,2025-04-19,8,2026-11-22 20:09:33
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-04-19,2025-05-19,41,2026-11-22 20:09:35
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-05-19,2025-06-18,41,2026-11-22 20:09:36
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-06-18,2025-07-18,13,2026-11-22 20:09:38
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-07-18,2025-08-17,13,2026-11-22 20:09:39
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-08-17,2025-09-16,11,2026-11-22 20:09:40
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-09-16,2025-10-16,10,2026-11-22 20:09:42
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-10-16,2025-11-15,13,2026-11-22 20:09:43
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-11-15,2025-12-15,22,2026-11-22 20:09:44
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2025-12-15,2026-01-14,12,2026-11-22 20:09:46
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-01-14,2026-02-13,33,2026-11-22 20:09:47
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-02-13,2026-03-15,36,2026-11-22 20:09:49
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-03-15,2026-04-14,11,2026-11-22 20:09:50
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-04-14,2026-05-14,12,2026-11-22 20:09:51
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-05-14,2026-06-13,16,2026-11-22 20:09:53
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-06-13,2026-07-13,9,2026-11-22 20:09:54
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-07-13,2026-08-12,12,2026-11-22 20:09:55
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-08-12,2026-09-11,14,2026-11-22 20:09:57
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-09-11,2026-10-11,15,2026-11-22 20:09:58
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-10-11,2026-11-10,22,2026-11-22 20:09:59
+"(""AI toy"" OR ""AI toys"" OR ""AI companion"" OR ""AI companions"") (kids OR children OR child)",2026-11-10,2026-11-22,33,2026-11-22 20:10:01
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2022-11-01,2022-12-01,25,2026-11-22 20:10:02
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2022-12-01,2022-12-31,4,2026-11-22 20:10:04
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2022-12-31,2023-01-30,4,2026-11-22 20:10:05
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-01-30,2023-03-01,8,2026-11-22 20:10:06
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-03-01,2023-03-31,26,2026-11-22 20:10:08
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-03-31,2023-04-30,2,2026-11-22 20:10:09
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-04-30,2023-05-30,7,2026-11-22 20:10:10
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-05-30,2023-06-29,9,2026-11-22 20:10:12
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-06-29,2023-07-29,2,2026-11-22 20:10:13
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-07-29,2023-08-28,1,2026-11-22 20:10:14
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-08-28,2023-09-27,5,2026-11-22 20:10:16
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-09-27,2023-10-27,6,2026-11-22 20:10:17
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-10-27,2023-11-26,5,2026-11-22 20:10:18
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-11-26,2023-12-26,44,2026-11-22 20:10:20
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2023-12-26,2024-01-25,10,2026-11-22 20:10:21
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-01-25,2024-02-24,8,2026-11-22 20:10:22
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-02-24,2024-03-25,7,2026-11-22 20:10:24
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-03-25,2024-04-24,9,2026-11-22 20:10:25
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-04-24,2024-05-24,10,2026-11-22 20:10:26
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-05-24,2024-06-23,7,2026-11-22 20:10:28
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-06-23,2024-07-23,10,2026-11-22 20:10:29
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-07-23,2024-08-22,10,2026-11-22 20:10:30
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-08-22,2024-09-21,9,2026-11-22 20:10:32
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-09-21,2024-10-21,10,2026-11-22 20:10:33
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-10-21,2024-11-20,6,2026-11-22 20:10:34
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-11-20,2024-12-20,8,2026-11-22 20:10:36
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2024-12-20,2025-01-19,5,2026-11-22 20:10:37
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-01-19,2025-02-18,9,2026-11-22 20:10:38
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-02-18,2025-03-20,7,2026-11-22 20:10:40
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-03-20,2025-04-19,43,2026-11-22 20:10:41
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-04-19,2025-05-19,9,2026-11-22 20:10:43
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-05-19,2025-06-18,10,2026-11-22 20:10:44
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-06-18,2025-07-18,9,2026-11-22 20:10:45
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-07-18,2025-08-17,7,2026-11-22 20:10:47
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-08-17,2025-09-16,6,2026-11-22 20:10:48
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-09-16,2025-10-16,10,2026-11-22 20:10:49
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-10-16,2025-11-15,8,2026-11-22 20:10:51
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-11-15,2025-12-15,9,2026-11-22 20:10:52
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2025-12-15,2026-01-14,8,2026-11-22 20:10:53
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-01-14,2026-02-13,9,2026-11-22 20:10:55
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-02-13,2026-03-15,13,2026-11-22 20:10:56
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-03-15,2026-04-14,9,2026-11-22 20:10:57
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-04-14,2026-05-14,10,2026-11-22 20:10:59
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-05-14,2026-06-13,9,2026-11-22 20:11:00
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-06-13,2026-07-13,12,2026-11-22 20:11:07
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-07-13,2026-08-12,10,2026-11-22 20:11:08
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-08-12,2026-09-11,13,2026-11-22 20:11:09
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-09-11,2026-10-11,8,2026-11-22 20:11:11
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-10-11,2026-11-10,25,2026-11-22 20:11:12
+"(AI OR ChatGPT OR chatbot) (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"")",2026-11-10,2026-11-22,27,2026-11-22 20:11:13
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2022-11-01,2022-12-01,5,2026-11-22 20:11:15
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2022-12-01,2022-12-31,3,2026-11-22 20:11:16
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2022-12-31,2023-01-30,3,2026-11-22 20:11:17
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-01-30,2023-03-01,9,2026-11-22 20:11:19
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-03-01,2023-03-31,10,2026-11-22 20:11:20
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-03-31,2023-04-30,5,2026-11-22 20:11:21
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-04-30,2023-05-30,3,2026-11-22 20:11:23
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-05-30,2023-06-29,9,2026-11-22 20:11:24
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-06-29,2023-07-29,7,2026-11-22 20:11:25
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-07-29,2023-08-28,14,2026-11-22 20:11:27
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-08-28,2023-09-27,10,2026-11-22 20:11:28
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-09-27,2023-10-27,9,2026-11-22 20:11:29
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-10-27,2023-11-26,10,2026-11-22 20:11:31
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-11-26,2023-12-26,10,2026-11-22 20:11:32
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2023-12-26,2024-01-25,9,2026-11-22 20:11:33
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-01-25,2024-02-24,9,2026-11-22 20:11:35
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-02-24,2024-03-25,9,2026-11-22 20:11:36
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-03-25,2024-04-24,10,2026-11-22 20:11:37
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-04-24,2024-05-24,9,2026-11-22 20:11:39
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-05-24,2024-06-23,10,2026-11-22 20:11:40
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-06-23,2024-07-23,10,2026-11-22 20:11:41
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-07-23,2024-08-22,10,2026-11-22 20:11:43
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-08-22,2024-09-21,10,2026-11-22 20:11:44
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-09-21,2024-10-21,10,2026-11-22 20:11:45
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-10-21,2024-11-20,10,2026-11-22 20:11:47
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-11-20,2024-12-20,38,2026-11-22 20:11:48
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2024-12-20,2025-01-19,10,2026-11-22 20:11:49
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-01-19,2025-02-18,10,2026-11-22 20:11:51
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-02-18,2025-03-20,9,2026-11-22 20:11:52
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-03-20,2025-04-19,10,2026-11-22 20:11:53
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-04-19,2025-05-19,9,2026-11-22 20:11:55
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-05-19,2025-06-18,9,2026-11-22 20:11:56
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-06-18,2025-07-18,13,2026-11-22 20:11:57
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-07-18,2025-08-17,10,2026-11-22 20:11:59
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-08-17,2025-09-16,9,2026-11-22 20:12:00
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-09-16,2025-10-16,10,2026-11-22 20:12:01
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-10-16,2025-11-15,23,2026-11-22 20:12:03
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-11-15,2025-12-15,10,2026-11-22 20:12:04
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2025-12-15,2026-01-14,10,2026-11-22 20:12:06
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-01-14,2026-02-13,11,2026-11-22 20:12:07
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-02-13,2026-03-15,6,2026-11-22 20:12:08
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-03-15,2026-04-14,13,2026-11-22 20:12:10
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-04-14,2026-05-14,12,2026-11-22 20:12:11
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-05-14,2026-06-13,12,2026-11-22 20:12:12
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-06-13,2026-07-13,13,2026-11-22 20:12:14
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-07-13,2026-08-12,10,2026-11-22 20:12:15
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-08-12,2026-09-11,47,2026-11-22 20:12:16
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-09-11,2026-10-11,10,2026-11-22 20:12:18
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-10-11,2026-11-10,11,2026-11-22 20:12:19
+"""Gen Alpha"" (AI OR ChatGPT OR chatbot)",2026-11-10,2026-11-22,21,2026-11-22 20:12:21
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2022-11-01,2022-12-01,10,2026-11-22 20:12:22
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2022-12-01,2022-12-31,5,2026-11-22 20:12:23
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2022-12-31,2023-01-30,9,2026-11-22 20:12:25
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-01-30,2023-03-01,17,2026-11-22 20:12:26
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-03-01,2023-03-31,9,2026-11-22 20:12:27
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-03-31,2023-04-30,31,2026-11-22 20:12:29
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-04-30,2023-05-30,6,2026-11-22 20:12:30
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-05-30,2023-06-29,10,2026-11-22 20:12:32
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-06-29,2023-07-29,10,2026-11-22 20:12:33
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-07-29,2023-08-28,35,2026-11-22 20:12:35
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-08-28,2023-09-27,6,2026-11-22 20:12:36
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-09-27,2023-10-27,10,2026-11-22 20:12:37
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-10-27,2023-11-26,7,2026-11-22 20:12:39
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-11-26,2023-12-26,9,2026-11-22 20:12:40
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2023-12-26,2024-01-25,9,2026-11-22 20:12:42
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-01-25,2024-02-24,24,2026-11-22 20:12:43
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-02-24,2024-03-25,10,2026-11-22 20:12:44
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-03-25,2024-04-24,10,2026-11-22 20:12:46
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-04-24,2024-05-24,10,2026-11-22 20:12:47
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-05-24,2024-06-23,10,2026-11-22 20:12:48
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-06-23,2024-07-23,10,2026-11-22 20:12:50
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-07-23,2024-08-22,9,2026-11-22 20:12:51
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-08-22,2024-09-21,10,2026-11-22 20:12:53
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-09-21,2024-10-21,9,2026-11-22 20:12:54
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-10-21,2024-11-20,8,2026-11-22 20:12:55
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-11-20,2024-12-20,10,2026-11-22 20:12:57
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2024-12-20,2025-01-19,10,2026-11-22 20:12:58
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-01-19,2025-02-18,10,2026-11-22 20:13:00
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-02-18,2025-03-20,10,2026-11-22 20:13:01
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-03-20,2025-04-19,10,2026-11-22 20:13:02
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-04-19,2025-05-19,10,2026-11-22 20:13:04
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-05-19,2025-06-18,10,2026-11-22 20:13:05
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-06-18,2025-07-18,10,2026-11-22 20:13:06
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-07-18,2025-08-17,10,2026-11-22 20:13:08
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-08-17,2025-09-16,10,2026-11-22 20:13:09
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-09-16,2025-10-16,10,2026-11-22 20:13:10
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-10-16,2025-11-15,10,2026-11-22 20:13:12
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-11-15,2025-12-15,10,2026-11-22 20:13:13
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2025-12-15,2026-01-14,8,2026-11-22 20:13:14
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-01-14,2026-02-13,10,2026-11-22 20:13:16
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-02-13,2026-03-15,49,2026-11-22 20:13:17
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-03-15,2026-04-14,9,2026-11-22 20:13:19
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-04-14,2026-05-14,9,2026-11-22 20:13:20
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-05-14,2026-06-13,9,2026-11-22 20:13:21
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-06-13,2026-07-13,9,2026-11-22 20:13:23
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-07-13,2026-08-12,9,2026-11-22 20:13:24
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-08-12,2026-09-11,9,2026-11-22 20:13:26
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-09-11,2026-10-11,10,2026-11-22 20:13:27
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-10-11,2026-11-10,21,2026-11-22 20:13:28
+"(AI OR ChatGPT OR chatbot) (parents OR parenting) (toddler OR preschooler OR ""young child"" OR ""little kids"")",2026-11-10,2026-11-22,26,2026-11-22 20:13:30
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2022-11-01,2022-12-01,2,2026-11-22 21:28:54
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2022-12-01,2022-12-31,5,2026-11-22 21:28:56
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2022-12-31,2023-01-30,8,2026-11-22 21:28:57
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-01-30,2023-03-01,6,2026-11-22 21:28:58
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-03-01,2023-03-31,9,2026-11-22 21:29:00
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-03-31,2023-04-30,10,2026-11-22 21:29:01
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-04-30,2023-05-30,10,2026-11-22 21:29:02
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-05-30,2023-06-29,9,2026-11-22 21:29:04
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-06-29,2023-07-29,8,2026-11-22 21:29:05
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-07-29,2023-08-28,9,2026-11-22 21:29:07
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-08-28,2023-09-27,6,2026-11-22 21:29:08
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-09-27,2023-10-27,9,2026-11-22 21:29:09
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-10-27,2023-11-26,8,2026-11-22 21:29:11
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-11-26,2023-12-26,6,2026-11-22 21:29:12
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2023-12-26,2024-01-25,7,2026-11-22 21:29:13
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-01-25,2024-02-24,10,2026-11-22 21:29:15
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-02-24,2024-03-25,10,2026-11-22 21:29:16
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-03-25,2024-04-24,8,2026-11-22 21:29:17
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-04-24,2024-05-24,10,2026-11-22 21:29:19
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-05-24,2024-06-23,7,2026-11-22 21:29:20
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-06-23,2024-07-23,9,2026-11-22 21:29:21
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-07-23,2024-08-22,10,2026-11-22 21:29:23
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-08-22,2024-09-21,9,2026-11-22 21:29:24
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-09-21,2024-10-21,8,2026-11-22 21:29:26
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-10-21,2024-11-20,6,2026-11-22 21:29:27
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-11-20,2024-12-20,9,2026-11-22 21:29:28
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2024-12-20,2025-01-19,7,2026-11-22 21:29:30
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-01-19,2025-02-18,10,2026-11-22 21:29:31
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-02-18,2025-03-20,10,2026-11-22 21:29:33
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-03-20,2025-04-19,10,2026-11-22 21:29:34
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-04-19,2025-05-19,13,2026-11-22 21:29:35
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-05-19,2025-06-18,9,2026-11-22 21:29:37
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-06-18,2025-07-18,8,2026-11-22 21:29:38
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-07-18,2025-08-17,10,2026-11-22 21:29:39
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-08-17,2025-09-16,10,2026-11-22 21:29:41
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-09-16,2025-10-16,9,2026-11-22 21:29:42
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-10-16,2025-11-15,9,2026-11-22 21:29:44
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-11-15,2025-12-15,10,2026-11-22 21:29:45
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2025-12-15,2026-01-14,10,2026-11-22 21:29:46
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-01-14,2026-02-13,9,2026-11-22 21:29:48
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-02-13,2026-03-15,11,2026-11-22 21:29:49
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-03-15,2026-04-14,10,2026-11-22 21:29:50
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-04-14,2026-05-14,48,2026-11-22 21:29:52
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-05-14,2026-06-13,10,2026-11-22 21:29:53
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-06-13,2026-07-13,8,2026-11-22 21:29:55
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-07-13,2026-08-12,11,2026-11-22 21:29:56
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-08-12,2026-09-11,11,2026-11-22 21:29:57
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-09-11,2026-10-11,8,2026-11-22 21:29:59
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-10-11,2026-11-10,18,2026-11-22 21:30:00
+"intitle:AI (toddler OR toddlers OR preschool OR preschoolers OR kindergarten OR ""young children"")",2026-11-10,2026-11-22,38,2026-11-22 21:30:02
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2022-11-01,2022-12-01,4,2026-11-22 21:30:03
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2022-12-01,2022-12-31,6,2026-11-22 21:30:04
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2022-12-31,2023-01-30,10,2026-11-22 21:30:06
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-01-30,2023-03-01,9,2026-11-22 21:30:07
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-03-01,2023-03-31,9,2026-11-22 21:30:08
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-03-31,2023-04-30,8,2026-11-22 21:30:10
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-04-30,2023-05-30,5,2026-11-22 21:30:11
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-05-30,2023-06-29,10,2026-11-22 21:30:12
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-06-29,2023-07-29,10,2026-11-22 21:30:14
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-07-29,2023-08-28,9,2026-11-22 21:30:15
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-08-28,2023-09-27,10,2026-11-22 21:30:17
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-09-27,2023-10-27,8,2026-11-22 21:30:18
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-10-27,2023-11-26,9,2026-11-22 21:30:19
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-11-26,2023-12-26,14,2026-11-22 21:30:21
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2023-12-26,2024-01-25,7,2026-11-22 21:30:22
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-01-25,2024-02-24,8,2026-11-22 21:30:23
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-02-24,2024-03-25,25,2026-11-22 21:30:25
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-03-25,2024-04-24,9,2026-11-22 21:30:26
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-04-24,2024-05-24,8,2026-11-22 21:30:28
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-05-24,2024-06-23,10,2026-11-22 21:30:29
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-06-23,2024-07-23,10,2026-11-22 21:30:30
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-07-23,2024-08-22,9,2026-11-22 21:30:32
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-08-22,2024-09-21,8,2026-11-22 21:30:33
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-09-21,2024-10-21,30,2026-11-22 21:30:35
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-10-21,2024-11-20,9,2026-11-22 21:30:36
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-11-20,2024-12-20,11,2026-11-22 21:30:37
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2024-12-20,2025-01-19,8,2026-11-22 21:30:39
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-01-19,2025-02-18,33,2026-11-22 21:30:40
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-02-18,2025-03-20,9,2026-11-22 21:30:42
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-03-20,2025-04-19,10,2026-11-22 21:30:43
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-04-19,2025-05-19,13,2026-11-22 21:30:44
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-05-19,2025-06-18,10,2026-11-22 21:30:46
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-06-18,2025-07-18,22,2026-11-22 21:30:47
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-07-18,2025-08-17,19,2026-11-22 21:30:49
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-08-17,2025-09-16,15,2026-11-22 21:30:50
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-09-16,2025-10-16,7,2026-11-22 21:30:51
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-10-16,2025-11-15,20,2026-11-22 21:30:58
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-11-15,2025-12-15,25,2026-11-22 21:31:00
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2025-12-15,2026-01-14,15,2026-11-22 21:31:01
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-01-14,2026-02-13,34,2026-11-22 21:31:02
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-02-13,2026-03-15,23,2026-11-22 21:31:04
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-03-15,2026-04-14,12,2026-11-22 21:31:05
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-04-14,2026-05-14,16,2026-11-22 21:31:22
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-05-14,2026-06-13,21,2026-11-22 21:31:24
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-06-13,2026-07-13,43,2026-11-22 21:31:25
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-07-13,2026-08-12,14,2026-11-22 21:31:27
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-08-12,2026-09-11,27,2026-11-22 21:31:28
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-09-11,2026-10-11,18,2026-11-22 21:31:30
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-10-11,2026-11-10,84,2026-11-22 21:31:31
+intitle:AI (toy OR toys OR companion OR companions) (kids OR children OR child),2026-11-10,2026-11-22,43,2026-11-22 21:31:33
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2022-11-01,2022-12-01,1,2026-11-22 21:31:34
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2022-12-01,2022-12-31,3,2026-11-22 21:31:36
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2022-12-31,2023-01-30,5,2026-11-22 21:31:37
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-01-30,2023-03-01,10,2026-11-22 21:31:39
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-03-01,2023-03-31,5,2026-11-22 21:31:40
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-03-31,2023-04-30,5,2026-11-22 21:31:41
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-04-30,2023-05-30,8,2026-11-22 21:31:43
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-05-30,2023-06-29,3,2026-11-22 21:31:44
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-06-29,2023-07-29,3,2026-11-22 21:31:45
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-07-29,2023-08-28,4,2026-11-22 21:31:47
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-08-28,2023-09-27,9,2026-11-22 21:31:48
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-09-27,2023-10-27,5,2026-11-22 21:31:50
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-10-27,2023-11-26,10,2026-11-22 21:31:51
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-11-26,2023-12-26,8,2026-11-22 21:31:52
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2023-12-26,2024-01-25,9,2026-11-22 21:31:54
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-01-25,2024-02-24,10,2026-11-22 21:31:55
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-02-24,2024-03-25,10,2026-11-22 21:31:56
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-03-25,2024-04-24,10,2026-11-22 21:31:58
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-04-24,2024-05-24,8,2026-11-22 21:31:59
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-05-24,2024-06-23,7,2026-11-22 21:32:01
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-06-23,2024-07-23,10,2026-11-22 21:32:02
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-07-23,2024-08-22,10,2026-11-22 21:32:03
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-08-22,2024-09-21,10,2026-11-22 21:32:05
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-09-21,2024-10-21,7,2026-11-22 21:32:06
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-10-21,2024-11-20,10,2026-11-22 21:32:07
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-11-20,2024-12-20,10,2026-11-22 21:32:09
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2024-12-20,2025-01-19,9,2026-11-22 21:32:10
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-01-19,2025-02-18,10,2026-11-22 21:32:12
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-02-18,2025-03-20,12,2026-11-22 21:32:13
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-03-20,2025-04-19,10,2026-11-22 21:32:14
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-04-19,2025-05-19,12,2026-11-22 21:32:16
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-05-19,2025-06-18,10,2026-11-22 21:32:17
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-06-18,2025-07-18,7,2026-11-22 21:32:19
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-07-18,2025-08-17,10,2026-11-22 21:32:20
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-08-17,2025-09-16,10,2026-11-22 21:32:21
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-09-16,2025-10-16,10,2026-11-22 21:32:23
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-10-16,2025-11-15,9,2026-11-22 21:32:24
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-11-15,2025-12-15,10,2026-11-22 21:32:25
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2025-12-15,2026-01-14,9,2026-11-22 21:32:27
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-01-14,2026-02-13,28,2026-11-22 21:32:28
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-02-13,2026-03-15,13,2026-11-22 21:32:30
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-03-15,2026-04-14,10,2026-11-22 21:32:31
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-04-14,2026-05-14,10,2026-11-22 21:32:33
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-05-14,2026-06-13,12,2026-11-22 21:32:34
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-06-13,2026-07-13,11,2026-11-22 21:32:35
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-07-13,2026-08-12,12,2026-11-22 21:32:37
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-08-12,2026-09-11,13,2026-11-22 21:32:38
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-09-11,2026-10-11,9,2026-11-22 21:32:40
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-10-11,2026-11-10,23,2026-11-22 21:32:41
+"intitle:AI (""early childhood"" OR ""early years"" OR ""primary school"" OR ""elementary school"" OR kindergarten)",2026-11-10,2026-11-22,29,2026-11-22 21:32:43
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2022-11-01,2022-12-01,0,2026-11-22 21:32:44
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2022-12-01,2022-12-31,0,2026-11-22 21:32:45
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2022-12-31,2023-01-30,0,2026-11-22 21:32:46
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-01-30,2023-03-01,1,2026-11-22 21:32:48
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-03-01,2023-03-31,0,2026-11-22 21:32:49
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-03-31,2023-04-30,0,2026-11-22 21:32:50
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-04-30,2023-05-30,1,2026-11-22 21:32:52
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-05-30,2023-06-29,1,2026-11-22 21:32:53
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-06-29,2023-07-29,1,2026-11-22 21:32:54
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-07-29,2023-08-28,1,2026-11-22 21:32:55
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-08-28,2023-09-27,1,2026-11-22 21:32:57
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-09-27,2023-10-27,0,2026-11-22 21:32:58
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-10-27,2023-11-26,1,2026-11-22 21:32:59
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-11-26,2023-12-26,1,2026-11-22 21:33:01
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2023-12-26,2024-01-25,0,2026-11-22 21:33:02
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-01-25,2024-02-24,2,2026-11-22 21:33:03
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-02-24,2024-03-25,2,2026-11-22 21:33:05
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-03-25,2024-04-24,0,2026-11-22 21:33:06
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-04-24,2024-05-24,1,2026-11-22 21:33:07
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-05-24,2024-06-23,3,2026-11-22 21:33:08
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-06-23,2024-07-23,1,2026-11-22 21:33:10
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-07-23,2024-08-22,1,2026-11-22 21:33:11
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-08-22,2024-09-21,3,2026-11-22 21:33:12
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-09-21,2024-10-21,4,2026-11-22 21:33:14
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-10-21,2024-11-20,2,2026-11-22 21:33:15
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-11-20,2024-12-20,2,2026-11-22 21:33:16
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2024-12-20,2025-01-19,10,2026-11-22 21:33:18
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-01-19,2025-02-18,2,2026-11-22 21:33:19
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-02-18,2025-03-20,3,2026-11-22 21:33:20
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-03-20,2025-04-19,4,2026-11-22 21:33:22
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-04-19,2025-05-19,5,2026-11-22 21:33:23
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-05-19,2025-06-18,7,2026-11-22 21:33:24
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-06-18,2025-07-18,10,2026-11-22 21:33:26
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-07-18,2025-08-17,5,2026-11-22 21:33:27
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-08-17,2025-09-16,9,2026-11-22 21:33:28
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-09-16,2025-10-16,10,2026-11-22 21:33:30
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-10-16,2025-11-15,10,2026-11-22 21:33:31
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-11-15,2025-12-15,6,2026-11-22 21:33:32
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2025-12-15,2026-01-14,9,2026-11-22 21:33:34
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-01-14,2026-02-13,7,2026-11-22 21:33:35
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-02-13,2026-03-15,8,2026-11-22 21:33:36
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-03-15,2026-04-14,10,2026-11-22 21:33:38
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-04-14,2026-05-14,8,2026-11-22 21:33:39
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-05-14,2026-06-13,9,2026-11-22 21:33:40
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-06-13,2026-07-13,7,2026-11-22 21:33:42
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-07-13,2026-08-12,6,2026-11-22 21:33:43
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-08-12,2026-09-11,10,2026-11-22 21:33:44
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-09-11,2026-10-11,10,2026-11-22 21:33:46
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-10-11,2026-11-10,8,2026-11-22 21:33:47
+"intitle:AI (""Gen Alpha"" OR ""Generation Alpha"")",2026-11-10,2026-11-22,7,2026-11-22 21:33:48
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2022-11-01,2022-12-01,2,2026-11-22 21:33:50
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2022-12-01,2022-12-31,0,2026-11-22 21:33:51
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2022-12-31,2023-01-30,0,2026-11-22 21:33:52
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-01-30,2023-03-01,2,2026-11-22 21:33:54
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-03-01,2023-03-31,3,2026-11-22 21:33:55
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-03-31,2023-04-30,4,2026-11-22 21:33:57
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-04-30,2023-05-30,3,2026-11-22 21:33:58
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-05-30,2023-06-29,0,2026-11-22 21:33:59
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-06-29,2023-07-29,2,2026-11-22 21:34:00
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-07-29,2023-08-28,2,2026-11-22 21:34:02
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-08-28,2023-09-27,0,2026-11-22 21:34:03
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-09-27,2023-10-27,4,2026-11-22 21:34:04
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-10-27,2023-11-26,2,2026-11-22 21:34:06
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-11-26,2023-12-26,3,2026-11-22 21:34:07
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2023-12-26,2024-01-25,4,2026-11-22 21:34:09
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-01-25,2024-02-24,2,2026-11-22 21:34:10
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-02-24,2024-03-25,6,2026-11-22 21:34:11
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-03-25,2024-04-24,4,2026-11-22 21:34:13
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-04-24,2024-05-24,3,2026-11-22 21:34:14
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-05-24,2024-06-23,0,2026-11-22 21:34:15
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-06-23,2024-07-23,4,2026-11-22 21:34:17
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-07-23,2024-08-22,7,2026-11-22 21:34:18
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-08-22,2024-09-21,6,2026-11-22 21:34:20
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-09-21,2024-10-21,5,2026-11-22 21:34:21
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-10-21,2024-11-20,4,2026-11-22 21:34:23
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-11-20,2024-12-20,9,2026-11-22 21:34:24
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2024-12-20,2025-01-19,6,2026-11-22 21:34:25
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-01-19,2025-02-18,7,2026-11-22 21:34:27
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-02-18,2025-03-20,7,2026-11-22 21:34:28
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-03-20,2025-04-19,6,2026-11-22 21:34:30
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-04-19,2025-05-19,5,2026-11-22 21:34:31
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-05-19,2025-06-18,3,2026-11-22 21:34:32
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-06-18,2025-07-18,9,2026-11-22 21:34:34
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-07-18,2025-08-17,8,2026-11-22 21:34:35
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-08-17,2025-09-16,10,2026-11-22 21:34:36
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-09-16,2025-10-16,9,2026-11-22 21:34:38
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-10-16,2025-11-15,9,2026-11-22 21:34:39
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-11-15,2025-12-15,11,2026-11-22 21:34:41
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2025-12-15,2026-01-14,5,2026-11-22 21:34:42
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-01-14,2026-02-13,13,2026-11-22 21:34:44
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-02-13,2026-03-15,7,2026-11-22 21:34:45
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-03-15,2026-04-14,9,2026-11-22 21:34:47
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-04-14,2026-05-14,7,2026-11-22 21:34:48
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-05-14,2026-06-13,10,2026-11-22 21:34:49
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-06-13,2026-07-13,16,2026-11-22 21:34:51
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-07-13,2026-08-12,9,2026-11-22 21:34:52
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-08-12,2026-09-11,9,2026-11-22 21:34:54
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-09-11,2026-10-11,6,2026-11-22 21:34:55
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-10-11,2026-11-10,9,2026-11-22 21:34:57
+"intitle:AI (parents OR parenting) (toddler OR toddlers OR preschooler OR ""young child"" OR ""young children"" OR ""little kids"")",2026-11-10,2026-11-22,18,2026-11-22 21:34:58

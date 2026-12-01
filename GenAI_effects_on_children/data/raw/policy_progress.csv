@@ -1,0 +1,416 @@
+query,sites,window_start,window_end,n_items,time
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2022-11-01,2023-01-30,27,2026-11-22 20:08:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-01-30,2023-04-30,34,2026-11-22 20:08:30
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-04-30,2023-07-29,39,2026-11-22 20:08:31
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-07-29,2023-10-27,39,2026-11-22 20:08:33
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-10-27,2024-01-25,40,2026-11-22 20:08:34
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-01-25,2024-04-24,100,2026-11-22 20:08:35
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-04-24,2024-07-23,47,2026-11-22 20:08:37
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-07-23,2024-10-21,30,2026-11-22 20:08:38
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-10-21,2025-01-19,29,2026-11-22 20:08:40
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-01-19,2025-04-19,51,2026-11-22 20:08:41
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-04-19,2025-07-18,30,2026-11-22 20:08:42
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-07-18,2025-10-16,100,2026-11-22 20:08:44
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-10-16,2026-01-14,20,2026-11-22 20:08:45
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-01-14,2026-04-14,34,2026-11-22 20:08:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-04-14,2026-07-13,38,2026-11-22 20:08:48
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-07-13,2026-10-11,38,2026-11-22 20:08:49
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-10-11,2027-01-09,53,2026-11-22 20:08:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2022-11-01,2023-01-30,35,2026-11-22 20:08:52
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-01-30,2023-04-30,43,2026-11-22 20:08:55
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-04-30,2023-07-29,100,2026-11-22 20:08:57
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-07-29,2023-10-27,38,2026-11-22 20:08:58
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-10-27,2024-01-25,39,2026-11-22 20:09:00
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-01-25,2024-04-24,36,2026-11-22 20:09:01
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-04-24,2024-07-23,42,2026-11-22 20:09:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-07-23,2024-10-21,45,2026-11-22 20:09:04
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-10-21,2025-01-19,37,2026-11-22 20:09:05
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-01-19,2025-04-19,49,2026-11-22 20:09:06
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-04-19,2025-07-18,43,2026-11-22 20:09:08
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-07-18,2025-10-16,35,2026-11-22 20:09:09
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-10-16,2026-01-14,43,2026-11-22 20:09:11
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-01-14,2026-04-14,100,2026-11-22 20:09:12
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-04-14,2026-07-13,34,2026-11-22 20:09:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-07-13,2026-10-11,38,2026-11-22 20:09:15
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-10-11,2027-01-09,100,2026-11-22 20:09:16
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2022-11-01,2023-01-30,100,2026-11-22 20:09:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-01-30,2023-04-30,45,2026-11-22 20:09:20
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-04-30,2023-07-29,16,2026-11-22 20:09:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-07-29,2023-10-27,33,2026-11-22 20:09:22
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-10-27,2024-01-25,37,2026-11-22 20:09:24
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-01-25,2024-04-24,23,2026-11-22 20:09:25
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-04-24,2024-07-23,33,2026-11-22 20:09:27
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-07-23,2024-10-21,23,2026-11-22 20:09:28
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-10-21,2025-01-19,34,2026-11-22 20:09:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-01-19,2025-04-19,31,2026-11-22 20:09:31
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-04-19,2025-07-18,41,2026-11-22 20:09:32
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-07-18,2025-10-16,32,2026-11-22 20:09:33
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-10-16,2026-01-14,100,2026-11-22 20:09:35
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-01-14,2026-04-14,41,2026-11-22 20:09:36
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-04-14,2026-07-13,41,2026-11-22 20:09:38
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-07-13,2026-10-11,32,2026-11-22 20:09:39
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-10-11,2027-01-09,62,2026-11-22 20:09:40
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2022-11-01,2023-01-30,37,2026-11-22 20:09:42
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-01-30,2023-04-30,100,2026-11-22 20:09:43
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-04-30,2023-07-29,100,2026-11-22 20:09:45
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-07-29,2023-10-27,37,2026-11-22 20:09:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-10-27,2024-01-25,41,2026-11-22 20:09:47
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-01-25,2024-04-24,36,2026-11-22 20:09:49
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-04-24,2024-07-23,38,2026-11-22 20:09:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-07-23,2024-10-21,47,2026-11-22 20:09:51
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-10-21,2025-01-19,40,2026-11-22 20:09:53
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-01-19,2025-04-19,51,2026-11-22 20:09:54
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-04-19,2025-07-18,52,2026-11-22 20:09:56
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-07-18,2025-10-16,30,2026-11-22 20:09:57
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-10-16,2026-01-14,38,2026-11-22 20:09:58
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-01-14,2026-04-14,49,2026-11-22 20:10:00
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-04-14,2026-07-13,42,2026-11-22 20:10:01
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-07-13,2026-10-11,50,2026-11-22 20:10:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-10-11,2027-01-09,62,2026-11-22 20:10:04
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2022-11-01,2023-01-30,4,2026-11-22 20:10:05
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-01-30,2023-04-30,16,2026-11-22 20:10:07
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-04-30,2023-07-29,4,2026-11-22 20:10:08
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-07-29,2023-10-27,7,2026-11-22 20:10:09
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-10-27,2024-01-25,7,2026-11-22 20:10:10
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-01-25,2024-04-24,6,2026-11-22 20:10:12
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-04-24,2024-07-23,14,2026-11-22 20:10:13
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-07-23,2024-10-21,17,2026-11-22 20:10:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-10-21,2025-01-19,6,2026-11-22 20:10:16
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-01-19,2025-04-19,16,2026-11-22 20:10:17
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-04-19,2025-07-18,13,2026-11-22 20:10:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-07-18,2025-10-16,15,2026-11-22 20:10:20
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-10-16,2026-01-14,8,2026-11-22 20:10:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-01-14,2026-04-14,14,2026-11-22 20:10:22
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-04-14,2026-07-13,9,2026-11-22 20:10:24
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-07-13,2026-10-11,38,2026-11-22 20:10:25
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-10-11,2027-01-09,20,2026-11-22 20:10:26
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2022-11-01,2022-12-16,0,2026-11-22 21:28:55
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2022-12-16,2023-01-30,1,2026-11-22 21:28:57
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-01-30,2023-03-16,2,2026-11-22 21:28:58
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-03-16,2023-04-30,3,2026-11-22 21:28:59
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-04-30,2023-06-14,1,2026-11-22 21:29:01
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-06-14,2023-07-29,4,2026-11-22 21:29:02
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-07-29,2023-09-12,1,2026-11-22 21:29:03
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-09-12,2023-10-27,1,2026-11-22 21:29:05
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-10-27,2023-12-11,5,2026-11-22 21:29:06
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2023-12-11,2024-01-25,4,2026-11-22 21:29:07
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-01-25,2024-03-10,1,2026-11-22 21:29:09
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-03-10,2024-04-24,4,2026-11-22 21:29:10
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-04-24,2024-06-08,3,2026-11-22 21:29:11
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-06-08,2024-07-23,8,2026-11-22 21:29:13
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-07-23,2024-09-06,0,2026-11-22 21:29:14
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-09-06,2024-10-21,5,2026-11-22 21:29:15
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-10-21,2024-12-05,1,2026-11-22 21:29:17
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2024-12-05,2025-01-19,3,2026-11-22 21:29:18
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-01-19,2025-03-05,3,2026-11-22 21:29:19
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-03-05,2025-04-19,5,2026-11-22 21:29:20
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-04-19,2025-06-03,3,2026-11-22 21:29:22
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-06-03,2025-07-18,2,2026-11-22 21:29:23
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-07-18,2025-09-01,5,2026-11-22 21:29:24
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-09-01,2025-10-16,7,2026-11-22 21:29:26
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-10-16,2025-11-30,13,2026-11-22 21:29:27
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2025-11-30,2026-01-14,9,2026-11-22 21:29:28
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-01-14,2026-02-28,16,2026-11-22 21:29:30
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-02-28,2026-04-14,5,2026-11-22 21:29:31
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-04-14,2026-05-29,5,2026-11-22 21:29:32
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-05-29,2026-07-13,12,2026-11-22 21:29:34
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-07-13,2026-08-27,12,2026-11-22 21:29:35
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-08-27,2026-10-11,15,2026-11-22 21:29:36
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2022-11-01,2022-12-16,4,2026-11-22 21:29:39
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2022-12-16,2023-01-30,1,2026-11-22 21:29:40
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-01-30,2023-03-16,1,2026-11-22 21:29:41
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-03-16,2023-04-30,8,2026-11-22 21:29:43
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-04-30,2023-06-14,6,2026-11-22 21:29:44
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-06-14,2023-07-29,2,2026-11-22 21:29:45
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-07-29,2023-09-12,8,2026-11-22 21:29:47
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-09-12,2023-10-27,7,2026-11-22 21:29:48
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-10-27,2023-12-11,8,2026-11-22 21:29:49
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2023-12-11,2024-01-25,5,2026-11-22 21:29:51
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-01-25,2024-03-10,4,2026-11-22 21:29:52
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-03-10,2024-04-24,5,2026-11-22 21:29:53
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-04-24,2024-06-08,8,2026-11-22 21:29:55
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-06-08,2024-07-23,12,2026-11-22 21:29:56
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-07-23,2024-09-06,12,2026-11-22 21:29:57
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-09-06,2024-10-21,6,2026-11-22 21:29:59
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-10-21,2024-12-05,11,2026-11-22 21:30:00
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2024-12-05,2025-01-19,10,2026-11-22 21:30:01
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-01-19,2025-03-05,12,2026-11-22 21:30:03
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-03-05,2025-04-19,11,2026-11-22 21:30:04
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-04-19,2025-06-03,16,2026-11-22 21:30:05
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-06-03,2025-07-18,27,2026-11-22 21:30:07
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-07-18,2025-09-01,15,2026-11-22 21:30:08
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-09-01,2025-10-16,27,2026-11-22 21:30:10
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-10-16,2025-11-30,23,2026-11-22 21:30:11
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2025-11-30,2026-01-14,21,2026-11-22 21:30:12
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-01-14,2026-02-28,18,2026-11-22 21:30:38
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-02-28,2026-04-14,18,2026-11-22 21:30:39
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-04-14,2026-05-29,21,2026-11-22 21:30:40
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-05-29,2026-07-13,35,2026-11-22 21:30:42
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-07-13,2026-08-27,20,2026-11-22 21:30:43
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-08-27,2026-10-11,36,2026-11-22 21:30:45
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2022-11-01,2022-12-16,0,2026-11-22 21:30:47
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2022-12-16,2023-01-30,1,2026-11-22 21:30:49
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-01-30,2023-03-16,2,2026-11-22 21:30:50
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-03-16,2023-04-30,1,2026-11-22 21:30:51
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-04-30,2023-06-14,2,2026-11-22 21:30:52
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-06-14,2023-07-29,4,2026-11-22 21:30:54
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-07-29,2023-09-12,2,2026-11-22 21:30:55
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-09-12,2023-10-27,7,2026-11-22 21:30:56
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-10-27,2023-12-11,19,2026-11-22 21:30:58
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2023-12-11,2024-01-25,4,2026-11-22 21:30:59
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-01-25,2024-03-10,3,2026-11-22 21:31:01
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-03-10,2024-04-24,8,2026-11-22 21:31:02
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-04-24,2024-06-08,5,2026-11-22 21:31:03
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-06-08,2024-07-23,0,2026-11-22 21:31:05
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-07-23,2024-09-06,4,2026-11-22 21:31:06
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-09-06,2024-10-21,5,2026-11-22 21:31:07
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-10-21,2024-12-05,9,2026-11-22 21:31:08
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2024-12-05,2025-01-19,13,2026-11-22 21:31:10
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-01-19,2025-03-05,16,2026-11-22 21:31:11
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-03-05,2025-04-19,13,2026-11-22 21:31:18
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-04-19,2025-06-03,14,2026-11-22 21:31:19
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-06-03,2025-07-18,22,2026-11-22 21:31:21
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-07-18,2025-09-01,8,2026-11-22 21:31:28
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-09-01,2025-10-16,14,2026-11-22 21:31:29
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-10-16,2025-11-30,14,2026-11-22 21:31:30
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2025-11-30,2026-01-14,9,2026-11-22 21:31:32
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-01-14,2026-02-28,27,2026-11-22 21:31:33
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-02-28,2026-04-14,8,2026-11-22 21:31:35
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-04-14,2026-05-29,25,2026-11-22 21:31:36
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-05-29,2026-07-13,20,2026-11-22 21:31:38
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-07-13,2026-08-27,14,2026-11-22 21:31:39
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-08-27,2026-10-11,16,2026-11-22 21:31:40
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2022-11-01,2022-12-16,4,2026-11-22 21:31:43
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2022-12-16,2023-01-30,2,2026-11-22 21:31:45
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-01-30,2023-03-16,3,2026-11-22 21:31:46
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-03-16,2023-04-30,1,2026-11-22 21:31:47
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-04-30,2023-06-14,2,2026-11-22 21:31:49
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-06-14,2023-07-29,1,2026-11-22 21:31:50
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-07-29,2023-09-12,1,2026-11-22 21:31:51
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-09-12,2023-10-27,1,2026-11-22 21:31:53
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-10-27,2023-12-11,1,2026-11-22 21:31:54
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2023-12-11,2024-01-25,2,2026-11-22 21:31:55
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-01-25,2024-03-10,2,2026-11-22 21:31:56
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-03-10,2024-04-24,3,2026-11-22 21:31:58
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-04-24,2024-06-08,0,2026-11-22 21:31:59
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-06-08,2024-07-23,10,2026-11-22 21:32:00
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-07-23,2024-09-06,9,2026-11-22 21:32:02
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-09-06,2024-10-21,12,2026-11-22 21:32:03
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-10-21,2024-12-05,4,2026-11-22 21:32:04
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2024-12-05,2025-01-19,3,2026-11-22 21:32:06
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-01-19,2025-03-05,9,2026-11-22 21:32:07
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-03-05,2025-04-19,12,2026-11-22 21:32:08
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-04-19,2025-06-03,8,2026-11-22 21:32:10
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-06-03,2025-07-18,17,2026-11-22 21:32:11
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-07-18,2025-09-01,12,2026-11-22 21:32:12
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-09-01,2025-10-16,14,2026-11-22 21:32:13
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-10-16,2025-11-30,9,2026-11-22 21:32:15
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2025-11-30,2026-01-14,11,2026-11-22 21:32:16
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-01-14,2026-02-28,16,2026-11-22 21:32:17
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-02-28,2026-04-14,19,2026-11-22 21:32:19
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-04-14,2026-05-29,12,2026-11-22 21:32:20
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-05-29,2026-07-13,23,2026-11-22 21:32:21
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-07-13,2026-08-27,22,2026-11-22 21:32:23
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-08-27,2026-10-11,24,2026-11-22 21:32:24
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2022-11-01,2022-12-16,0,2026-11-22 21:32:27
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2022-12-16,2023-01-30,0,2026-11-22 21:32:28
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-01-30,2023-03-16,0,2026-11-22 21:32:29
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-03-16,2023-04-30,0,2026-11-22 21:32:31
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-04-30,2023-06-14,2,2026-11-22 21:32:32
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-06-14,2023-07-29,1,2026-11-22 21:32:33
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-07-29,2023-09-12,1,2026-11-22 21:32:34
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-09-12,2023-10-27,0,2026-11-22 21:32:36
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-10-27,2023-12-11,1,2026-11-22 21:32:37
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2023-12-11,2024-01-25,1,2026-11-22 21:32:38
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-01-25,2024-03-10,1,2026-11-22 21:32:40
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-03-10,2024-04-24,1,2026-11-22 21:32:41
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-04-24,2024-06-08,1,2026-11-22 21:32:42
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-06-08,2024-07-23,0,2026-11-22 21:32:44
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-07-23,2024-09-06,3,2026-11-22 21:32:45
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-09-06,2024-10-21,2,2026-11-22 21:32:46
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-10-21,2024-12-05,0,2026-11-22 21:32:48
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2024-12-05,2025-01-19,1,2026-11-22 21:32:49
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-01-19,2025-03-05,6,2026-11-22 21:32:50
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-03-05,2025-04-19,7,2026-11-22 21:32:52
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-04-19,2025-06-03,1,2026-11-22 21:32:53
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-06-03,2025-07-18,1,2026-11-22 21:32:54
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-07-18,2025-09-01,1,2026-11-22 21:32:55
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-09-01,2025-10-16,2,2026-11-22 21:32:57
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-10-16,2025-11-30,1,2026-11-22 21:32:58
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2025-11-30,2026-01-14,2,2026-11-22 21:32:59
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-01-14,2026-02-28,1,2026-11-22 21:33:01
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-02-28,2026-04-14,1,2026-11-22 21:33:02
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-04-14,2026-05-29,2,2026-11-22 21:33:03
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-05-29,2026-07-13,4,2026-11-22 21:33:05
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-07-13,2026-08-27,3,2026-11-22 21:33:06
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-08-27,2026-10-11,1,2026-11-22 21:33:07
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unicef.org oecd.org who.int,2026-10-11,2026-11-25,15,2026-11-22 22:12:24
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",unesco.org europa.eu ftc.gov,2026-10-11,2026-11-25,27,2026-11-22 22:12:25
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ico.org.uk ofcom.org.uk gov.uk,2026-10-11,2026-11-25,30,2026-11-22 22:12:27
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",ed.gov aap.org commonsensemedia.org,2026-10-11,2026-11-25,17,2026-11-22 22:12:28
+"intitle:AI (children OR child OR ""early childhood"" OR kids)",5rightsfoundation.com esafety.gov.au,2026-10-11,2026-11-25,2,2026-11-22 22:12:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2022-11-01,2022-12-16,31,2026-11-22 22:12:31
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2022-12-16,2023-01-30,10,2026-11-22 22:12:32
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-01-30,2023-03-16,34,2026-11-22 22:12:34
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-03-16,2023-04-30,28,2026-11-22 22:12:35
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-04-30,2023-06-14,25,2026-11-22 22:12:36
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-06-14,2023-07-29,31,2026-11-22 22:12:38
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-07-29,2023-09-12,30,2026-11-22 22:12:39
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-09-12,2023-10-27,39,2026-11-22 22:12:41
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-10-27,2023-12-11,26,2026-11-22 22:12:42
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2023-12-11,2024-01-25,79,2026-11-22 22:12:43
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-01-25,2024-03-10,17,2026-11-22 22:12:45
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-03-10,2024-04-24,23,2026-11-22 22:12:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-04-24,2024-06-08,14,2026-11-22 22:12:47
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-06-08,2024-07-23,42,2026-11-22 22:12:49
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-07-23,2024-09-06,21,2026-11-22 22:12:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-09-06,2024-10-21,28,2026-11-22 22:12:52
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-10-21,2024-12-05,27,2026-11-22 22:12:53
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2024-12-05,2025-01-19,12,2026-11-22 22:12:54
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-01-19,2025-03-05,33,2026-11-22 22:12:56
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-03-05,2025-04-19,37,2026-11-22 22:12:57
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-04-19,2025-06-03,24,2026-11-22 22:12:58
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-06-03,2025-07-18,25,2026-11-22 22:13:00
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-07-18,2025-09-01,23,2026-11-22 22:13:01
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-09-01,2025-10-16,20,2026-11-22 22:13:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-10-16,2025-11-30,29,2026-11-22 22:13:04
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2025-11-30,2026-01-14,100,2026-11-22 22:13:05
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-01-14,2026-02-28,28,2026-11-22 22:13:07
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-02-28,2026-04-14,27,2026-11-22 22:13:08
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-04-14,2026-05-29,30,2026-11-22 22:13:09
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-05-29,2026-07-13,32,2026-11-22 22:13:11
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-07-13,2026-08-27,24,2026-11-22 22:13:12
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-08-27,2026-10-11,40,2026-11-22 22:13:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unicef.org oecd.org who.int,2026-10-11,2026-11-25,54,2026-11-22 22:13:15
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2022-11-01,2022-12-16,30,2026-11-22 22:13:16
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2022-12-16,2023-01-30,87,2026-11-22 22:13:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-01-30,2023-03-16,31,2026-11-22 22:13:19
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-03-16,2023-04-30,32,2026-11-22 22:13:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-04-30,2023-06-14,22,2026-11-22 22:13:22
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-06-14,2023-07-29,36,2026-11-22 22:13:23
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-07-29,2023-09-12,20,2026-11-22 22:13:25
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-09-12,2023-10-27,35,2026-11-22 22:13:26
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-10-27,2023-12-11,29,2026-11-22 22:13:28
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2023-12-11,2024-01-25,36,2026-11-22 22:13:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-01-25,2024-03-10,19,2026-11-22 22:13:30
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-03-10,2024-04-24,37,2026-11-22 22:13:32
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-04-24,2024-06-08,30,2026-11-22 22:13:33
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-06-08,2024-07-23,33,2026-11-22 22:13:34
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-07-23,2024-09-06,32,2026-11-22 22:13:36
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-09-06,2024-10-21,32,2026-11-22 22:13:37
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-10-21,2024-12-05,29,2026-11-22 22:13:38
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2024-12-05,2025-01-19,33,2026-11-22 22:13:40
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-01-19,2025-03-05,33,2026-11-22 22:13:41
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-03-05,2025-04-19,32,2026-11-22 22:13:43
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-04-19,2025-06-03,27,2026-11-22 22:13:44
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-06-03,2025-07-18,37,2026-11-22 22:13:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-07-18,2025-09-01,34,2026-11-22 22:13:47
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-09-01,2025-10-16,24,2026-11-22 22:13:48
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-10-16,2025-11-30,33,2026-11-22 22:13:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2025-11-30,2026-01-14,26,2026-11-22 22:13:51
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-01-14,2026-02-28,30,2026-11-22 22:13:52
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-02-28,2026-04-14,31,2026-11-22 22:13:54
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-04-14,2026-05-29,28,2026-11-22 22:13:55
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-05-29,2026-07-13,27,2026-11-22 22:13:57
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-07-13,2026-08-27,23,2026-11-22 22:13:58
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-08-27,2026-10-11,38,2026-11-22 22:14:00
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",unesco.org europa.eu ftc.gov,2026-10-11,2026-11-25,60,2026-11-22 22:14:01
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2022-11-01,2022-12-16,27,2026-11-22 22:14:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2022-12-16,2023-01-30,19,2026-11-22 22:14:04
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-01-30,2023-03-16,20,2026-11-22 22:14:05
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-03-16,2023-04-30,44,2026-11-22 22:14:07
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-04-30,2023-06-14,9,2026-11-22 22:14:08
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-06-14,2023-07-29,19,2026-11-22 22:14:09
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-07-29,2023-09-12,22,2026-11-22 22:14:11
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-09-12,2023-10-27,100,2026-11-22 22:14:12
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-10-27,2023-12-11,29,2026-11-22 22:14:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2023-12-11,2024-01-25,18,2026-11-22 22:14:15
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-01-25,2024-03-10,14,2026-11-22 22:14:17
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-03-10,2024-04-24,21,2026-11-22 22:14:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-04-24,2024-06-08,15,2026-11-22 22:14:20
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-06-08,2024-07-23,33,2026-11-22 22:14:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-07-23,2024-09-06,27,2026-11-22 22:14:23
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-09-06,2024-10-21,15,2026-11-22 22:14:24
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-10-21,2024-12-05,21,2026-11-22 22:14:26
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2024-12-05,2025-01-19,31,2026-11-22 22:14:27
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-01-19,2025-03-05,26,2026-11-22 22:14:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-03-05,2025-04-19,18,2026-11-22 22:14:30
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-04-19,2025-06-03,27,2026-11-22 22:14:31
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-06-03,2025-07-18,26,2026-11-22 22:14:33
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-07-18,2025-09-01,26,2026-11-22 22:14:34
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-09-01,2025-10-16,25,2026-11-22 22:14:36
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-10-16,2025-11-30,23,2026-11-22 22:14:37
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2025-11-30,2026-01-14,14,2026-11-22 22:14:39
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-01-14,2026-02-28,27,2026-11-22 22:14:40
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-02-28,2026-04-14,26,2026-11-22 22:14:42
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-04-14,2026-05-29,25,2026-11-22 22:14:43
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-05-29,2026-07-13,32,2026-11-22 22:14:45
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-07-13,2026-08-27,25,2026-11-22 22:14:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-08-27,2026-10-11,17,2026-11-22 22:14:47
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ico.org.uk ofcom.org.uk gov.uk,2026-10-11,2026-11-25,62,2026-11-22 22:14:49
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2022-11-01,2022-12-16,38,2026-11-22 22:14:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2022-12-16,2023-01-30,20,2026-11-22 22:14:52
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-01-30,2023-03-16,38,2026-11-22 22:14:53
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-03-16,2023-04-30,24,2026-11-22 22:14:54
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-04-30,2023-06-14,38,2026-11-22 22:14:56
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-06-14,2023-07-29,31,2026-11-22 22:14:57
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-07-29,2023-09-12,28,2026-11-22 22:14:58
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-09-12,2023-10-27,31,2026-11-22 22:15:00
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-10-27,2023-12-11,34,2026-11-22 22:15:01
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2023-12-11,2024-01-25,26,2026-11-22 22:15:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-01-25,2024-03-10,100,2026-11-22 22:15:04
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-03-10,2024-04-24,29,2026-11-22 22:15:05
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-04-24,2024-06-08,23,2026-11-22 22:15:07
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-06-08,2024-07-23,33,2026-11-22 22:15:08
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-07-23,2024-09-06,25,2026-11-22 22:15:10
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-09-06,2024-10-21,100,2026-11-22 22:15:11
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-10-21,2024-12-05,25,2026-11-22 22:15:13
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2024-12-05,2025-01-19,29,2026-11-22 22:15:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-01-19,2025-03-05,42,2026-11-22 22:15:15
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-03-05,2025-04-19,21,2026-11-22 22:15:17
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-04-19,2025-06-03,37,2026-11-22 22:15:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-06-03,2025-07-18,46,2026-11-22 22:15:19
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-07-18,2025-09-01,20,2026-11-22 22:15:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-09-01,2025-10-16,39,2026-11-22 22:15:22
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-10-16,2025-11-30,29,2026-11-22 22:15:24
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2025-11-30,2026-01-14,25,2026-11-22 22:15:25
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-01-14,2026-02-28,31,2026-11-22 22:15:26
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-02-28,2026-04-14,36,2026-11-22 22:15:28
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-04-14,2026-05-29,34,2026-11-22 22:15:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-05-29,2026-07-13,29,2026-11-22 22:15:30
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-07-13,2026-08-27,38,2026-11-22 22:15:32
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-08-27,2026-10-11,42,2026-11-22 22:15:33
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",ed.gov aap.org commonsensemedia.org,2026-10-11,2026-11-25,63,2026-11-22 22:15:35
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2022-11-01,2022-12-16,2,2026-11-22 22:15:36
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2022-12-16,2023-01-30,2,2026-11-22 22:15:37
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-01-30,2023-03-16,12,2026-11-22 22:15:39
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-03-16,2023-04-30,4,2026-11-22 22:15:40
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-04-30,2023-06-14,3,2026-11-22 22:15:42
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-06-14,2023-07-29,1,2026-11-22 22:15:43
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-07-29,2023-09-12,3,2026-11-22 22:15:44
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-09-12,2023-10-27,5,2026-11-22 22:15:46
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-10-27,2023-12-11,6,2026-11-22 22:15:47
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2023-12-11,2024-01-25,2,2026-11-22 22:15:48
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-01-25,2024-03-10,3,2026-11-22 22:15:50
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-03-10,2024-04-24,4,2026-11-22 22:15:51
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-04-24,2024-06-08,11,2026-11-22 22:15:53
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-06-08,2024-07-23,3,2026-11-22 22:15:54
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-07-23,2024-09-06,8,2026-11-22 22:15:55
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-09-06,2024-10-21,9,2026-11-22 22:16:02
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-10-21,2024-12-05,4,2026-11-22 22:16:09
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2024-12-05,2025-01-19,3,2026-11-22 22:16:10
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-01-19,2025-03-05,9,2026-11-22 22:16:12
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-03-05,2025-04-19,10,2026-11-22 22:16:13
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-04-19,2025-06-03,9,2026-11-22 22:16:14
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-06-03,2025-07-18,4,2026-11-22 22:16:16
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-07-18,2025-09-01,5,2026-11-22 22:16:17
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-09-01,2025-10-16,14,2026-11-22 22:16:18
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-10-16,2025-11-30,4,2026-11-22 22:16:20
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2025-11-30,2026-01-14,8,2026-11-22 22:16:21
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-01-14,2026-02-28,13,2026-11-22 22:16:22
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-02-28,2026-04-14,5,2026-11-22 22:16:24
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-04-14,2026-05-29,5,2026-11-22 22:16:25
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-05-29,2026-07-13,7,2026-11-22 22:16:26
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-07-13,2026-08-27,7,2026-11-22 22:16:28
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-08-27,2026-10-11,8,2026-11-22 22:16:29
+"(""generative AI"" OR ""artificial intelligence"" OR chatbot) (children OR child OR ""early childhood"")",5rightsfoundation.com esafety.gov.au,2026-10-11,2026-11-25,21,2026-11-22 22:16:30

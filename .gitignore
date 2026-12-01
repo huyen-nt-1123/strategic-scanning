@@ -20,7 +20,20 @@ repo/
 Class *.md
 Untitled.md
 
-# GenAI project: never commit collected or generated data, or reports
-GenAI_effects_on_children/data/
-GenAI_effects_on_children/reports/
+# GenAI project data (decided 1 Dec): commit only what cannot be rebuilt,
+# plus the small files the notebook's offline mode reads. Everything else
+# in data/ is rebuilt from data/raw/ by each run, so it stays out of git.
+GenAI_effects_on_children/data/*
+# raw collections: Google News RSS only returns recent items, so they cannot be collected again
+!GenAI_effects_on_children/data/raw/
+# small lists of what is new in each run
+!GenAI_effects_on_children/data/snapshots/
+# failed requests of every run
+!GenAI_effects_on_children/data/run_log.csv
+# saved topics, read by cluster.py --use-saved in the offline notebook (no re-embedding)
+!GenAI_effects_on_children/data/topics.csv
+!GenAI_effects_on_children/data/topic_groups.csv
+!GenAI_effects_on_children/data/item_topics.csv
+# weekly reports and dashboard.html are committed (GitHub Pages publishes the dashboard);
+# the Word report and slides stay private until I share them
 GenAI_effects_on_children/deliverables/
