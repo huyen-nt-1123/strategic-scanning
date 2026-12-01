@@ -8,6 +8,12 @@ rejected file says which one:
 1. "no title": the title is empty.
 2. "no readable date", "before scan period" (before --since), "dated in the
    future" (after --until; e.g. journal issues dated ahead).
+2b. Excluded site (decided 1 Dec): an item whose url contains a text of
+   config/excluded_sites.csv (columns term, reason, decided; any case, plain
+   text) is rejected as "excluded site: <text>". First entry: zenodo, an open
+   repository anyone can upload to, which the collector files as
+   peer-reviewed. To undo, delete the row and rerun clean.py, categorize.py
+   and cluster.py.
 3. Relevance: the title + text must have a term of config/ai_terms.csv AND a
    term of config/child_terms.csv (whole words, any case, * = any ending; see
    common.py). Otherwise "no AI term", "no child term" or "no AI or child term".
@@ -174,6 +180,14 @@ def reject_reason(row, since, until):
     return ""
 
 
+def site_reason(url, sites):
+    """Return the reason from rule 2b if the url holds a text of the excluded-sites list, else ''."""
+    for text in sites:
+        if text.lower() in str(url).lower():
+            return f"excluded site: {text}"
+    return ""
+
+
 def relevance_reason(ai_terms, child_terms):
     """Return the reason from rule 3, or '' if the item has both kinds of terms."""
     if not ai_terms and not child_terms:
@@ -222,6 +236,8 @@ def main():
                         help=f"rule 4 checks only texts with at least this many words; a judgement call (default: {MIN_LANGUAGE_WORDS})")
     parser.add_argument("--clinical-terms", default="config/clinical_terms.csv",
                         help="clinical-use word list, matched in titles (default: config/clinical_terms.csv)")
+    parser.add_argument("--excluded-sites", default="config/excluded_sites.csv",
+                        help="sites to leave out, matched in the url (default: config/excluded_sites.csv)")
     parser.add_argument("--similarity", type=float, default=SIMILARITY,
                         help=f"how much two headlines must overlap to be the same story, 0-1; a judgement call (default: {SIMILARITY})")
     parser.add_argument("--window-days", type=int, default=WINDOW_DAYS,
@@ -238,6 +254,8 @@ def main():
         "clinical": common.terms_pattern(common.load_terms(args.clinical_terms)),
     }
 
+    excluded_sites = common.load_terms(args.excluded_sites) if Path(args.excluded_sites).exists() else []
+
     # Remove the collectors' label from the text, keep the outlet in its own column
     labels = [split_label(t, s, st) for t, s, st in zip(items["text"], items["source"], items["source_type"])]
     items["outlet"] = [outlet for outlet, _ in labels]
@@ -252,7 +270,7 @@ def main():
     languages = {code.strip() for code in args.languages.split(",")}
     reasons = []
     for (_, row), ai, child, clin in zip(items.iterrows(), items["ai_terms"], items["child_terms"], clinical):
-        reason = reject_reason(row, since, until) or relevance_reason(ai, child)
+        reason = reject_reason(row, since, until) or site_reason(row["url"], excluded_sites) or relevance_reason(ai, child)
         if not reason:
             reason = language_reason(row["text"], languages, args.min_language_words)
         if not reason and clin:
@@ -302,7 +320,7 @@ def main():
     print("\nKept per source type:")
     print(kept["source_type"].value_counts().to_string())
     print("\nRejected per reason (language, clinical use, same title and same story grouped):")
-    short = rejected["reason"].str.replace(r"^(clinical use|same title as|same story as|language).*", r"\1", regex=True)
+    short = rejected["reason"].str.replace(r"^(clinical use|excluded site|same title as|same story as|language).*", r"\1", regex=True)
     print(short.value_counts().to_string())
     print("\nKept per source type and year:")
     print(pd.crosstab(kept["source_type"], kept["date"].str[:4]).to_string())
