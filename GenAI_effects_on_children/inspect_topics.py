@@ -16,6 +16,13 @@ cluster.py and categorize.py and prints, for the selected groups or topics:
 6. --examples titles per topic, drawn at random with a fixed --seed (the
    same every run)
 
+With --mark-out-of-scope THEME it also records my decision that the
+selection is out of scope: the ids of its items are added to
+config/out_of_scope.csv (theme, id, decided, selection), skipping ids already
+there for that theme. cluster.py then labels, every week, the topics made
+mostly of those items (see its docstring), so the decision survives the topic
+and group numbers changing. Remove rows from that file to undo it.
+
 It also saves the selected items (id, group, topic, label, date, source_type,
 age_band, categories, title) to --out, for reading in full.
 
@@ -26,11 +33,13 @@ Examples:
     python inspect_topics.py --group 2
     python inspect_topics.py --group 2,4 --examples 10
     python inspect_topics.py --topic 35 --out /tmp/topic35.csv
+    python inspect_topics.py --group 8 --mark-out-of-scope "AI-model research"
 """
 
 import argparse
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -43,6 +52,8 @@ NO_CATEGORY = "none"
 # Titles shown per topic, and the seed that draws them.
 EXAMPLES = 5
 SEED = 0
+# Columns of the out-of-scope file, written by --mark-out-of-scope and read by cluster.py.
+SCOPE_COLUMNS = ["theme", "id", "decided", "selection"]
 # Gap words: shown, and how many "none" items a word needs to be shown at all.
 GAP_WORDS = 20
 MIN_COUNT = 5
@@ -74,6 +85,18 @@ def gap_words(selected_texts, all_texts, min_count, top, category_pattern):
     return table.sort_values(["ratio", "items", "word"], ascending=[False, False, True]).head(top)
 
 
+def mark_out_of_scope(path, theme, ids, selection):
+    """Add (theme, id) rows to the out-of-scope file, skipping ids already there for that theme; return rows added."""
+    path = Path(path)
+    old = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else pd.DataFrame(columns=SCOPE_COLUMNS)
+    known = set(old.loc[old["theme"] == theme, "id"])
+    new = pd.DataFrame({"theme": theme, "id": [i for i in sorted(ids) if i not in known],
+                        "decided": str(date.today()), "selection": selection}, columns=SCOPE_COLUMNS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pd.concat([old, new], ignore_index=True).to_csv(path, index=False)
+    return len(new)
+
+
 def main():
     """Print the description of the selected groups or topics and save their items."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -90,6 +113,10 @@ def main():
     parser.add_argument("--gap-words", type=int, default=GAP_WORDS, help=f"gap words shown (default: {GAP_WORDS})")
     parser.add_argument("--min-count", type=int, default=MIN_COUNT,
                         help=f"'none' items a gap word must appear in (default: {MIN_COUNT})")
+    parser.add_argument("--mark-out-of-scope", metavar="THEME",
+                        help="record the selected items as out of scope under this theme name, in --scope-file")
+    parser.add_argument("--scope-file", default="config/out_of_scope.csv",
+                        help="out-of-scope decisions (default: config/out_of_scope.csv)")
     parser.add_argument("--out", default=None, help="selected items (default: data/inspect/group_<n>.csv or topic_<n>.csv)")
     args = parser.parse_args()
 
@@ -145,6 +172,10 @@ def main():
     columns = ["id", "group", "topic", "label", "date", "source_type", "age_band", "categories", "title"]
     picked.sort_values(["topic", "date", "id"])[columns].to_csv(out, index=False)
     print(f"\nSaved {out}")
+    if args.mark_out_of_scope:
+        selection = f"{column} {wanted} of the cluster run in {args.item_topics}"
+        added = mark_out_of_scope(args.scope_file, args.mark_out_of_scope, picked["id"], selection)
+        print(f"Recorded {added} new ids as out of scope ('{args.mark_out_of_scope}') in {args.scope_file}")
 
 
 if __name__ == "__main__":

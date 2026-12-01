@@ -197,3 +197,14 @@ inclusive education,inequality and access,E,
 inclusive,inequality and access,E,
 accessibility,inequality and access,E,
 marginali*,inequality and access,E,"marginalised, marginalized"
+children's rights,regulation and policy,P,"added 24 Nov: 'rights' was a gap word of the 'none' items (inspect_topics.py)"
+children’s rights,regulation and policy,P,same with a curly apostrophe (matching does not treat ' and ’ as the same)
+child rights,regulation and policy,P,
+rights of the child,regulation and policy,P,UN Convention wording
+protect,safety and harmful content,S,"added 24 Nov: gap word; not protect*: it would match 'data protection', 'protective factors'"
+protecting,safety and harmful content,S,
+child protection,safety and harmful content,S,
+slop,safety and harmful content,S,"added 24 Nov: low-quality AI-made content ('AI slop'), gap word of the 'none' items"
+AI-generated video*,screen time and play,S,added 24 Nov: gap words 'ai-generated' + 'video'
+YouTube,screen time and play,S,"rule (24 Nov): the main video-sharing platforms children watch are named; brought back after it was a gap word"
+TikTok,screen time and play,S,same rule

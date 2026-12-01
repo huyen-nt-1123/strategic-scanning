@@ -25,6 +25,18 @@ Rules:
   -1 gets "outliers". It is a label, not a conclusion: the source-type shares
   sit next to it, because headline-only items (news, policy) get "none" more
   often than abstracts.
+- Out of scope (my decisions, in --out-of-scope, default
+  config/out_of_scope.csv: theme, id, written by inspect_topics.py
+  --mark-out-of-scope): a topic (not -1) whose items are, for more than
+  --scope-share of them (default 0.5, a judgement call), ids recorded under
+  one theme gets the label "out of scope: <theme>", before the
+  candidate-new-theme rule. New items that fall in such a topic get it too,
+  which is how the decision carries over to later weeks although topic
+  numbers change. A recorded item itself always gets that theme in the
+  `scope` column of item_topics.csv, whatever its topic. A group is marked in
+  `out_of_scope` when more than --scope-share of its items are out of scope.
+  Nothing is dropped: the report and dashboard leave these items out and say
+  how many.
 - Repeatable: the embeddings are saved to --embeddings (.npy) with
   --embedding-ids (.csv: id, text_hash, model) alongside. An item whose id,
   embedded text (sha1 hash) and model are unchanged reuses its saved vector;
@@ -66,10 +78,10 @@ Outputs:
   add up to more than 1), share_age_<band>.
 - data/topic_groups.csv: one row per group (-1 included): group, group_name,
   n_topics, topics (their numbers), candidate_topics (those labelled
-  "candidate new theme"), then the same size, share and date columns as
+  "candidate new theme"), out_of_scope (theme or empty), then the same size, share and date columns as
   topics.csv.
 - data/item_topics.csv: one row per item: id, topic, topic_name, label,
-  group, group_name, then the tag and descriptive columns joined after
+  scope (out-of-scope theme or empty), group, group_name, then the tag and descriptive columns joined after
   clustering (source_type, weight, date, title, age_band, categories, pestle,
   n_categories).
 
@@ -132,6 +144,9 @@ OUTLIER_TOPIC = -1
 LABEL_OUTLIERS = "outliers"
 LABEL_CANDIDATE = "candidate new theme"
 LABEL_KNOWN = "known categories"
+LABEL_SCOPE = "out of scope: "
+# Share of a topic's items recorded as out of scope that makes the topic out of scope; a judgement call.
+SCOPE_SHARE = 0.5
 # Columns of items_tagged.csv joined to the topics after clustering (never embedded).
 JOINED_COLUMNS = ["source_type", "weight", "date", "title", "age_band", "categories", "pestle", "n_categories"]
 
@@ -236,13 +251,32 @@ def shares(items, group):
     return row
 
 
-def topic_table(items, vectors, words, none_share):
+def load_scope(path):
+    """Return {id: theme} from the out-of-scope file, or {} if there is none (first theme wins if an id has two)."""
+    if not Path(path).exists():
+        return {}
+    table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return dict(zip(table["id"][::-1], table["theme"][::-1]))
+
+
+def scope_theme(group, scope_share):
+    """Return the theme recorded for more than scope_share of these items, or ''."""
+    counts = group["recorded_theme"][group["recorded_theme"] != ""].value_counts()
+    if not counts.empty and counts.iloc[0] / len(group) > scope_share:
+        return counts.index[0]
+    return ""
+
+
+def topic_table(items, vectors, words, none_share, scope_share):
     """Build one row per topic with its label, words, examples and the shares of the joined tags."""
     rows = []
     for topic, group in items.groupby("topic", sort=True):
         row = shares(items, group)
+        theme = scope_theme(group, scope_share)
         if topic == OUTLIER_TOPIC:
             label = LABEL_OUTLIERS
+        elif theme:
+            label = LABEL_SCOPE + theme
         else:
             label = LABEL_CANDIDATE if row["share_none"] > none_share else LABEL_KNOWN
         rows.append({
@@ -298,7 +332,7 @@ def group_words(texts, groups, top_words):
     return words
 
 
-def group_table(items, topics, words):
+def group_table(items, topics, words, scope_share):
     """Build one row per group: its name, its topics, the candidate topics in it, and the shares of the joined tags."""
     rows = []
     for number, group in items.groupby("group", sort=True):
@@ -309,6 +343,7 @@ def group_table(items, topics, words):
             "n_topics": len(members),
             "topics": "; ".join(str(t) for t in members["topic"]),
             "candidate_topics": "; ".join(str(t) for t in members.loc[members["label"] == LABEL_CANDIDATE, "topic"]),
+            "out_of_scope": scope_theme(group.assign(recorded_theme=group["scope"]), scope_share),
             "top_words": ", ".join(words[number]),
         } | shares(items, group))
     return pd.DataFrame(rows)
@@ -338,6 +373,10 @@ def print_summary(items, topics, groups, none_share, files, embedding_note, verb
               f"cand: {candidates:<8}  {', '.join(row.top_words.split(', ')[:5])}")
     print("\nItems per label:")
     print(items["label"].value_counts().to_string())
+    if "scope" in items.columns:
+        out = items["scope"] != ""
+        print(f"\nItems out of scope (recorded, or in an out-of-scope topic): {out.sum()}"
+              + "".join(f"\n  {theme}: {n}" for theme, n in items.loc[out, "scope"].value_counts().items()))
     source_columns = [c for c in topics.columns if c.startswith("share_source_")]
     print(f"\nOutliers per source type: "
           + ", ".join(f"{t} {n}" for t, n in items.loc[items["topic"] == OUTLIER_TOPIC, "source_type"].value_counts().items()))
@@ -382,6 +421,10 @@ def main():
     parser.add_argument("--none-share", type=float, default=NONE_SHARE,
                         help=f"share of category 'none' above which a topic is a 'candidate new theme'; "
                              f"a judgement call (default: {NONE_SHARE})")
+    parser.add_argument("--out-of-scope", default="config/out_of_scope.csv",
+                        help="out-of-scope decisions, written by inspect_topics.py (default: config/out_of_scope.csv)")
+    parser.add_argument("--scope-share", type=float, default=SCOPE_SHARE,
+                        help=f"share of recorded items that makes a topic out of scope; a judgement call (default: {SCOPE_SHARE})")
     parser.add_argument("--use-saved", action="store_true",
                         help="read the saved topic files instead of recomputing (offline mode)")
     parser.add_argument("--topics", default="data/topics.csv", help="one row per topic (default: data/topics.csv)")
@@ -401,6 +444,8 @@ def main():
         parser.error("--groups must be at least 1")
     if args.umap_neighbors < 2 or args.umap_components < 1 or args.top_words < 1:
         parser.error("--umap-neighbors must be at least 2, --umap-components and --top-words at least 1")
+    if not 0 <= args.scope_share <= 1:
+        parser.error("--scope-share must be between 0 and 1")
     if not 0 <= args.none_share <= 1:
         parser.error("--none-share must be between 0 and 1")
 
@@ -427,8 +472,13 @@ def main():
                                        args.umap_neighbors, args.umap_components, args.top_words)
     items["topic"] = topic_per_item
     items["topic_name"] = [topic_name(t, words[t]) for t in topic_per_item]
-    topics = topic_table(items, vectors, words, args.none_share)
+    recorded = load_scope(args.out_of_scope)
+    items["recorded_theme"] = items["id"].map(recorded).fillna("")
+    topics = topic_table(items, vectors, words, args.none_share, args.scope_share)
     items["label"] = items["topic"].map(dict(zip(topics["topic"], topics["label"])))
+    # scope: the recorded theme of the item, else the theme of its out-of-scope topic, else ''
+    topic_theme = items["label"].map(lambda l: l.removeprefix(LABEL_SCOPE) if l.startswith(LABEL_SCOPE) else "")
+    items["scope"] = items["recorded_theme"].where(items["recorded_theme"] != "", topic_theme)
 
     # Second level: join similar topics into groups
     mapping = group_topics(items, vectors, args.groups, args.group_linkage)
@@ -437,10 +487,10 @@ def main():
     items["group_name"] = items["group"].map(lambda g: group_name(g, g_words[g]))
     topics.insert(3, "group", topics["topic"].map(mapping))
     topics.insert(4, "group_name", topics["group"].map(lambda g: group_name(g, g_words[g])))
-    groups = group_table(items, topics, g_words)
+    groups = group_table(items, topics, g_words, args.scope_share)
 
     # Save
-    item_topics = items[["id", "topic", "topic_name", "label", "group", "group_name"] + JOINED_COLUMNS]
+    item_topics = items[["id", "topic", "topic_name", "label", "scope", "group", "group_name"] + JOINED_COLUMNS]
     for path, table in [(Path(args.topics), topics), (Path(args.groups_out), groups), (Path(args.item_topics), item_topics)]:
         path.parent.mkdir(parents=True, exist_ok=True)
         table.to_csv(path, index=False)
