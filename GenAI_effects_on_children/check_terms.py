@@ -8,6 +8,11 @@ Input: data/clean/items_tagged.csv (from categorize.py).
 
 Rules:
 
+- --kind effect (added 2 Dec) checks the benefit and harm words of
+  config/effect_terms.csv instead: a check is then written "direction=term"
+  (e.g. "harm=risk*"), only items whose column benefit_terms or harm_terms has
+  the term are used, and the phrases of config/effect_exclusions.csv are
+  blanked first, as categorize.py does.
 - A check is written "category=term", with the term exactly as in
   config/categories.csv (e.g. "safety and harmful content=safety"). Only items
   that got that category through that term (column category_terms) are used.
@@ -30,6 +35,7 @@ Examples:
     python check_terms.py
     python check_terms.py --check "AI companions and toys=humanoid robot*" --sample-size 40
     python check_terms.py --seed 2 --out-dir /tmp/term_check
+    python check_terms.py --kind effect --check "harm=risk*" --check "benefit=support*" --out-dir /tmp/effect_check
 """
 
 import argparse
@@ -78,6 +84,11 @@ def has_term(category_terms, category, term):
     return False
 
 
+def has_effect_term(terms, term):
+    """Return True if `term` is in a comma-separated benefit_terms or harm_terms value."""
+    return term in terms.split(", ")
+
+
 def neighbours(text, match):
     """Return (word before, word after) a match, lower case, '' at the edges."""
     before = re.findall(WORD, text[:match.start()])
@@ -97,8 +108,11 @@ def main():
     parser.add_argument("--in", dest="inp", default="data/clean/items_tagged.csv", help="tagged items (default: data/clean/items_tagged.csv)")
     parser.add_argument("--check", action="append",
                         help=f"category=term to check; repeat for several (default: {DEFAULT_CHECKS})")
-    parser.add_argument("--exclusions", default=categorize.EXCLUSIONS_FILE,
-                        help=f"phrases blanked before matching, as in categorize.py (default: {categorize.EXCLUSIONS_FILE})")
+    parser.add_argument("--kind", choices=["category", "effect"], default="category",
+                        help="check category terms (category=term) or effect terms (direction=term) (default: category)")
+    parser.add_argument("--exclusions", default=None,
+                        help=f"phrases blanked before matching, as in categorize.py (default: {categorize.EXCLUSIONS_FILE}, "
+                             f"or {categorize.EFFECT_EXCLUSIONS_FILE} with --kind effect)")
     parser.add_argument("--fields", default="title,text", help="fields matched, as in categorize.py (default: title,text)")
     parser.add_argument("--sample-size", type=int, default=SAMPLE_SIZE, help=f"items drawn per check (default: {SAMPLE_SIZE})")
     parser.add_argument("--seed", type=int, default=SEED, help=f"random seed of the sample (default: {SEED})")
@@ -109,13 +123,23 @@ def main():
     items = pd.read_csv(args.inp, dtype=str, keep_default_na=False)
     fields = [field.strip() for field in args.fields.split(",")]
     texts = items[fields].agg(" ".join, axis=1)
-    exclusions = categorize.load_exclusions(args.exclusions)
+    if args.kind == "effect":
+        if not args.check:
+            parser.error("--kind effect needs at least one --check direction=term")
+        exclusions = categorize.load_exclusions(args.exclusions or categorize.EFFECT_EXCLUSIONS_FILE, key="direction")
+    else:
+        exclusions = categorize.load_exclusions(args.exclusions or categorize.EXCLUSIONS_FILE)
 
     neighbour_rows, sample_rows = [], []
     for check in args.check or DEFAULT_CHECKS:
         category, term = parse_check(check)
         pattern = common.terms_pattern([term])
-        tagged = items["category_terms"].map(lambda value: has_term(value, category, term))
+        if args.kind == "effect":
+            if category not in categorize.DIRECTIONS:
+                parser.error(f"check '{check}': direction must be one of {categorize.DIRECTIONS}")
+            tagged = items[f"{category}_terms"].map(lambda value: has_effect_term(value, term))
+        else:
+            tagged = items["category_terms"].map(lambda value: has_term(value, category, term))
         print(f"\n== {check}: {tagged.sum()} items")
         if not tagged.any():
             continue

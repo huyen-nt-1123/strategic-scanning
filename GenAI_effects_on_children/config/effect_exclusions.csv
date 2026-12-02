@@ -1,0 +1,18 @@
+direction,phrase,note
+harm,risk factor*,"medical and research-method wording, not a harm from AI; added 2 Dec (neighbour word after 'risk' in 20 items)"
+harm,risk assessment*,same (15 items)
+harm,risk stratification,same (12 items)
+harm,risk prediction*,same (11 items)
+harm,risk score*,same
+harm,risk of bias,systematic-review method wording
+harm,life threatening,medical wording (6 items)
+harm,dependent on,"'X is dependent on Y': a condition, not dependence on AI (35 items had 'dependen*' followed by 'on'; 'dependence on AI' is still matched)"
+harm,dependent variable*,research-method wording (4 items)
+harm,negative correlation*,statistics wording
+harm,false negative*,statistics wording
+benefit,health promotion,public-health wording
+benefit,facilitating condition*,technology-acceptance model term (10 items)
+benefit,positive attitude*,"an opinion about AI, not an effect on children (38 items with 'attitude(s)' after 'positive')"
+benefit,positive perception*,same (16 items)
+benefit,positive correlation*,statistics wording
+benefit,false positive*,statistics wording

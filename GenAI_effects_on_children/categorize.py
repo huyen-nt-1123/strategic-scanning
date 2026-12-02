@@ -44,6 +44,26 @@ Categories (word list config/categories.csv, columns term, category, pestle):
 - excluded_phrases: the excluded phrases found, as "category: phrase, ...",
   so every blanked match can be traced.
 
+Effect direction (word list config/effect_terms.csv, columns term,
+direction, note; direction is "benefit" or "harm"; added 2 Dec):
+
+- It records which way an item says GenAI acts on children, from the words
+  it uses: benefit words (improve, enhance, support...) or harm words (risk,
+  harm, concern...). It measures the wording adults use, not whether the
+  effect is real or how big it is.
+- benefit_terms, harm_terms: the terms of each direction found in the same
+  fields as the categories (--fields), joined by ", ", so every label can be
+  checked.
+- effect_direction: "benefit" if only the benefit side has at least
+  --min-effect-terms different terms, "harm" if only the harm side has, "both"
+  if both sides have, "none" if neither. The default of 1 term is a judgement
+  call: a single word ("support") in a long abstract is weak evidence, and
+  abstracts have more words than headlines, so research items get a direction
+  more often than news.
+- Excluded phrases (config/effect_exclusions.csv, columns direction, phrase,
+  note) are blanked before a direction's terms are matched, as for the
+  categories (e.g. "risk of bias" is research method, not a harm to children).
+
 An item with no child term at all gets an empty age_band (clean.py should
 never let one through; the summary counts them).
 
@@ -61,6 +81,7 @@ Examples:
     python categorize.py
     python categorize.py --fields title
     python categorize.py --min-terms 2 --out /tmp/items_tagged.csv --term-counts /tmp/term_counts.csv
+    python categorize.py --min-effect-terms 2 --out /tmp/items_tagged.csv --term-counts /tmp/term_counts.csv
 """
 
 import argparse
@@ -86,18 +107,49 @@ FIELD_CHOICES = ["title", "text"]
 MIN_TERMS = 1
 # Phrases that must not count for a category (e.g. "AI literacy" for language development).
 EXCLUSIONS_FILE = "config/category_exclusions.csv"
+# Benefit and harm words that give each item its effect direction.
+EFFECT_TERMS_FILE = "config/effect_terms.csv"
+# Phrases that must not count for a direction (e.g. "risk of bias" is research method).
+EFFECT_EXCLUSIONS_FILE = "config/effect_exclusions.csv"
+# The two directions of the effect word list, in the order they are reported.
+DIRECTIONS = ["benefit", "harm"]
+# Labels of an item with both directions, and with neither.
+BOTH_LABEL = "both"
+NO_DIRECTION = "none"
+# Each direction needs at least this many different terms in an item; a judgement call.
+MIN_EFFECT_TERMS = 1
 
 
-def load_exclusions(path):
-    """Return {category: pattern of its excluded phrases}; {} if the file does not exist."""
+def load_exclusions(path, key="category"):
+    """Return {category (or direction, with key="direction"): pattern of its excluded phrases}; {} if the file does not exist."""
     path = Path(path)
     if not path.exists():
         return {}
     table = pd.read_csv(path, dtype=str, keep_default_na=False)
     table["phrase"] = table["phrase"].str.strip()
     table = table[table["phrase"] != ""]
-    return {category: common.terms_pattern(group["phrase"].tolist())
-            for category, group in table.groupby(table["category"].str.strip(), sort=False)}
+    return {name: common.terms_pattern(group["phrase"].tolist())
+            for name, group in table.groupby(table[key].str.strip(), sort=False)}
+
+
+def load_effect_terms(path):
+    """Read the effect word list; return {direction: terms}, stopping if a direction is unknown."""
+    table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    for column in ["term", "direction"]:
+        table[column] = table[column].str.strip()
+    table = table[table["term"] != ""]
+    unknown = set(table["direction"]) - set(DIRECTIONS)
+    if unknown:
+        raise ValueError(f"{path}: directions not handled by categorize.py: {sorted(unknown)} (use {DIRECTIONS})")
+    return {direction: table.loc[table["direction"] == direction, "term"].tolist() for direction in DIRECTIONS}
+
+
+def effect_label(found, min_terms):
+    """Return benefit / harm / both / none from {direction: terms found}."""
+    sides = [direction for direction in DIRECTIONS if len(found[direction]) >= min_terms]
+    if len(sides) == 2:
+        return BOTH_LABEL
+    return sides[0] if sides else NO_DIRECTION
 
 
 def blank_phrases(text, pattern):
@@ -191,6 +243,12 @@ def main():
                         help=f"fields the categories are matched in, comma-separated, from {FIELD_CHOICES} (default: title,text)")
     parser.add_argument("--min-terms", type=int, default=MIN_TERMS,
                         help=f"different terms a category needs in one item; a judgement call (default: {MIN_TERMS})")
+    parser.add_argument("--effect-terms", default=EFFECT_TERMS_FILE,
+                        help=f"benefit and harm word list (default: {EFFECT_TERMS_FILE})")
+    parser.add_argument("--effect-exclusions", default=EFFECT_EXCLUSIONS_FILE,
+                        help=f"phrases that do not count for a direction (default: {EFFECT_EXCLUSIONS_FILE})")
+    parser.add_argument("--min-effect-terms", type=int, default=MIN_EFFECT_TERMS,
+                        help=f"different terms a direction needs in one item; a judgement call (default: {MIN_EFFECT_TERMS})")
     parser.add_argument("--out", default="data/clean/items_tagged.csv", help="tagged items (default: data/clean/items_tagged.csv)")
     parser.add_argument("--term-counts", default="data/clean/category_term_counts.csv",
                         help="items per category and term (default: data/clean/category_term_counts.csv)")
@@ -201,6 +259,8 @@ def main():
         parser.error(f"--fields must be taken from {FIELD_CHOICES}")
     if args.min_terms < 1:
         parser.error("--min-terms must be at least 1")
+    if args.min_effect_terms < 1:
+        parser.error("--min-effect-terms must be at least 1")
 
     items = pd.read_csv(args.inp, dtype=str, keep_default_na=False)
     full = items["title"] + " " + items["text"]
@@ -236,6 +296,18 @@ def main():
     kept_categories = [[] if tag[0] == NO_CATEGORY else tag[0].split("; ") for tag in tags]
     counts = term_counts(found_per_item, kept_categories)
 
+    # Effect direction, in the same fields as the categories
+    effect_patterns = {direction: common.terms_pattern(terms) for direction, terms in load_effect_terms(args.effect_terms).items()}
+    effect_exclusions = load_exclusions(args.effect_exclusions, key="direction")
+    unknown = set(effect_exclusions) - set(DIRECTIONS)
+    if unknown:
+        parser.error(f"{args.effect_exclusions}: directions not in {DIRECTIONS}: {sorted(unknown)}")
+    effects = [{direction: common.find_terms(pattern, blank_phrases(text, effect_exclusions.get(direction)))
+                for direction, pattern in effect_patterns.items()} for text in chosen]
+    for direction in DIRECTIONS:
+        items[f"{direction}_terms"] = [", ".join(found[direction]) for found in effects]
+    items["effect_direction"] = [effect_label(found, args.min_effect_terms) for found in effects]
+
     # Save
     for path, table in [(Path(args.out), items), (Path(args.term_counts), counts)]:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -270,6 +342,19 @@ def main():
     for category, group in counts.groupby("category", sort=False):
         top = ", ".join(f"{t} {s:.0%}" for t, s in zip(group["term"].head(3), group["share_of_category"].head(3)))
         print(f"  {category}: {top}")
+    print(f"\nEffect direction ({args.effect_terms}, min terms per direction: {args.min_effect_terms}):")
+    order = DIRECTIONS + [BOTH_LABEL, NO_DIRECTION]
+    print(items["effect_direction"].value_counts().reindex(order, fill_value=0).to_string())
+    print("\nEffect direction per source type (share of the source type's items):")
+    print(pd.crosstab(items["source_type"], items["effect_direction"], normalize="index").reindex(columns=order, fill_value=0).round(3).to_string())
+    per_cat = pd.DataFrame([(c, d) for kept, d in zip(kept_categories, items["effect_direction"]) for c in kept],
+                           columns=["category", "effect_direction"])
+    print("\nEffect direction per category (items; an item can have several categories):")
+    print(pd.crosstab(per_cat["category"], per_cat["effect_direction"]).reindex(columns=order, fill_value=0).to_string())
+    print("\nItems per effect term (top 10 per direction):")
+    for direction in DIRECTIONS:
+        terms = pd.Series([t for v in items[f"{direction}_terms"] for t in v.split(", ") if t]).value_counts().head(10)
+        print(f"  {direction}: " + ", ".join(f"{t} {n}" for t, n in terms.items()))
     print(f"\nSaved {args.out} and {args.term_counts}")
 
 

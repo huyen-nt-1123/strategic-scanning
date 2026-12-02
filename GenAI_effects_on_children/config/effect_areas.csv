@@ -1,0 +1,11 @@
+category,group,display_name,note
+learning and school,child_life_area,Learning & school,"decided 2 Dec: an area of a child's life where an effect can be reported"
+language and cognitive development,child_life_area,Language & thinking,same
+socio-emotional and mental health,child_life_area,Emotions & mental health,same
+safety and harmful content,child_life_area,Safety & harmful content,same
+privacy and data,child_life_area,Privacy & data,same
+screen time and play,child_life_area,Play & screen time,same
+inequality and access,child_life_area,Inequality & access,same
+AI companions and toys,context,AI companions & toys (product),"decided 2 Dec: the product that carries the effect, not an area of the child's life"
+parenting,context,Parenting (adults' response),"decided 2 Dec: adults responding, not an effect on the child"
+regulation and policy,context,Regulation & policy (adults' response),same

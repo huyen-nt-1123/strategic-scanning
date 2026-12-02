@@ -1,0 +1,19 @@
+term,direction,note
+improv*,benefit,"improve, improved, improvement. Checked 2 Dec (seed-0 sample of check_terms.py): 6 of 12 frame an effect; the others are aims or method"
+enhanc*,benefit,"enhance, enhanced. Checked 2 Dec: 6 of 12; many are aims ('to enhance')"
+benefit*,benefit,"benefit, benefits ('beneficial' is a separate term). Neighbours 2 Dec: 'potential/perceived benefits', 'benefits and challenges'"
+beneficial,benefit,
+foster*,benefit,"foster, fostering. Checked 2 Dec: 6 of 10"
+promot*,benefit,"promote, promoting. Checked 2 Dec: 5 of 10; 'health promotion' excluded"
+facilitat*,benefit,"facilitate, facilitates. Checked 2 Dec: 6 of 10; 'facilitating conditions' excluded (a technology-acceptance model term)"
+positive,benefit,"Checked 2 Dec: 5 of 10; attitudes and perceptions towards AI excluded (opinions about AI, not effects on children)"
+risk*,harm,"risk, risks, risky. Checked 2 Dec: 9 of 12; medical and research-method phrases excluded"
+harm*,harm,"harm, harmful (self-harm included)"
+concern*,harm,"concern, concerns. Checked 2 Dec: 11 of 12 ('ethical concerns', 'raises concerns about')"
+negative*,harm,"negative, negatively. Checked 2 Dec: 6 of 10; 'negative correlation' excluded"
+dependen*,harm,"dependence, dependency. Checked 2 Dec: 6 of 10; 'dependent on' and 'dependent variable' excluded"
+addict*,harm,"addiction, addictive"
+threat*,harm,"threat, threats, threaten; 'life-threatening' excluded"
+danger*,harm,"danger, dangerous"
+inappropriate,harm,
+exploit*,harm,"exploit, exploitation"
