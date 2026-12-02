@@ -13,18 +13,22 @@ A missing input stops the run and names the script to run first.
 
 Outputs (no date or time of the run is written, so the same inputs give the
 same files):
-  reports/<date>.md      the weekly report: key numbers, six charts with one line
-                         each, what is new, then an appendix of every detail table
-  reports/charts/<date>/<n>_<chart>.png  the six chart pictures linked by the report
-  reports/dashboard.html the same six charts on one screen (3 x 2 tiles), each
-                         tile's tables in a "Details" pop-up
+  reports/<date>.md      the weekly report: key numbers, five charts and the
+                         weak-signal table with one line each, what is new, then
+                         an appendix of every detail table
+  reports/charts/<date>/<n>_<chart>.png  the five chart pictures linked by the report
+                         (the folder's older pictures are removed first)
+  reports/dashboard.html one page to read top to bottom: what the scan is, what it
+                         measured (the "findings" list below), then the six
+                         sections, each with its tables under "Show the numbers",
+                         then how the scan works (glossary, topics, log)
   with --save-snapshot: data/snapshots/<date>/ (items.csv, topics.csv,
       weak_signals.csv, risk_evidence.csv), the base of the next comparison.
 
 <date> is --date, by default the date of the newest item (not today's date,
 so a rerun on the same data gives the same file name).
 
-The six charts (drawn by report_charts.py, wording in report_labels.csv, kind "chart"):
+The seven sections (charts drawn by report_charts.py, wording in report_labels.csv, kind "chart"):
   1. Effects: per area of a child's life (config/effect_areas.csv, group
      child_life_area), of the items that state a direction (effect_direction of
      categorize.py: benefit, harm or both), the % framed as harm, both and
@@ -44,9 +48,19 @@ The six charts (drawn by report_charts.py, wording in report_labels.csv, kind "c
      the bubbles, names and counts in a list beside them).
   5. Evidence: share of items per source type (plus a "children" row: none are
      collected) and per age group.
-  6. Weak signals: the first --signals-shown rows of weak_signals.csv, items in
-     the baseline and the recent window. Which terms are weak signals is decided
-     by trends.py and its options, not here.
+  6. Rising topics: the topics of cluster.py (not the leftovers, not out of
+     scope) with at least --min-topic-recent items in the recent window, ranked
+     by growth in weighted share (trends_rising.csv; a topic absent from the
+     baseline ranks first), the first --topics-rising drawn as baseline share
+     (hollow) against recent share (filled). Names from config/topic_names.csv
+     (--topic-names, the analyst's names keyed by the topic_name of cluster.py);
+     a topic without a name is shown by its typical words and listed at the end
+     of the run (topic names change when cluster.py is rerun).
+  7. Weak signals: a table (not a chart) of the first --signals-shown rows of
+     weak_signals.csv: the phrase, items in the baseline and the recent window,
+     growth, the source types, and the newest example linked to its item (the
+     url is found by matching the example title in the items). Which terms are
+     weak signals is decided by trends.py and its options, not here.
   Attention up / down (charts 3 and 4): a share change within --flat-change
   points is drawn as "about the same" (a judgement call).
 
@@ -54,7 +68,16 @@ The chart pictures are made with kaleido, which needs a Chrome it can start. If
 it fails, the report says so in place of each picture and the run goes on
 (the dashboard does not need them); --no-png skips them.
 
-Appendix (also in the dashboard's pop-ups): the tables behind each chart; the
+"What the scan measured" (top of the dashboard and of the report): one sentence
+per section, each a count or share read from the same tables as the charts:
+the direction shares; the area with the highest harm share and the one with
+the highest benefit share; harm and benefit share in the first and the last
+complete quarter drawn; the area whose share rose most and fell most; the
+risk(s) with the highest analyst score and the risk with the most recent items;
+the share of items naming an age in 0-8 and naming 0-2; the number of weak
+signals against the chance check. The sentences state numbers, not causes.
+
+Appendix (also under "Show the numbers" in the dashboard): the tables behind each chart; the
 topic table (one row per topic, not the leftovers, not out of scope: items,
 both windows, growth, source types, its --examples newest items as links; the
 --topics-shown topics with the most recent items plus every possible new
@@ -80,7 +103,10 @@ of the category table come from trends.py's file.
 
 The dashboard draws its charts with plotly. By default the plotly script is
 loaded from the internet (--plotly-js cdn); with --plotly-js inline it is
-copied into the file (about 4 MB), so the page works offline.
+copied into the file (about 4 MB), so the page works offline. Its look follows
+the "Architectural Ledger" design system (DESIGN.md at the vault root): Manrope
+headings, Inter text (loaded from Google Fonts, system fonts when offline),
+layers of background colour instead of borders, numbers right-aligned.
 
 Most wording for readers (section titles, chart titles, captions, legend and
 axis names, one-line explanations of each table, column headings, the plain
@@ -138,7 +164,16 @@ OUT_DIR = Path("reports")
 # Pictures of the charts for the Markdown report: <out-dir>/charts/<date>/<n>_<chart>.png (one folder per report, so old reports keep theirs).
 CHART_SUBDIR = "charts"
 # Width and height in pixels of each chart picture (before --png-scale).
-PNG_SIZE = {"effects": (900, 420), "framing": (900, 380), "attention": (900, 460), "risks": (900, 520), "evidence": (900, 380), "signals": (900, 340)}
+PNG_SIZE = {"effects": (900, 420), "framing": (900, 380), "volume": (900, 380), "attention": (900, 460), "topics": (900, 400), "risks": (900, 520)}
+# The seven sections of the report and the dashboard, in reading order; every key but "signals" has a chart.
+SECTIONS = ["effects", "framing", "volume", "attention", "topics", "signals", "risks"]
+# Dashboard weak-signal card: longest example title shown, in characters (the full table is in the report).
+DASHBOARD_EXAMPLE_WIDTH = 70
+# Dashboard grid: columns (out of 12) and plot height in pixels of each section's card, two cards per row.
+DASHBOARD_GRID = {"effects": (7, 380), "framing": (5, 380), "volume": (5, 400), "attention": (7, 400),
+                  "topics": (6, 400), "signals": (6, 400), "risks": (12, 440)}
+# The analyst's plain names of the topics, keyed by the topic_name written by cluster.py.
+TOPIC_NAMES_FILE = Path("config/topic_names.csv")
 # Which areas of a child's life each category is, and its short name (decided 2 Dec, see categorize.py).
 EFFECT_AREAS_FILE = Path("config/effect_areas.csv")
 # The analyst's risk register: its optional short_name column labels the risk chart.
@@ -148,8 +183,7 @@ HEADLINE_SOURCES = ["news", "policy"]
 # The values of effect_direction written by categorize.py, in a fixed order.
 DIRECTIONS = ["benefit", "harm", "both", "none"]
 SNAPSHOT_DIR = Path("data/snapshots")
-# The source types in a fixed order, each with its own colour (slots 1-4 of the validated
-# default palette, adjacent pairs pass the colour-blind check). Colour follows the source, never its rank.
+# The source types in a fixed order (their colours are in report_charts.SOURCE_TONES).
 SOURCE_COLORS = {"peer_reviewed": "#257de0", "preprint": "#f47230", "policy": "#00b894", "news": "#f2a600"}
 # Age bands that give an age inside 0-8 (see categorize.py).
 AGE_GIVEN = ["0-2", "3-5", "6-8"]
@@ -198,9 +232,10 @@ def html_table(table, raw=()):
     """Return a DataFrame as an HTML table; every value is escaped except the columns named in `raw` (already safe HTML)."""
     if table.empty:
         return "<p>(none)</p>"
-    head = "".join(f"<th>{html.escape(str(name))}</th>" for name in table.columns)
-    rows = "".join("<tr>" + "".join(f"<td>{cell(value) if name in raw else html.escape(cell(value))}</td>"
-                                    for name, value in zip(table.columns, row)) + "</tr>"
+    numeric = [pd.api.types.is_numeric_dtype(table[name]) for name in table.columns]
+    head = "".join(f"<th{' class=num' if num else ''}>{html.escape(str(name))}</th>" for name, num in zip(table.columns, numeric))
+    rows = "".join("<tr>" + "".join(f"<td{' class=num' if num else ''}>{cell(value) if name in raw else html.escape(cell(value))}</td>"
+                                    for name, num, value in zip(table.columns, numeric, row)) + "</tr>"
                    for row in table.itertuples(index=False))
     return f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
 
@@ -487,6 +522,19 @@ def attention_table(rising, areas):
     return table[["unit", "label", "group", "share_baseline", "share_recent", "change", "items_baseline", "items_recent"]].reset_index(drop=True)
 
 
+def rising_topics(rising, topics, names, min_recent, n):
+    """The `n` topics (not leftovers, not out of scope, >= min_recent recent items) with the largest growth in share; return (table, topics shown without a name)."""
+    found = rising[rising["kind"] == "topic"].merge(topics[["topic_name", "topic", "label"]], left_on="unit", right_on="topic_name")
+    found = found[(found["topic"] != int(OUTLIER_TOPIC)) & ~found["label"].str.startswith("out of scope")]
+    for column in ["items_baseline", "items_recent", "share_baseline", "share_recent", "change", "ratio"]:
+        found[column] = pd.to_numeric(found[column], errors="coerce")
+    found = found[found["items_recent"] >= min_recent]
+    found = found.assign(rank=found["ratio"].fillna(float("inf"))).sort_values(["rank", "items_recent", "unit"], ascending=[False, False, True], kind="stable").head(n)
+    named = found["unit"].map(names)
+    found["label"] = named.fillna(found["unit"].apply(lambda name: words_of(name, r"^\d+_")))
+    return found[["unit", "label", "share_baseline", "share_recent", "change", "ratio", "items_baseline", "items_recent"]].reset_index(drop=True), list(found.loc[named.isna(), "unit"])
+
+
 def risk_table(risks, register):
     """The risk evidence with the short name of each risk from the register (the full name when it has none)."""
     short = register.set_index("risk_id")["short_name"] if "short_name" in register.columns else pd.Series(dtype=str)
@@ -498,45 +546,75 @@ def risk_table(risks, register):
     return table.sort_values(["score", "risk_id"], ascending=[False, True], kind="stable").reset_index(drop=True)
 
 
-def evidence_tables(items, labels):
-    """Share of items per source type (plus a 'children' row with none collected) and per age group, with short plain names."""
-    sources = items["source_type"].value_counts().reindex(list(SOURCE_COLORS)[::-1], fill_value=0).sort_values(ascending=False)
-    sources = sources.rename(lambda name: labels.say("short", name)).rename_axis("label").reset_index(name="items")
-    sources.loc[len(sources)] = [labels.say("short", "children_source"), 0]
-    ages = items["age_band"].value_counts().rename(lambda name: labels.say("short", name)).rename_axis("label").reset_index(name="items")
-    for table in (sources, ages):
-        table["share_%"] = 100 * table["items"] / len(items)
-    return sources, ages
+def evidence_note(items, labels):
+    """One sentence of who wrote the items and which ages they name (shares of the items in scope)."""
+    sources = items["source_type"].value_counts(normalize=True).reindex(list(SOURCE_COLORS), fill_value=0)
+    by_source = ", ".join(f"{100 * share:.0f}% {labels.say('short', name).lower()}" for name, share in sources.items())
+    return (f"No item is written by children: {by_source}. {100 * items['age_band'].isin(AGE_GIVEN).mean():.0f}% of the items name an age "
+            f"between 0 and 8, and {100 * (items['age_band'] == '0-2').mean():.0f}% name 0 to 2.")
 
 
-def signals_table(weak, n, labels):
-    """The first `n` weak signals in the order of weak_signals.csv, topics named by their typical words."""
+def volume_table(monthly, months):
+    """Items per month and source type for the last `months` months, the total, and whether the month is not over."""
+    source = monthly[monthly["dimension"] == "source_type"].pivot_table(index="month", columns="value", values="items", fill_value=0)
+    source = source.reindex(columns=[name for name in SOURCE_COLORS if name in source.columns])
+    total = monthly[monthly["dimension"] == "all"].set_index("month")["items"]
+    partial = set(monthly.loc[monthly["partial_month"].astype(str) == "True", "month"])
+    table = source.assign(total=total).tail(months).rename_axis("month").reset_index()
+    table["partial"] = table["month"].isin(partial)
+    return table
+
+
+def per_month(items, recent_months, baseline_months):
+    """Average items per month in the recent and the baseline window."""
+    counts = items["window"].value_counts()
+    return counts.get("recent", 0) / recent_months, counts.get("baseline", 0) / baseline_months
+
+
+def signals_table(weak, n, labels, items):
+    """The first `n` weak signals in the order of weak_signals.csv, topics named by their typical words, with the url of the example title."""
     table = weak.head(n).copy()
     table["unit"] = [plain_name(unit, labels) if kind == "topic" else unit for kind, unit in zip(table["kind"], table["unit"])]
     for column in ["items_baseline", "items_recent"]:
         table[column] = pd.to_numeric(table[column])
+    urls = items.sort_values(["date", "id"], ascending=[False, True], kind="stable").drop_duplicates("title").set_index("title")["url"]
+    table["example_url"] = table["example_title"].map(urls).fillna("")
     return table
 
 
+def signals_view(ctx, fmt, width=None):
+    """The weak-signal table as readers see it: phrase, items before -> recent, growth, sources, linked newest example (titles cut at `width`)."""
+    rows, width = ctx["signals"], width or ctx["example_width"]
+    examples = [link(t, u, fmt, width) if u else (html.escape(shorten(t, width)) if fmt == "html" else shorten(t, width))
+                for t, u in zip(rows["example_title"], rows["example_url"])]
+    table = pd.DataFrame({"signal": rows["unit"], "items_change": [f"{a} → {b}" for a, b in zip(rows["items_baseline"], rows["items_recent"])],
+                          "growth": [f"x{float(r):.1f}" if str(r) not in ("", "nan") else ctx["labels"].say("text", "new_signal") for r in rows["ratio"]],
+                          "source_types_recent": rows["source_types_recent"],
+                          "example_title": examples})
+    return plain_table(table, ctx["labels"]), {ctx["labels"].say("column", "example_title")}
+
+
 def build_figures(ctx):
-    """Build the six plotly figures, in reading order, as (key, figure) pairs; titles from report_labels.csv."""
+    """Build the five plotly figures, in reading order, as (key, figure) pairs; titles from report_labels.csv."""
     L, V, flat = ctx["labels"], ctx["values"], ctx["flat_change"]
     say = lambda key, **extra: L.say("chart_text", key, **{**V, **extra})
-    sources, ages = ctx["evidence"]
     risks = ctx["risk_view"]
     impact_names = {int(value): L.say("impact", letter) for value, letter in zip(risks["impact_value"], risks["impact"])}
     figures = [("effects", charts.effects_chart(ctx["effects"], L.say("chart", "effects"), say)),
                ("framing", charts.framing_chart(ctx["framing"], L.say("chart", "framing"), say)),
                ("attention", charts.attention_chart(ctx["attention"], L.say("chart", "attention"), flat, say)),
+               ("topics", charts.attention_chart(ctx["rising_topics"], L.say("chart", "topics"), flat, say)),
                ("risks", charts.risk_chart(risks, L.say("chart", "risks"), flat, say, impact_names)),
-               ("evidence", charts.evidence_chart(sources, ages, L.say("chart", "evidence"), say)),
-               ("signals", charts.signals_chart(ctx["signals"], L.say("chart", "signals"), say))]
-    return figures
+               ("volume", charts.volume_chart(ctx["volume"], L.say("chart", "volume"), say, {name: L.say("short", name) for name in SOURCE_COLORS}))]
+    order = {key: n for n, key in enumerate(SECTIONS)}
+    return sorted(figures, key=lambda pair: order[pair[0]])
 
 
 def save_pngs(figures, folder, scale):
-    """Save each figure as <n>_<key>.png (kaleido); return {key: path} and the error text when the export fails."""
+    """Save each figure as <n>_<key>.png (kaleido), after removing this date's old pictures; return {key: path} and the error text when the export fails."""
     folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*.png"):  # charts are renumbered when sections change: no picture of an earlier layout stays behind
+        old.unlink()
     saved = {}
     for number, (key, fig) in enumerate(figures, start=1):
         path, (width, height) = folder / f"{number}_{key}.png", PNG_SIZE[key]
@@ -557,12 +635,56 @@ def picture(ctx, key):
 
 
 def key_numbers(ctx):
-    """One sentence of counts: newest item, items analysed and left out, and the direction shares."""
-    d, items = ctx["direction"], ctx["items"]
-    return (f"Newest item: {ctx['latest']:%Y-%m-%d}. Items analysed: {len(items)} ({ctx['n_out']} left out as out of scope). "
-            f"Of the {d['directional']} items whose text states a direction, {d['benefit']:.0f}% are framed as benefit, "
-            f"{d['harm']:.0f}% as harm and {d['both']:.0f}% as both; {d['none']:.0f}% of all items state none "
-            f"({d['none_headline']:.0f}% of those are news or policy items, which have a headline only).")
+    """One sentence of counts: newest item, items analysed and left out."""
+    return (f"Newest item: {ctx['latest']:%Y-%m-%d}. Items analysed: {len(ctx['items']):,} "
+            f"({ctx['n_out']:,} left out as out of scope).")
+
+
+def findings(ctx):
+    """One measured sentence per section, as (section key, sentence): counts and shares read from the chart tables, no causes."""
+    V, d, out = ctx["values"], ctx["direction"], []
+    out.append(("effects", f"Of the {d['directional']:,} items whose text states a direction, {d['benefit']:.0f}% frame it as a benefit, "
+                           f"{d['harm']:.0f}% as a harm and {d['both']:.0f}% as both. {d['none']:.0f}% of all items state no direction "
+                           f"({d['none_headline']:.0f}% of those are news or policy headlines)."))
+    effects = ctx["effects"].dropna(subset=["harm_%"])
+    if len(effects):
+        harm = effects.sort_values(["harm_%", "area"], ascending=[False, True], kind="stable").iloc[0]
+        good = effects.sort_values(["benefit_%", "area"], ascending=[False, True], kind="stable").iloc[0]
+        out[-1] = ("effects", out[-1][1] + f" Highest harm share: {harm['area']} ({harm['harm_%']:.0f}%). "
+                                           f"Highest benefit share: {good['area']} ({good['benefit_%']:.0f}%).")
+    framing = ctx["framing"][~ctx["framing"]["partial"]]
+    if len(framing) >= 2:
+        first, last = framing.iloc[0], framing.iloc[-1]
+        out.append(("framing", f"Framed as harm: {first['harm_%']:.0f}% of items in {first['quarter']}, {last['harm_%']:.0f}% in {last['quarter']}. "
+                               f"Framed as benefit: {first['benefit_%']:.0f}% then {last['benefit_%']:.0f}% (both include the items framed as both)."))
+    areas = ctx["attention"][ctx["attention"]["group"] == "child_life_area"]
+    if len(areas):
+        up = areas.sort_values(["change", "label"], ascending=[False, True], kind="stable").iloc[0]
+        down = areas.sort_values(["change", "label"], ascending=[True, True], kind="stable").iloc[0]
+        out.append(("attention", f"Last {V['recent_months']} months against the {V['baseline_months']} before: the largest rise in share is "
+                                 f"{up['label']} ({up['change']:+.1f} points), the largest fall {down['label']} ({down['change']:+.1f} points)."))
+    rising = ctx["rising_topics"]
+    if len(rising):
+        top = rising.iloc[0]
+        growth = f"x{top['ratio']:.1f}" if pd.notna(top["ratio"]) else "new"
+        out.append(("topics", f"Fastest-growing topic with at least {V['min_topic_recent']} recent items: {top['label']} "
+                              f"(share {top['share_baseline']:.1f}% to {top['share_recent']:.1f}%, {growth})."))
+    risks = ctx["risk_view"]
+    if len(risks):
+        top = risks[risks["score"] == risks["score"].max()]
+        most = risks.sort_values(["items_recent", "risk_id"], ascending=[False, True], kind="stable").iloc[0]
+        names = ", ".join(f"{r.risk_id} {r.short_name}" for r in top.itertuples())
+        out.append(("risks", f"Highest score in the analyst's rating: {names} ({int(top['score'].iloc[0])} of 25). "
+                             f"Most items in the recent period: {most['risk_id']} {most['short_name']} ({most['items_recent']} items)."))
+    recent, baseline = ctx["per_month"]
+    out.insert(2, ("volume", f"Items found per month: {recent:.0f} on average in the last {V['recent_months']} months, "
+                             f"{baseline:.0f} in the {V['baseline_months']} before."))
+    null, n = ctx["null"], len(ctx["weak"])
+    chance = (f"with the dates shuffled, the same rules find {null['weak_signals'].mean():.1f} on average, so they are leads to read, not findings"
+              if null is not None and len(null) and ("weak_found" not in null.columns or int(null["weak_found"].iloc[0]) == n)
+              else "the chance check was not run on this list")
+    out.append(("signals", f"{n} weak signals (rare phrases rising in at least {V['min_source_types']} kinds of source); {chance}."))
+    return out
 
 
 def risk_lines(ctx):
@@ -607,33 +729,34 @@ def appendix_tables(ctx, fmt):
             ("framing", "framing", plain_table(framing, L), ()),
             ("attention", "categories", plain_table(cats[["category", "items_baseline", "items_recent", "share_baseline", "share_recent", "change", "ratio", "n_source_types_recent"]], L), ()),
             ("risks", "risks", plain_table(risks, L), ()),
-            ("evidence", "sources_by_type", plain_table(by_source.reset_index(), L), ()),
-            ("evidence", "age_bands", plain_table(ages, L), ()),
+            ("topics", "rising_topics", plain_table(ctx["rising_topics"].drop(columns=["unit"]).rename(columns={"label": "topic"}), L), ()),
+            ("volume", "sources_by_type", plain_table(by_source.reset_index(), L), ()),
+            ("volume", "monthly", plain_table(ctx["monthly_table"], L), ()),
+            ("more", "age_bands", plain_table(ages, L), ()),
             ("signals", "weak", plain_table(weak, L), ()),
             ("more", "topic_overview", plain_table(overview, L), raw),
             ("more", "groups", plain_table(ctx["groups"][["group_name", "n_topics", "size", "first_date", "last_date"]], L), ()),
-            ("more", "monthly", plain_table(ctx["monthly_table"], L), ()),
             ("more", "log", plain_table(log, L), ())]
 
 
 def build_markdown(ctx):
-    """Assemble the Markdown report: key numbers, the six charts with one line each, what is new, then the appendix of tables."""
+    """Assemble the Markdown report: key numbers, what the scan measured, the six sections, what is new, then the appendix of tables."""
     L, V = ctx["labels"], ctx["values"]
     out = [f"# GenAI and children: weekly scan, {ctx['date']}", ""]
     if ctx["trend_items"] != len(ctx["items"]):
         out += [f"**Warning:** trends_monthly.csv counts {ctx['trend_items']} items but this report uses {len(ctx['items'])}: "
                 "rerun trends.py and risks.py on the current data (same --exclude-url), or the charts below do not match.", ""]
-    out += [L.explain("section", "about", **V), "", key_numbers(ctx), "", SOURCE_BIAS, ""]
+    out += [L.explain("section", "about", **V), "", key_numbers(ctx), "", SOURCE_BIAS + " " + evidence_note(ctx["items"], L), ""]
+    out += [f"**{L.say('text', 'findings_title')}**", ""] + [f"- **{L.say('finding', key)}.** {text}" for key, text in findings(ctx)] + [""]
     extra = {"risks": "\n".join(risk_lines(ctx)) + "\n",
-             "evidence": f"{100 * ctx['items']['age_band'].isin(AGE_GIVEN).mean():.1f}% of the items name an age inside 0-8.\n",
-             "signals": chance_sentence(ctx["null"], len(ctx["weak"])) + "\n\n" + "\n".join(
-                 f"- **{row.unit}** ({row.items_baseline} → {row.items_recent} items): {shorten(row.example_title, ctx['example_width'])}"
-                 for row in ctx["signals"].itertuples()) + "\n"}
-    for number, (key, _) in enumerate(ctx["figures"], start=1):
-        out += [f"## {number}. {L.say('chart', key)}", "", L.explain("chart", key, **V), "", picture(ctx, key)]
+             "signals": chance_sentence(ctx["null"], len(ctx["weak"])) + "\n\n" + md_table(signals_view(ctx, "md")[0])}
+    for number, key in enumerate(SECTIONS, start=1):
+        out += [f"## {number}. {L.say('chart', key)}", "", L.explain("chart", key, **V), ""]
+        if key in PNG_SIZE:
+            out += [picture(ctx, key)]
         if key in extra:
             out += [extra[key]]
-    out += [f"## {len(ctx['figures']) + 1}. {unnumbered(L.say('section', 'new'))}", "", new_sentence(ctx), ""]
+    out += [f"## {len(SECTIONS) + 1}. {unnumbered(L.say('section', 'new'))}", "", new_sentence(ctx), ""]
     if ctx["previous"] is not None:
         new_items = ctx["new"][0]
         shown_new = new_items.assign(date=new_items["date"].dt.strftime("%Y-%m-%d"))[["date", "source_type", "title"]].head(ctx["show"])
@@ -649,83 +772,118 @@ def build_markdown(ctx):
     return "\n".join(out)
 
 
+def numbers_block(tables):
+    """The tables of one section as HTML, each with its title and one-line note."""
+    return "".join(f"<h4>{html.escape(title)}</h4><p class='note'>{html.escape(note)}</p><div class='scroll'>{body}</div>" for title, note, body in tables)
+
+
 def build_dashboard(ctx, plotly_js):
-    """Assemble a one-screen dashboard: a header of key numbers, six chart tiles in a 3 x 2 grid, each table in a pop-up."""
+    """Assemble the dashboard: title, objective and big numbers, then the six cards two per row; every explanation and table in closed toggles."""
     L, V = ctx["labels"], ctx["values"]
-    config = {"responsive": True, "displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"]}
+    config = {"responsive": True, "displaylogo": False, "displayModeBar": False}
     tables = appendix_tables(ctx, "html")
-    tiles, dialogs = [], []
-    for number, (key, fig) in enumerate(ctx["figures"]):
-        fig = go.Figure(fig).update_layout(title=None, height=None, autosize=True, margin=dict(t=30))
-        side = ""
-        if key == "risks":  # a tile is too small for two-line labels: numbers on the bubbles, names and counts in a list beside them
-            fig.update_traces(text=list(ctx["risk_view"]["risk_id"]), textposition="top center", selector=dict(mode="markers+text"))
-            side = "<ol class='risk-list'>" + "".join(
-                f"<li><b>{html.escape(r.risk_id)} {html.escape(r.short_name)}</b> <span title='{html.escape(r.risk)}'>score {r.score}</span>"
-                f"<br><span class='n'>{html.escape(L.say('chart_text', 'risk_counts', recent=r.items_recent, all=r.items))}</span></li>" for r in ctx["risk_view"].itertuples()) + "</ol>"
-        body = fig.to_html(full_html=False, include_plotlyjs=plotly_js if number == 0 else False, div_id=f"chart-{key}",
-                           default_height="100%", default_width="100%", config=config)
-        mine = "".join(f"<h4>{html.escape(unnumbered(L.say('table', tkey)))}</h4><p class='note'>{html.escape(L.explain('table', tkey, **V))}</p>{html_table(table, raw)}"
-                       for group, tkey, table, raw in tables if group == key)
+    figures = dict(ctx["figures"])
+    more_label = html.escape(L.say("text", "show_numbers"))
+    cards, first = [], True
+    for key in SECTIONS:
+        span, height = DASHBOARD_GRID[key]
+        if key in figures:
+            fig = go.Figure(figures[key]).update_layout(title=None, height=height, autosize=True, margin=dict(t=36, b=30, l=8))
+            if key == "risks":  # a card is narrower than the report picture: smaller label text so neighbouring labels do not touch
+                fig.update_traces(textfont_size=9.5, selector=dict(mode="markers+text"))
+            main = fig.to_html(full_html=False, include_plotlyjs=plotly_js if first else False, div_id=f"chart-{key}",
+                               default_width="100%", default_height=f"{height}px", config=config)
+            first = False
+        else:
+            view, raw = signals_view(ctx, "html", DASHBOARD_EXAMPLE_WIDTH)
+            view = view.drop(columns=[L.say("column", "source_types_recent")])
+            main = f"<div class='scroll signals' style='max-height:{height}px'>{html_table(view, raw)}</div>"
+        mine = [(unnumbered(L.say("table", tkey)), L.explain("table", tkey, **V), html_table(table, raw)) for group, tkey, table, raw in tables if group == key]
         if key == "risks":
-            mine += f"<h4>{html.escape(L.say('table', 'risk_examples'))}</h4>" + "".join(risk_examples(ctx, "html"))
-        caption = L.explain("chart", key, **V)
-        dialogs.append(f"<dialog id='d-{key}'><button class='close' aria-label='Close'>×</button><h3>{html.escape(L.say('chart', key))}</h3>"
-                       f"<p class='note'>{html.escape(caption)}</p>{mine}</dialog>")
-        tiles.append(f"<section class='tile t-{key}'><div class='head'><h2>{html.escape(L.say('chart', key))}</h2>"
-                     f"<button data-open='d-{key}'>Details</button></div><p class='cap' title='{html.escape(caption)}'>{html.escape(caption)}</p>"
-                     f"<div class='body'><div class='plot'>{body}</div>{side}</div></section>")
-    more = "".join(f"<h4>{html.escape(unnumbered(L.say('table', tkey)))}</h4><p class='note'>{html.escape(L.explain('table', tkey, **V))}</p>{html_table(table, raw)}"
-                   for group, tkey, table, raw in tables if group == "more")
+            mine.append((L.say("table", "risk_examples"), L.explain("table", "risk_examples", **V), "".join(risk_examples(ctx, "html"))))
+        if key == "signals":
+            mine.insert(0, (L.say("text", "chance_title"), chance_sentence(ctx["null"], len(ctx["weak"])), ""))
+        cards.append(f"""<section class="card" style="grid-column: span {span}" id="{key}">
+  <h2>{html.escape(L.say('chart', key))}</h2><p class="sub">{html.escape(L.say('chart_short', key, **V))}</p>
+  {main}
+  <details><summary>{more_label}</summary><p class="read">{html.escape(L.explain('chart', key, **V))}</p>{numbers_block(mine)}</details>
+</section>""")
+    more = [(unnumbered(L.say("table", tkey)), L.explain("table", tkey, **V), html_table(table, raw)) for group, tkey, table, raw in tables if group == "more"]
     glossary = "".join(f"<dt>{html.escape(key)}</dt><dd>{html.escape(L.explain('glossary', key, **V))}</dd>" for key in L.table["glossary"])
-    dialogs.append(f"<dialog id='d-about'><button class='close' aria-label='Close'>×</button><h3>{html.escape(L.say('section', 'about'))}</h3>"
-                   f"<p>{html.escape(L.explain('section', 'about', **V))}</p><p>{html.escape(SOURCE_BIAS)}</p>"
-                   f"<p>{html.escape(new_sentence(ctx))}</p><h4>{html.escape(L.say('section', 'glossary'))}</h4><dl>{glossary}</dl>{more}</dialog>")
-    d = ctx["direction"]
-    chips = [(f"{len(ctx['items'])}", L.say("text", "chip_items")), (f"{ctx['n_out']}", L.say("text", "chip_out")),
-             (f"{d['benefit']:.0f}% / {d['harm']:.0f}% / {d['both']:.0f}%", L.say("text", "chip_direction")),
-             (f"{d['none']:.0f}%", L.say("text", "chip_none")), (f"{ctx['latest']:%Y-%m-%d}", L.say("text", "chip_newest"))]
-    chip_html = "".join(f"<span class='chip'><b>{html.escape(v)}</b> {html.escape(t)}</span>" for v, t in chips)
-    title = f"GenAI and children: scan dashboard, {ctx['date']}"
+    d, (recent, baseline) = ctx["direction"], ctx["per_month"]
+    metrics = [(f"{len(ctx['items']):,}", L.say("text", "chip_items")),
+               (f"{recent:.0f}", L.say("text", "chip_per_month", before=f"{baseline:.0f}", **V)),
+               (f"{d['benefit']:.0f}%", L.say("text", "chip_benefit")), (f"{d['harm']:.0f}%", L.say("text", "chip_harm")),
+               (f"{d['both']:.0f}%", L.say("text", "chip_both")), (f"{len(ctx['weak'])}", L.say("text", "chip_signals"))]
+    metric_html = "".join(f"<div class='metric'><span class='value'>{html.escape(v)}</span><span class='label'>{html.escape(t)}</span></div>" for v, t in metrics)
+    title = L.say("text", "dashboard_title")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
+<title>{html.escape(title)}, {ctx['date']}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap">
 <style>
+/* "Architectural Ledger": layers of background colour instead of borders, sharp corners, charcoal ink, Manrope headings, Inter data. */
+:root {{ --surface: #f8f9ff; --low: #eff4ff; --card: #ffffff; --highest: #d3e4fe; --ink: #0b1c30; --muted: #444748;
+  --outline: #c4c7c7; --head: Manrope, Inter, system-ui, sans-serif; --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }}
 * {{ box-sizing: border-box; }}
-html, body {{ height: 100%; margin: 0; }}
-body {{ font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #191919; background: #f4f5f7; display: grid; grid-template-rows: auto 1fr; }}
-header {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #e2e4e8; }}
-header h1 {{ font-size: 16px; margin: 0; margin-right: auto; }}
-.chip {{ font-size: 12px; color: #555; }} .chip b {{ color: #191919; font-variant-numeric: tabular-nums; }}
-main {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px; min-height: 0; }}
-.tile {{ background: #fff; border: 1px solid #e2e4e8; border-radius: 6px; padding: 8px 10px 4px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }}
-.t-effects {{ grid-column: span 5; }} .t-framing {{ grid-column: span 3; }} .t-attention {{ grid-column: span 4; }}
-.t-risks {{ grid-column: span 5; }} .t-evidence {{ grid-column: span 4; }} .t-signals {{ grid-column: span 3; }}
-.head {{ display: flex; align-items: baseline; gap: 8px; }} .head h2 {{ font-size: 13.5px; margin: 0; flex: 1; }}
-.cap {{ margin: 2px 0 0; color: #666; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.body {{ flex: 1; min-height: 0; display: flex; gap: 8px; }} .plot {{ flex: 1; min-width: 0; min-height: 0; }} .plot > div {{ height: 100%; }}
-.risk-list {{ list-style: none; margin: 28px 0 0; padding: 0; width: 38%; font-size: 11.5px; overflow-y: auto; display: grid; gap: 4px; align-content: start; }}
-.risk-list .n {{ color: #666; font-variant-numeric: tabular-nums; }}
-button {{ font: inherit; font-size: 12px; border: 1px solid #d0d4da; background: #fff; border-radius: 4px; padding: 2px 8px; cursor: pointer; color: #191919; }}
-button:hover {{ background: #f0f2f5; }} button:focus-visible {{ outline: 2px solid #257de0; outline-offset: 1px; }}
-dialog {{ width: min(1100px, 94vw); max-height: 88vh; border: 1px solid #d0d4da; border-radius: 8px; padding: 18px 22px; }}
-dialog::backdrop {{ background: rgba(25, 25, 25, .35); }} dialog h3 {{ margin-top: 0; }} dialog h4 {{ margin: 18px 0 4px; }}
-.close {{ float: right; font-size: 18px; line-height: 1; }}
-table {{ border-collapse: collapse; font-size: 12px; display: block; overflow-x: auto; }} th, td {{ border-bottom: 1px solid #e6e6e6; padding: 3px 8px; text-align: left; vertical-align: top; }}
-th {{ color: #666; font-weight: 600; }} .note {{ color: #555; }} dt {{ font-weight: 600; margin-top: 6px; }} dd {{ margin: 0 0 0 14px; }}
-@media (max-width: 1100px), (max-height: 640px) {{
-  body {{ display: block; height: auto; }} main {{ grid-template-columns: 1fr; grid-template-rows: none; }}
-  .tile {{ grid-column: auto !important; height: 440px; }}
-}}
+body {{ margin: 0; background: var(--surface); color: var(--ink); font: 14px/1.5 var(--body); }}
+a {{ color: var(--ink); text-decoration-color: var(--outline); text-underline-offset: 3px; }} a:hover {{ text-decoration-color: var(--ink); }}
+.wrap {{ max-width: 1360px; margin: 0 auto; padding: 0 28px; }}
+header {{ padding: 36px 0 20px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; }}
+.titles {{ flex: 1 1 560px; }}
+.eyebrow {{ font: 600 11.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }}
+h1 {{ margin: 6px 0 8px; font: 800 clamp(1.8rem, 3vw, 2.6rem)/1.1 var(--head); letter-spacing: -.02em; }}
+.objective {{ margin: 0; font-size: 15px; color: var(--muted); max-width: 760px; }}
+.jump {{ font: 600 12px var(--body); color: var(--muted); }}
+.metrics {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: var(--low); margin-bottom: 20px; }}
+.metric {{ background: var(--card); padding: 14px 18px; }}
+.metric .value {{ display: block; font: 700 2rem/1.15 var(--head); font-variant-numeric: tabular-nums; }}
+.metric .label {{ display: block; font: 500 12px var(--body); color: var(--muted); }}
+main {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }}
+.card {{ background: var(--card); padding: 18px 20px 14px; border-radius: 2px; min-width: 0; }}
+.card h2 {{ margin: 0; font: 700 17px/1.3 var(--head); }}
+.sub {{ margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }}
+.read, .note {{ margin: 0 0 10px; font-size: 12.5px; color: var(--muted); max-width: 820px; }}
+details {{ margin-top: 10px; background: var(--low); padding: 8px 14px; border-radius: 2px; }}
+summary {{ cursor: pointer; font: 600 11.5px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }}
+details[open] summary {{ margin-bottom: 8px; }}
+details details {{ background: var(--card); margin-top: 6px; }} details details summary {{ text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--ink); }}
+h4 {{ margin: 16px 0 4px; font: 700 13.5px var(--head); }}
+.scroll {{ overflow-x: auto; }} .signals {{ overflow-y: auto; margin-top: 12px; }}
+table {{ border-collapse: separate; border-spacing: 0 2px; font-size: 12.5px; width: 100%; }}
+th {{ text-align: left; font: 600 11.5px var(--body); color: var(--muted); padding: 6px 10px; vertical-align: bottom; position: sticky; top: 0; background: var(--card); }}
+details th {{ background: var(--low); }}
+td {{ padding: 7px 10px; vertical-align: top; }}
+tbody tr:nth-child(odd) td {{ background: rgba(211, 228, 254, .35); }} tbody tr:hover td {{ background: var(--highest); }}
+th.num, td.num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.signals td:first-child {{ font-weight: 600; white-space: nowrap; }} .signals td:nth-child(2), .signals td:nth-child(3) {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}
+.about {{ margin-top: 40px; background: var(--low); padding: 36px 0 56px; }}
+.about h2 {{ margin: 0 0 12px; font: 700 1.25rem var(--head); }} .about p {{ max-width: 900px; color: var(--muted); margin: 0 0 10px; }}
+.about details {{ background: var(--card); }}
+dl {{ display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; font-size: 13px; }} dt {{ font-weight: 600; }} dd {{ margin: 0; color: var(--muted); }}
+@media (max-width: 1000px) {{ .card {{ grid-column: 1 / -1 !important; }} .metrics {{ grid-template-columns: repeat(3, 1fr); }} }}
+@media (max-width: 600px) {{ .wrap {{ padding: 0 14px; }} .metrics {{ grid-template-columns: repeat(2, 1fr); }} }}
 </style></head><body>
-<header><h1>{html.escape(title)}</h1>{chip_html}<button data-open="d-about">About, glossary, topics, log</button></header>
-<main>{''.join(tiles)}</main>
-{''.join(dialogs)}
+<div class="wrap">
+  <header><div class="titles">
+    <span class="eyebrow">{html.escape(L.say('text', 'dashboard_eyebrow'))} · {ctx['latest']:%d %B %Y}</span>
+    <h1>{html.escape(title)}</h1>
+    <p class="objective">{html.escape(L.say('text', 'dashboard_objective'))}</p></div>
+    <a class="jump" href="#about">{html.escape(L.say('text', 'disclaimer_title'))} ↓</a>
+  </header>
+  <div class="metrics">{metric_html}</div>
+  <main>{''.join(cards)}</main>
+</div>
+<section class="about" id="about"><div class="wrap">
+  <h2>{html.escape(L.say('text', 'disclaimer_title'))}</h2>
+  <p>{html.escape(SOURCE_BIAS)} {html.escape(evidence_note(ctx['items'], L))}</p>
+  <p>{html.escape(L.explain('section', 'about', **V))} {html.escape(key_numbers(ctx))} {html.escape(new_sentence(ctx))}</p>
+  <details><summary>{html.escape(L.say('section', 'glossary'))}</summary><dl>{glossary}</dl></details>
+  {''.join(f"<details><summary>{html.escape(t)}</summary><p class='note'>{html.escape(n)}</p><div class='scroll'>{b}</div></details>" for t, n, b in more)}
+</div></section>
 <script>
-document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.open).showModal()));
-document.querySelectorAll("dialog .close").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => {{ if (e.target === d) d.close(); }}));
-// plotly measures each chart when it is drawn; resize once the grid has its final size
+// plotly measures each chart when it is drawn; resize once the fonts and the grid are final
 window.addEventListener("load", () => document.querySelectorAll(".plotly-graph-div").forEach(d => Plotly.Plots.resize(d)));
 </script>
 </body></html>
@@ -742,7 +900,7 @@ def main():
     parser.add_argument("--effect-months", type=int, default=0, help="effects chart: only the last N months back from the newest item (default: 0 = all dates)")
     parser.add_argument("--min-quarter-items", type=int, default=20, help="framing chart: leave out quarters with fewer items that state a direction - a judgement call (default: 20)")
     parser.add_argument("--flat-change", type=float, default=0.5, help="attention and risk charts: a share change within +/- this many points is drawn as 'about the same' - a judgement call (default: 0.5)")
-    parser.add_argument("--signals-shown", type=int, default=5, help="weak signals drawn in the chart (default: 5; all are in the appendix)")
+    parser.add_argument("--signals-shown", type=int, default=10, help="weak signals listed in the weak-signal table (default: 10; all are in the appendix)")
     parser.add_argument("--png-scale", type=float, default=2, help="pixel density of the chart pictures (default: 2)")
     parser.add_argument("--no-png", action="store_true", help="do not make the chart pictures (the report then says where to see the charts)")
     parser.add_argument("--labels", default=str(LABELS_FILE), help=f"plain-language names of headings, columns and values (default: {LABELS_FILE})")
@@ -752,6 +910,10 @@ def main():
     parser.add_argument("--recent-months", type=int, default=3, help="recent window, as in trends.py - a judgement call (default: 3)")
     parser.add_argument("--baseline-months", type=int, default=12, help="baseline window, as in trends.py - a judgement call (default: 12)")
     parser.add_argument("--new-topic-share", type=float, default=0.5, help="a topic is new when more than this share of its items is new - a judgement call (default: 0.5)")
+    parser.add_argument("--topic-names", default=str(TOPIC_NAMES_FILE), help=f"plain names of the topics (default: {TOPIC_NAMES_FILE})")
+    parser.add_argument("--topics-rising", type=int, default=8, help="topics drawn in the rising-topics chart (default: 8)")
+    parser.add_argument("--min-topic-recent", type=int, default=10, help="rising-topics chart: fewest items in the recent window - a judgement call (default: 10)")
+    parser.add_argument("--volume-months", type=int, default=24, help="months drawn in the items-per-month chart (default: 24)")
     parser.add_argument("--months", type=int, default=12, help="months shown in the monthly table of the appendix (default: 12)")
     parser.add_argument("--show", type=int, default=15, help="rows of the table of new items (default: 15)")
     parser.add_argument("--topics-shown", type=int, default=15, help="topics listed in the topic table, by recent items; possible new themes are always added (default: 15)")
@@ -793,16 +955,19 @@ def main():
     register = pd.read_csv(args.risk_register, dtype=str, keep_default_na=False)
     ctx.update(effects=effect_table(items, areas, args.effect_months, latest), direction=direction_shares(items),
                attention=attention_table(tables["rising"], areas),
-               risk_view=risk_table(tables["risks"], register), evidence=evidence_tables(items, labels),
-               signals=signals_table(tables["weak"], args.signals_shown, labels), flat_change=args.flat_change)
+               risk_view=risk_table(tables["risks"], register), volume=volume_table(tables["monthly"], args.volume_months),
+               per_month=per_month(items, args.recent_months, args.baseline_months),
+               signals=signals_table(tables["weak"], args.signals_shown, labels, items), flat_change=args.flat_change)
     ctx["framing"], n_dropped = framing_table(items, latest, args.min_quarter_items)
+    names = pd.read_csv(args.topic_names, dtype=str, keep_default_na=False).set_index("topic_name")["display_name"] if Path(args.topic_names).exists() else pd.Series(dtype=str)
+    ctx["rising_topics"], unnamed = rising_topics(tables["rising"], tables["topics"], names, args.min_topic_recent, args.topics_rising)
     missing = sorted(set(tables["rising"].loc[(tables["rising"]["kind"] == "category") & (tables["rising"]["unit"] != "none"), "unit"]) - set(areas["category"]))
     if missing:
         print(f"WARNING: categories not in {args.effect_areas}: {', '.join(missing)}; left out of the effects chart, shown as context in the attention chart")
     null = ctx["null"]
     min_types = str(null["min_source_types"].iloc[0]) if null is not None and len(null) and "min_source_types" in null.columns else "the number set in trends.py (--min-source-types)"
     ctx["values"].update(min_source_types=min_types)
-    ctx["values"].update(effect_period=f"last {args.effect_months} months" if args.effect_months else "all dates",
+    ctx["values"].update(min_topic_recent=args.min_topic_recent, topics_rising=args.topics_rising, volume_months=args.volume_months, effect_period=f"last {args.effect_months} months" if args.effect_months else "all dates",
                          min_quarter_items=args.min_quarter_items, flat_change=args.flat_change, signals_shown=args.signals_shown)
     ctx["figures"] = build_figures(ctx)
     out_dir = Path(args.out_dir)
@@ -831,6 +996,9 @@ def main():
         new_items, new_topics, new_weak, n_gone = ctx["new"]
         print(f"Previous snapshot: {previous.name}; {len(new_items)} new items, {len(new_topics)} new topics, "
               f"{len(new_weak)} new weak signals; {n_gone} of its items no longer in scope or kept")
+    print(f"Rising topics: {len(ctx['rising_topics'])} drawn (at least {args.min_topic_recent} recent items)")
+    if unnamed:
+        print(f"Topics shown by their words, not named in {args.topic_names}: {', '.join(unnamed)}")
     if labels.missing:
         print(f"Not in {args.labels} (shown as written): {', '.join(sorted(labels.missing))}")
     print("Wrote:")

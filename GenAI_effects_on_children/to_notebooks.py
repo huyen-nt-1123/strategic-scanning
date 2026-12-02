@@ -79,12 +79,13 @@ PIPELINE = [
     "check_signals.py",
     "compare_trends.py",
     "what_if_terms.py",
+    "check_collection.py",
     "risks.py",
     "report_charts.py",
     "report.py",
 ]
 # Checking tools: run by hand, not part of the weekly run (said in their section title).
-TOOLS = {"check_queries.py", "check_terms.py", "inspect_topics.py", "check_signals.py", "compare_trends.py", "what_if_terms.py"}
+TOOLS = {"check_queries.py", "check_terms.py", "inspect_topics.py", "check_signals.py", "compare_trends.py", "what_if_terms.py", "check_collection.py"}
 # Steps that go to the web: skipped in offline mode.
 WEB_STEPS = {
     "collect_news.py": "data/raw/news.csv",
@@ -107,6 +108,7 @@ NOTEBOOK_OPTIONS = {
     "check_signals.py": '"--term unsafe --out-dir data/notebook_checks/signal_check"',
     "compare_trends.py": '"--out-dir data/notebook_checks/compare_trends"',
     "what_if_terms.py": '"--drop \'privacy and data=privacy\' --out-dir data/notebook_checks/what_if"',
+    "check_collection.py": '"--out-dir data/notebook_checks/collection_check"',
     "trends.py": '"--null-runs 20"',
 }
 # Tools whose input is not committed (it is made by hand with other options): run only when the files are there.

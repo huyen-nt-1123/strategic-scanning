@@ -1,4 +1,4 @@
-"""The six charts of the report and the dashboard, built once with plotly.
+"""The five charts of the report and the dashboard, built once with plotly.
 
 A helper of report.py, not a step: it has no command line. Each function takes
 a table already prepared by report.py and returns a plotly figure; report.py
@@ -13,27 +13,31 @@ Charts:
   framing_chart     share framed as harm and as benefit, per quarter
   attention_chart   share of items per category, baseline window against recent window
   risk_chart        impact x likelihood (the analyst's rating), bubble = items in the recent window
-  evidence_chart    who is speaking (source types) and which ages the items name
-  signals_chart     weak signals: items in the baseline and in the recent window
+  volume_chart      items found per month, stacked by source type; the unfinished month paler
+The weak signals are a table, not a chart (report.py writes it).
 
-Colours: harm and benefit use the red and blue poles of the validated default
-palette (dataviz skill, checked with validate_palette.js), "both" its grey
-midpoint. Attention up / down uses orange and slate, so it is never read as
-harm or benefit.
+Look: the "Architectural Ledger" design system (DESIGN.md at the vault root):
+Inter for text, deep charcoal ink, no borders, recessive grid. Benefit uses the
+system's success green and harm its warning orange (checked with the dataviz
+skill's validate_palette.js: every check passes, colour-blind separation 12.4),
+"both" the neutral outline grey. Attention up / down uses charcoal and slate,
+never green or orange, so it is never read as harm or benefit.
 """
 
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 
-# Diverging pair (red <-> blue) and its neutral midpoint, from the dataviz reference palette.
-HARM, BENEFIT, BOTH = "#ec4647", "#257de0", "#bdbdbd"
-# Change of attention: up, down, about the same (not harm / benefit colours on purpose).
-UP, DOWN, FLAT = "#f47230", "#5b6b82", "#bdbdbd"
-# One neutral series colour (blue, slot 1) for single-series bars.
-SERIES = "#257de0"
-# Text, secondary text and grid lines (the palette's neutral inks).
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
-FONT = dict(family="system-ui, -apple-system, Segoe UI, sans-serif", size=12, color=INK)
+# Diverging pair: harm (warning orange), benefit (success green), and the neutral "both" between them.
+HARM, BENEFIT, BOTH = "#e8742a", "#006d35", "#c4c7c7"
+# Change of attention: up (charcoal), down (slate), about the same (grey); not harm / benefit colours on purpose.
+UP, DOWN, FLAT = "#0b1c30", "#7d8ea8", "#c4c7c7"
+# Source types in the volume chart: tonal steps of the charcoal ink (the design system keeps colour for
+# success / warning). Fixed order, the colour follows the source; a legend names each one.
+SOURCE_TONES = {"peer_reviewed": "#0b1c30", "preprint": "#4a5d7a", "policy": "#8a9bb5", "news": "#c9d3e3"}
+# Opacity of the newest month when it is not over, so its lower count is not read as a fall.
+PARTIAL_OPACITY = 0.4
+# Text, secondary text and grid lines (on_surface, on_surface_variant, a faint outline).
+INK, MUTED, GRID = "#0b1c30", "#444748", "#e5eaf3"
+FONT = dict(family="Inter, system-ui, -apple-system, Segoe UI, sans-serif", size=12, color=INK)
 # A % is written inside a bar segment only when the segment is at least this wide (in %), so a number never overflows a thin segment.
 INSIDE_LABEL_MIN = 7
 # Bubble diameter in pixels = BUBBLE_BASE + BUBBLE_SCALE x square root of the items (area grows with the count, a small risk stays visible).
@@ -41,15 +45,18 @@ BUBBLE_BASE, BUBBLE_SCALE = 10, 3
 # Room left right of the longest bar, as a multiple of it, for the % written after the bar.
 BAR_HEADROOM = 1.45
 # Risks that share a cell are spread sideways by this much (in likelihood units), so their bubbles do not cover each other.
-CELL_SPREAD = 0.5
+CELL_SPREAD = 0.6
 
 
 def base_layout(fig, title, height=None, legend=True):
     """Apply the shared look: white template, small margins, title top left, legend in one row above the plot."""
-    fig.update_layout(template="simple_white", font=FONT, title=dict(text=title, x=0, xanchor="left", font=dict(size=14)),
+    fig.update_layout(template="simple_white", font=FONT, title=dict(text=title, x=0, xanchor="left", font=dict(size=15, family="Manrope, Inter, sans-serif")),
+                      paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
                       margin=dict(t=56, b=36, l=10, r=16), showlegend=legend, height=height, bargap=0.35,
                       legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=11)),
-                      hoverlabel=dict(bgcolor="white", font=dict(color=INK)))
+                      hoverlabel=dict(bgcolor="white", bordercolor=GRID, font=dict(color=INK, family=FONT["family"])))
+    fig.update_xaxes(linecolor=GRID, tickcolor=GRID, tickfont=dict(color=MUTED))
+    fig.update_yaxes(linecolor=GRID, tickcolor=GRID)
     return fig
 
 
@@ -62,7 +69,7 @@ def effects_chart(table, title, say):
         fig.add_bar(y=rows["area"], x=rows[column], orientation="h", name=name, marker_color=color,
                     marker_line=dict(color="white", width=2), customdata=rows[[count, "with_direction"]],
                     text=[f"{v:.0f}%" if v >= INSIDE_LABEL_MIN else "" for v in rows[column]], textposition="inside", insidetextanchor="middle",
-                    textfont=dict(color="white" if color != BOTH else INK, size=11),
+                    textfont=dict(color="white" if color == BENEFIT else INK, size=11),
                     hovertemplate="%{y}<br>" + name + ": %{x:.1f}% (%{customdata[0]} / %{customdata[1]})<extra></extra>")
     for area, n, none in zip(rows["area"], rows["with_direction"], rows["none"]):
         fig.add_annotation(x=1.01, xref="paper", y=area, text=f"n={n} <span style='color:{MUTED}'>(+{none} {say('none')})</span>",
@@ -117,8 +124,11 @@ def attention_chart(table, title, flat, say):
     for column, name, marker in list(two_windows(fig, rows, "label", ["share_baseline", "share_recent"], say, colors)):
         fig.add_scatter(x=rows[column], y=rows["label"], mode="markers", name=name, marker=marker, customdata=rows[["change"]],
                         hovertemplate="%{y}<br>" + name + ": %{x:.1f}% (%{customdata[0]:+.1f})<extra></extra>")
+    fig.add_scatter(x=rows[["share_baseline", "share_recent"]].max(axis=1), y=rows["label"], mode="text", showlegend=False, hoverinfo="skip",
+                    text=[f"  {c:+.1f}" for c in rows["change"]], textposition="middle right", textfont=dict(size=11, color=MUTED))
     base_layout(fig, title)
-    fig.update_xaxes(ticksuffix="%", rangemode="tozero", gridcolor=GRID, showgrid=True, title=None)
+    fig.update_xaxes(ticksuffix="%", rangemode="tozero", gridcolor=GRID, showgrid=True, title=None,
+                     range=[0, max(rows["share_baseline"].max(), rows["share_recent"].max()) * 1.12])
     fig.update_yaxes(title=None, ticks="", showline=False, tickmode="array", tickvals=list(rows["label"]))
     return fig
 
@@ -143,39 +153,23 @@ def risk_chart(table, title, flat, say, impact_names):
         fig.add_scatter(x=[None], y=[None], mode="markers", name=say(key), marker=dict(size=10, color=color))
     base_layout(fig, title)
     values = sorted(impact_names)
-    fig.update_xaxes(range=[0.3, 5.7], tickvals=[1, 2, 3, 4, 5], title=say("likelihood_axis"), gridcolor=GRID, showgrid=True)
+    fig.update_xaxes(range=[0.3, 6.1], tickvals=[1, 2, 3, 4, 5], title=say("likelihood_axis"), gridcolor=GRID, showgrid=True)
     fig.update_yaxes(range=[0, max(values) + 1.2], tickvals=values, ticktext=[impact_names[v] for v in values], title=say("impact_axis"), gridcolor=GRID, showgrid=True)
     return fig
 
 
-def evidence_chart(sources, ages, title, say):
-    """Two bar panels side by side: share of items per source type, and per age group."""
-    left_title, right_title = say("evidence_left"), say("evidence_right")
-    fig = make_subplots(rows=1, cols=2, subplot_titles=(left_title, right_title), horizontal_spacing=0.28)
-    for col, table in [(1, sources), (2, ages)]:
-        rows = table.iloc[::-1]
-        fig.add_bar(y=rows["label"], x=rows["share_%"], orientation="h", marker_color=SERIES, showlegend=False, row=1, col=col,
-                    text=[f"{v:.0f}%" if n else say("none_collected") for v, n in zip(rows["share_%"], rows["items"])], textposition="outside",
-                    cliponaxis=False, customdata=rows[["items"]], hovertemplate="%{y}: %{customdata[0]} (%{x:.1f}%)<extra></extra>")
-    base_layout(fig, title, legend=False)
-    fig.update_xaxes(visible=False, rangemode="tozero")
-    fig.update_xaxes(range=[0, sources["share_%"].max() * BAR_HEADROOM], row=1, col=1)
-    fig.update_xaxes(range=[0, ages["share_%"].max() * BAR_HEADROOM], row=1, col=2)
-    fig.update_yaxes(ticks="", showline=False)
-    fig.update_annotations(font=dict(size=12, color=MUTED), x=None)
-    for annotation in fig.layout.annotations:
-        annotation.update(xanchor="left", x=0 if annotation.text == left_title else 0.58)
-    return fig
-
-
-def signals_chart(table, title, say):
-    """Per weak signal: items in the baseline window (hollow) and in the recent window (filled), with the newest example on hover."""
-    rows = table.iloc[::-1]
+def volume_chart(table, title, say, names):
+    """Stacked bars per month: items of each source type (names = plain source names); the unfinished month drawn paler."""
+    opacity = [PARTIAL_OPACITY if partial else 1 for partial in table["partial"]]
     fig = go.Figure()
-    for column, name, marker in list(two_windows(fig, rows, "unit", ["items_baseline", "items_recent"], say, [UP] * len(rows))):
-        fig.add_scatter(x=rows[column], y=rows["unit"], mode="markers", name=name, marker=marker,
-                        customdata=rows[["example_title"]], hovertemplate="%{y}: %{x}<br>%{customdata[0]}<extra></extra>")
+    for source, color in SOURCE_TONES.items():
+        if source not in table.columns:
+            continue
+        fig.add_bar(x=table["month"], y=table[source], name=names.get(source, source), marker=dict(color=color, opacity=opacity, line=dict(color="white", width=1)),
+                    customdata=table[["total"]], hovertemplate="%{x}<br>" + names.get(source, source) + ": %{y} (all sources: %{customdata[0]})<extra></extra>")
     base_layout(fig, title)
-    fig.update_xaxes(rangemode="tozero", title=say("items_axis"), gridcolor=GRID, showgrid=True)
-    fig.update_yaxes(title=None, ticks="", showline=False)
+    fig.update_layout(barmode="stack", bargap=0.2, legend_traceorder="normal")
+    fig.update_yaxes(title=None, gridcolor=GRID, showgrid=True, rangemode="tozero")
+    january = [m for m in table["month"] if m.endswith("-01")]
+    fig.update_xaxes(type="category", title=None, tickangle=0, tickvals=january, ticktext=[m[:4] for m in january])
     return fig

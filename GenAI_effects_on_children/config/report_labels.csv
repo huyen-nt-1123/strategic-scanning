@@ -1,5 +1,5 @@
 kind,key,label,explanation
-column,weight,Weight of each item,How much one item of this source counts in weighted shares (set in config/source_weights.csv).
+column,weight,Weight of each item,How much one item of this source counts in weighted shares (set by the analyst).
 column,older,Before the baseline period,
 column,baseline,Baseline period,
 column,recent,Recent period,
@@ -23,7 +23,7 @@ column,ratio,Growth (times),"Recent share divided by baseline share: 1 = unchang
 column,n_source_types_recent,Number of source types (recent),
 column,source_types_recent,Seen in (recent period),
 column,first_seen,First seen,
-column,example_title,Example (newest recent item),
+column,example_title,Newest example,
 column,topic_name,Topic (named by its first typical words),
 column,label,Status of the topic,
 column,size,Items in it,
@@ -37,8 +37,8 @@ column,new_items,New items in it,
 column,risk_id,Risk no.,
 column,risk,Risk,
 column,n_source_types,Number of source types,
-column,impact,Impact (how serious),Rated by the analyst in config/risk_register.csv.
-column,probability,Likelihood (1 low to 5 high),Rated by the analyst in config/risk_register.csv.
+column,impact,Impact (how serious),Rated by the analyst.
+column,probability,Likelihood (1 low to 5 high),Rated by the analyst.
 column,score,Risk score (impact x likelihood),
 column,response,Planned response,Chosen by the analyst.
 column,categories,Items counted for it (tagged with),
@@ -82,7 +82,7 @@ table,candidates,Possible new themes,Topics found by the computer whose items mo
 table,groups,Groups of topics,"Similar topics joined into broad groups, to give an overview."
 table,weak,Weak signals,"Words or topics that are still rare, have grown between the two periods, and show up in at least two kinds of source."
 table,risks,Risk register,"Evidence found for each risk, next to the analyst's own rating."
-table,log,Last run of each collector,The newest line of each collector in data/run_log.csv.
+table,log,Last run of each collector,The newest line of each collector in the collection log.
 table,chart_volume,"Items found per month, by source","Items found per month, by source (* = newest month, not over yet)"
 table,chart_volume_y,Number of items,
 table,chart_heat,Share of each month's items that belong to each category,Share of each month's items by category (weighted; an item can have several categories)
@@ -101,7 +101,7 @@ section,log,8. Did the data collection work?,
 section,files,9. Files this report was built from,
 glossary,Item,Item,"One paper, article or policy document collected by the scan."
 glossary,Source,Source,"Where an item comes from: peer-reviewed journals, preprints (research not yet reviewed), policy and institution websites, or news."
-glossary,Weight,Weight,How much an item counts in weighted shares: journals count most and news least. The weights are set by the analyst in config/source_weights.csv.
+glossary,Weight,Weight,How much an item counts in weighted shares: journals count most and news least. The weights are set by the analyst.
 glossary,Weighted share,Weighted share,"The share of all items of a period that a subject, word or risk makes up, where each item counts by its weight."
 glossary,Baseline period,Baseline period,The {baseline_months} months before the recent period ({baseline_start} to {recent_start}). It is what the recent period is compared with.
 glossary,Recent period,Recent period,The last {recent_months} months up to the newest item ({recent_start} to {latest}).
@@ -109,7 +109,7 @@ glossary,Category,Category,"A subject label chosen in advance, for example 'priv
 glossary,Topic,Topic,"A group of items about similar things, found by the computer from the meaning of the text and named by its typical words."
 glossary,Possible new theme,Possible new theme,A topic whose items mostly fit none of the categories.
 glossary,Weak signal,Weak signal,"A word, phrase or topic that is still rare, has grown between the two periods, has a small p-value, appears in at least two different months and in at least two kinds of source. The exact limits are options of trends.py."
-glossary,Risk score,Risk score,"Impact x likelihood, both rated by the analyst in config/risk_register.csv (likelihood 1 to 5; impact High = 5, Medium = 3, Low = 1)."
+glossary,Risk score,Risk score,"Impact x likelihood, both rated by the analyst (likelihood 1 to 5; impact High = 5, Medium = 3, Low = 1)."
 glossary,Out of scope,Out of scope,"Items the analyst decided to leave out, for example research on AI models that uses children only as test data. They are counted but not analysed."
 column,category,Category,
 text,no_category,(none of the categories),
@@ -120,14 +120,14 @@ column,p_value,Chance level (p-value),Chance of seeing at least this many recent
 column,q_value,"Chance level, corrected (q-value)",The p-value corrected for the number of words compared; close to 1 means the rise is within what chance gives.
 column,months_recent,Months seen (recent period),In how many different months of the recent period it appears.
 glossary,p-value,p-value,"The chance of seeing a rise at least this big if nothing had changed. A small p-value means the rise is unlikely to be pure luck. Thousands of words are compared, so some small p-values appear by chance."
-chart,effects,"What adults report GenAI does to children, by area of their life","Of the items that state a direction ({effect_period}), the share framed as harm, both, or benefit, from the benefit and harm words of config/effect_terms.csv. n = items that state a direction; 'none' = items in that area that state none. An item counts in each area it covers. This is how adults describe the effect, not proof that it happens."
-chart,framing,Effect framing per quarter,"Per quarter, of the items that state a direction: the share framed as harm and the share framed as benefit (items framed as both count in both lines). Dotted: the newest quarter, not over yet. Quarters with fewer than {min_quarter_items} such items are left out."
-chart,attention,Which areas get more or less attention,"Weighted share of items in each category: baseline period ({baseline_months} months, hollow) against recent period ({recent_months} months, filled). Orange = up, slate = down, grey = within {flat_change} points. In italics: context (the product, and adults responding), not effects on children."
-chart,risks,"Risks: how serious, how likely, how much is written","Impact and likelihood are the analyst's rating (config/risk_register.csv). Bubble size = items in the recent period; each label gives the items in the recent period and over all dates. Colour = the risk's share went up, down or stayed within {flat_change} points. The counts show how much adults write, not how likely the harm is."
-chart,evidence,What this evidence cannot tell us,"Who wrote the items and which ages they name. No item comes from children themselves: none of the sources collected is written by children."
-chart,signals,Weak signals: leads to read,"The first {signals_shown} weak signals of trends.py: still rare, rising, in at least {min_source_types} kinds of source. Items in the baseline period (hollow) and the recent period (filled). Leads to read, not findings: see the chance check."
+chart,effects,"Reported effects, by area of a child's life","Of the items that state a direction ({effect_period}), the share framed as harm, both, or benefit, from benefit and harm words in the title or abstract. n = items that state a direction; 'none' = items in that area that state none. An item counts in each area it covers. This is how adults describe the effect, not proof that it happens."
+chart,framing,Is the tone changing?,"Per quarter, of the items that state a direction: the share framed as harm and the share framed as benefit (items framed as both count in both lines). Dotted: the newest quarter, not over yet. Quarters with fewer than {min_quarter_items} such items are left out."
+chart,attention,Where attention is moving,"Weighted share of items in each category: baseline period ({baseline_months} months, hollow) against recent period ({recent_months} months, filled); the number is the change in points. Dark = up, light slate = down, grey = within {flat_change} points. In italics: context (the product, and adults responding), not effects on children."
+chart,risks,Risks to watch,"Impact and likelihood are the analyst's rating. Bubble size = items in the recent period; each label gives the items in the recent period and over all dates. Colour = the risk's share went up (dark), down (light slate) or stayed within {flat_change} points (grey). The counts show how much adults write, not how likely the harm is."
+chart,evidence,What this evidence cannot tell us,Who wrote the items and which ages they name. No item comes from children themselves: none of the sources collected is written by children.
+chart,signals,Weak signals: early hints of new subjects,"In strategic scanning, a weak signal is a small, early sign of a change that may grow into a trend. Here it is a two-word phrase that (1) is still rare, (2) appears clearly more often in the last {recent_months} months than in the {baseline_months} months before (p-value below the limit, in at least 2 different months), and (3) is found in at least {min_source_types} kinds of source, so it is not one outlet's habit. How to read a row: '0 → 5' means 0 items in the {baseline_months} months before and 5 in the last {recent_months}; growth is how many times its share grew ('new' = absent before). Each one is a lead to read and keep watching, not a finding: see the chance check below."
 section,appendix,Appendix: the detail tables,"The tables behind each chart, and the topic, monthly and collection tables. The same tables open from the Details buttons of the dashboard."
-table,effects,Effect direction by area,"Items per area of a child's life and direction (an item counts in each area it covers)."
+table,effects,Effect direction by area,Items per area of a child's life and direction (an item counts in each area it covers).
 table,framing,Effect direction by quarter,"Items that state a direction, per quarter."
 chart_text,evidence_left,Who is speaking,
 chart_text,evidence_right,Which ages are named,
@@ -175,3 +175,38 @@ column,benefit_%,Benefit (%),
 column,harm_%,Harm (%),
 column,both_%,Both (%),
 column,quarter,Quarter,
+column,items_change,Before → now,
+text,findings_title,What the scan measured,
+text,show_numbers,How to read it · the numbers,
+text,chip_benefit,framed as benefit,
+text,chip_harm,framed as harm,
+text,chip_both,framed as both,
+text,dashboard_title,How is generative AI affecting children aged 0 to 8?,
+text,dashboard_eyebrow,Weekly strategic scan · data up to,
+text,method_title,How this scan works,
+finding,effects,How the effect is framed,
+finding,framing,Framing over time,
+finding,attention,Attention by area,
+finding,risks,Risks,
+finding,signals,Weak signals,
+chart,volume,How fast the subject is growing,"Every item found per month after cleaning and the scope filters, stacked by kind of source; the newest month is paler when it is not over. The counts show how much is published and collected about GenAI and young children, not how much children use AI."
+chart_short,effects,"Of the items that state an effect: share framed as harm, both or benefit",
+chart_short,framing,"Share of items framed as harm and as benefit, per quarter (the current quarter is dotted)",
+chart_short,volume,"Items found per month, by kind of source, last {volume_months} months",
+chart_short,attention,Share of items per area: the {baseline_months} months before (○) against the last {recent_months} months (●),
+chart_short,risks,Seriousness and likelihood rated by the analyst; bubble size = items in the last {recent_months} months,
+chart_short,signals,"Phrases still rare but suddenly more frequent, in several kinds of source: possible start of a trend. '0 → 5' = 0 items in the {baseline_months} months before, 5 in the last {recent_months}.",
+text,dashboard_objective,"A weekly scan of research, policy and news to spot early the effects being reported, where attention is moving, the risks to watch and the first signs of new subjects.",
+text,disclaimer_title,About the data and its limits,
+text,chip_per_month,"items per month, last {recent_months} months ({before} the {baseline_months} before)",
+text,chip_signals,weak signals this week,
+text,chance_title,Chance check,
+text,new_signal,new,
+column,growth,Growth,
+finding,volume,Volume,
+column,signal,Phrase,
+chart,topics,Fastest-growing topics,"A topic is a group of items the computer put together because their texts mean similar things, without using the categories (clustering), so it can show subjects the categories miss. Shown: the {topics_rising} topics with at least {min_topic_recent} items in the last {recent_months} months whose share grew the most, the {baseline_months} months before (hollow) against the last {recent_months} months (filled); the number is the change in points. The names are the analyst's short description of each topic's typical words. Topics are mostly made of news headlines or of research abstracts: see the source counts in the topic table."
+chart_short,topics,"Subjects found by grouping similar items, ranked by growth: the {baseline_months} months before (○) against the last {recent_months} (●)",
+table,rising_topics,Rising topics,"The topics drawn in the chart, with their shares, change, growth and items in both periods."
+column,topic,Topic,
+finding,topics,Rising topics,
