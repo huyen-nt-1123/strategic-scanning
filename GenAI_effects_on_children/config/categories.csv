@@ -87,7 +87,6 @@ privacy,privacy and data,L,
 personal data,privacy and data,L,
 personal information,privacy and data,L,
 data protection,privacy and data,L,
-data collection,privacy and data,L,
 children's data,privacy and data,L,
 parental consent,privacy and data,L,"not consent alone: it would match 'informed consent' of studies"
 COPPA,privacy and data,L,US children's online privacy law
@@ -133,11 +132,9 @@ play-based,screen time and play,S,
 video game*,screen time and play,S,
 gaming,screen time and play,S,
 tablet*,screen time and play,S,"tablet, tablets; also pills in medical texts, check its share"
-smartphone*,screen time and play,S,
 touchscreen*,screen time and play,S,
 sedentary,screen time and play,S,
 physical activity,screen time and play,S,
-sleep,screen time and play,S,
 parent*,parenting,S,"parent, parents, parental, parenting; broad: most studies of children mention parents, check its share"
 mother*,parenting,S,
 father*,parenting,S,

@@ -1,0 +1,122 @@
+kind,key,label,explanation
+column,weight,Weight of each item,How much one item of this source counts in weighted shares (set in config/source_weights.csv).
+column,older,Before the baseline period,
+column,baseline,Baseline period,
+column,recent,Recent period,
+column,total,Total,
+column,source_type,Source,
+column,age_band,Age group,
+column,items,Items found (all dates),"Number of items found, all dates together."
+column,share_%,Share of items (%),
+column,date,Date,
+column,title,Title or headline,
+column,url,Link,
+column,month,Month,
+column,unit,"Word, phrase or topic",
+column,kind,Type,
+column,items_baseline,"Items, baseline period",
+column,items_recent,"Items, recent period",
+column,share_baseline,Share in baseline period (%),Weighted share of all items of that period.
+column,share_recent,Share in recent period (%),Weighted share of all items of that period.
+column,change,Change (percentage points),Share in the recent period minus share in the baseline period.
+column,ratio,Growth (times),"Recent share divided by baseline share: 1 = unchanged, 2 = doubled. Empty when absent from the baseline."
+column,n_source_types_recent,Number of source types (recent),
+column,source_types_recent,Seen in (recent period),
+column,first_seen,First seen,
+column,example_title,Example (newest recent item),
+column,topic_name,Topic (named by its first typical words),
+column,label,Status of the topic,
+column,size,Items in it,
+column,top_words,Its 10 most typical words,
+column,share_none,Items fitting no category (%),
+column,first_date,Earliest item,
+column,last_date,Latest item,
+column,group_name,Group of topics (its typical words),
+column,n_topics,Topics in the group,
+column,new_items,New items in it,
+column,risk_id,Risk no.,
+column,risk,Risk,
+column,n_source_types,Number of source types,
+column,impact,Impact (how serious),Rated by the analyst in config/risk_register.csv.
+column,probability,Likelihood (1 low to 5 high),Rated by the analyst in config/risk_register.csv.
+column,score,Risk score (impact x likelihood),
+column,response,Planned response,Chosen by the analyst.
+column,categories,Items counted for it (tagged with),
+column,time,When,
+column,collector,Collector,
+column,status,Result,
+column,message,Details,
+source_type,peer_reviewed,Peer-reviewed research (journals),
+source_type,preprint,Preprints (research not yet peer-reviewed),
+source_type,policy,"Policy and institutions (UNICEF, OECD, WHO, regulators...)",
+source_type,news,News articles,
+age_band,0-2,0-2 years,
+age_band,3-5,3-5 years,
+age_band,6-8,6-8 years,
+age_band,children,Age not given (just 'children'),
+age_band,school (age not given),"School setting, age not given",
+age_band,Gen Alpha,'Gen Alpha' (generation label),
+age_band,several,Several age groups,
+response,accept,Accept (live with it),
+response,avoid,Avoid (stop the exposure),
+response,mitigate,Mitigate (reduce it),
+response,transfer,Transfer (move it to someone else),
+impact,H,High,
+impact,M,Medium,
+impact,L,Low,
+kind,term,Word or phrase,
+kind,topic,Topic,
+kind,category,Category,
+topic_label,known categories,Mostly fits known categories,
+topic_label,candidate new theme,Possible new theme (most items fit no known category),
+topic_label,outliers,Leftovers: items that fit no topic,
+text,outlier_topic,Leftovers that fit no topic (words: {words}),
+table,sources_by_type,Items by source and period,"How many items each kind of source gave, in the three periods defined below."
+table,age_bands,Age groups of the children mentioned,The age the item says it is about. Items that only say 'children' give no age.
+table,new_items,Newest new items,"Items collected since the previous scan, newest first."
+table,new_topics,New topics,Topics where more than {new_topic_share_pct}% of the items are new since the previous scan.
+table,new_weak,New weak signals,Words or topics that became weak signals since the previous scan.
+table,monthly,Items found per month,"Month by month, split by source. A * marks the newest month, which is not over yet in the data."
+table,categories,Share of each category,"Each category is a subject label set in advance. An item can belong to several, so the shares add up to more than 100%."
+table,candidates,Possible new themes,Topics found by the computer whose items mostly fit none of the categories above: subjects the category list may be missing.
+table,groups,Groups of topics,"Similar topics joined into broad groups, to give an overview."
+table,weak,Weak signals,"Words or topics that are still rare, have grown between the two periods, and show up in at least two kinds of source."
+table,risks,Risk register,"Evidence found for each risk, next to the analyst's own rating."
+table,log,Last run of each collector,The newest line of each collector in data/run_log.csv.
+table,chart_volume,"Items found per month, by source","Items found per month, by source (* = newest month, not over yet)"
+table,chart_volume_y,Number of items,
+table,chart_heat,Share of each month's items that belong to each category,Share of each month's items by category (weighted; an item can have several categories)
+table,chart_heat_bar,% of the month,
+table,chart_table_view,Show the numbers as a table,
+section,about,About this report,"This report is produced automatically every week. It scans academic papers, policy documents and news about how generative AI (chatbots, AI toys, AI tools in classrooms) affects children born from 2018, who are 0 to 8 years old in 2026. It shows what was found, what is new since the last scan, which subjects are growing and how the risks stand. Every number counts items found: it shows what adults write about children, not what children experience."
+section,glossary,Words used in this report,
+section,sources,1. Where the information comes from,"How the items were collected, and what the sources can and cannot tell us."
+section,new,2. What is new since the last scan,"Items, topics and weak signals that were not in the previous scan."
+section,volume,"3. How much was found, month by month",
+section,categories,4. Which subjects the items are about,"Every item is labelled with one or more subjects (categories) chosen in advance. This shows how much of the recent period each subject takes, compared with the baseline period."
+section,topics,5. What the computer found by grouping the items,"Items were grouped by meaning, without using the categories. This can reveal subjects the category list does not cover. A topic is a group of items about similar things, named by its typical words."
+section,weak_signals,6. Weak signals: small things that are starting to grow,"Words or two-word phrases (or topics) that are still rare, have grown between the two periods, are unlikely to be pure chance (p-value below a limit), appear in at least two different months and in at least two kinds of source. They are leads to read, not findings: the thousands of words compared mean some pass by chance."
+section,risks,7. Risks,"Each risk is a possible harm to children. The analyst rates how serious it would be (impact) and how likely it is; the score is impact x likelihood. The evidence columns count items found, they do not measure how likely the risk is. An item counts for a risk when it carries the listed categories (all of them, unless risks.py was run with --match any)."
+section,log,8. Did the data collection work?,
+section,files,9. Files this report was built from,
+glossary,Item,Item,"One paper, article or policy document collected by the scan."
+glossary,Source,Source,"Where an item comes from: peer-reviewed journals, preprints (research not yet reviewed), policy and institution websites, or news."
+glossary,Weight,Weight,How much an item counts in weighted shares: journals count most and news least. The weights are set by the analyst in config/source_weights.csv.
+glossary,Weighted share,Weighted share,"The share of all items of a period that a subject, word or risk makes up, where each item counts by its weight."
+glossary,Baseline period,Baseline period,The {baseline_months} months before the recent period ({baseline_start} to {recent_start}). It is what the recent period is compared with.
+glossary,Recent period,Recent period,The last {recent_months} months up to the newest item ({recent_start} to {latest}).
+glossary,Category,Category,"A subject label chosen in advance, for example 'privacy and data'. An item can have several."
+glossary,Topic,Topic,"A group of items about similar things, found by the computer from the meaning of the text and named by its typical words."
+glossary,Possible new theme,Possible new theme,A topic whose items mostly fit none of the categories.
+glossary,Weak signal,Weak signal,"A word, phrase or topic that is still rare, has grown between the two periods, has a small p-value, appears in at least two different months and in at least two kinds of source. The exact limits are options of trends.py."
+glossary,Risk score,Risk score,"Impact x likelihood, both rated by the analyst in config/risk_register.csv (likelihood 1 to 5; impact High = 5, Medium = 3, Low = 1)."
+glossary,Out of scope,Out of scope,"Items the analyst decided to leave out, for example research on AI models that uses children only as test data. They are counted but not analysed."
+column,category,Category,
+text,no_category,(none of the categories),
+column,examples,Newest items in it,Date and title; the title links to the item.
+table,topic_overview,"Topics, with their growth and newest items","Sorted by number of items in the recent period. Growth = recent share divided by baseline share (1 = unchanged, 2 = doubled; empty = absent from the baseline). 'Possible new theme' = most items fit no known category. A topic's name is only its most typical words, so read the examples to see what it is about."
+table,risk_examples,Newest items behind each risk count,"These are examples of what is being published about each risk. They show what adults write, not proof that the harm is happening."
+column,p_value,Chance level (p-value),Chance of seeing at least this many recent items if the word were as common in the recent period as in the baseline period. Small = less likely to be chance. Not corrected for the thousands of words compared.
+column,q_value,"Chance level, corrected (q-value)",The p-value corrected for the number of words compared; close to 1 means the rise is within what chance gives.
+column,months_recent,Months seen (recent period),In how many different months of the recent period it appears.
+glossary,p-value,p-value,"The chance of seeing a rise at least this big if nothing had changed. A small p-value means the rise is unlikely to be pure luck. Thousands of words are compared, so some small p-values appear by chance."

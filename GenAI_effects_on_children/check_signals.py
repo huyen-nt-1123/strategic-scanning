@@ -12,14 +12,15 @@ Units:
 
 - a term, matched like every word list (whole words, any case, * = any
   ending, a space or hyphen matches either) in the fields of --fields
-  (default title,text). "child-safety" also finds "child safety".
+  (default title,text). "child-safety" also finds "child safety". A term
+  as trends.py writes it is also found ("children data" finds "children's data").
 - a web address part (--url), e.g. a site or a DOI prefix: the items whose
   url contains it (plain text, any case).
 - a topic, by its number in the last cluster.py run (data/topics.csv);
   numbers change when cluster.py is rerun.
 - "(all items)" is added as a reference: the same figures for every item.
 
-Outputs (folder --out-dir, default data/signal_check/):
+Outputs (folder --out-dir, default data/signal_check/; distinctive_terms.csv is empty without --distinctive):
 
 1. windows.csv: unit, source_type, window, items, window_items (items of that
    source type in the window), share (% of window_items). Shows whether a
@@ -28,10 +29,24 @@ Outputs (folder --out-dir, default data/signal_check/):
    unit's items in that window that carry the category; an item can have
    several; "none" = no category). Shows whether the known categories
    already cover the unit.
-3. clinical.csv: unit, window, items, clinical_in_title (items with a term of
+3. clinical.csv: unit, window (baseline, recent, and "all" = every date), items, clinical_in_title (items with a term of
    config/clinical_terms.csv in the title; clean.py rejects those),
    clinical_in_text_only (a term in the text but not in the title).
-4. samples.csv: --sample-size items of each unit in the recent window, drawn
+4. distinctive_terms.csv (only with --distinctive N): for each term, web
+   address or topic unit (not the reference), the N words or two-word phrases
+   most over-represented in its items compared with all other items. A term
+   counts once per item, found by the same word rule as trends.py (fields
+   --fields). Columns: unit, term, items_in_unit, share_in_unit (%),
+   items_elsewhere, share_elsewhere (%), ratio = share_in_unit divided by
+   (items_elsewhere + 1) / (other items + 1) (the +1 keeps a term absent
+   elsewhere from dividing by zero), title_items_in_unit and
+   title_items_elsewhere (items with the term in the TITLE, which is where
+   clean.py applies the clinical rule: they show how many items a title rule
+   on that term would reject inside and outside the unit), in_clinical_list
+   (a word of the term is matched by the clinical word list). Only terms in at least
+   --min-items items of the unit are listed. A list of words, not a verdict:
+   whether a word belongs in a word list is a decision for config/.
+5. samples.csv: --sample-size items of each unit in the recent window, drawn
    at random with a fixed --seed (the same input gives the same sample), with
    date, source_type, categories, topic_name, title and url, for reading.
 
@@ -42,11 +57,13 @@ Examples:
     python check_signals.py --term harm,unsafe,child-safety
     python check_signals.py --topic 0,1,27,39 --sample-size 20
     python check_signals.py --term examined,evidence,synthesis --fields title
+    python check_signals.py --topic 0 --distinctive 40 --out-dir data/signal_check_topic0
     python check_signals.py --url zenodo --sample-size 20
     python check_signals.py --term unsafe --out-dir /tmp/signal_check
 """
 
 import argparse
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -54,7 +71,7 @@ import pandas as pd
 import common
 import trends
 
-# Folder the four tables are written to.
+# Folder the tables are written to.
 OUT_DIR = Path("data/signal_check")
 # Word list of clinical terms, the one clean.py applies to titles.
 CLINICAL_FILE = Path("config/clinical_terms.csv")
@@ -75,7 +92,8 @@ def find_units(items, terms, topics, urls, fields):
     text = items[fields].agg(" . ".join, axis=1)
     for term in terms:
         pattern = common.terms_pattern([term])
-        units[f"term: {term}"] = items[text.apply(lambda value: bool(pattern.search(value)))]
+        # Also find the term the way trends.py writes it ("children's data" -> "children data"), so its terms can be checked.
+        units[f"term: {term}"] = items[text.apply(lambda value: bool(pattern.search(value)) or term.lower() in trends.terms_of(value, set()))]
     for part in urls:
         units[f"url: {part}"] = items[items["url"].str.contains(part, case=False, regex=False)]
     for number in topics:
@@ -113,12 +131,39 @@ def clinical_table(units, pattern):
     """Count each unit's items with a clinical term in the title, or in the text only."""
     rows = []
     for unit, table in units.items():
-        in_title = table["title"].apply(lambda value: bool(pattern.search(value)))
-        in_text = table["text"].apply(lambda value: bool(pattern.search(value)))
-        for window in WINDOWS:
-            here = table["window"] == window
+        in_title = table["title"].apply(lambda value: bool(pattern.search(value))).astype(bool)
+        in_text = table["text"].apply(lambda value: bool(pattern.search(value))).astype(bool)
+        for window in WINDOWS + ["all"]:
+            here = pd.Series(True, index=table.index) if window == "all" else table["window"] == window
             rows.append((unit, window, int(here.sum()), int((here & in_title).sum()), int((here & in_text & ~in_title).sum())))
     return pd.DataFrame(rows, columns=["unit", "window", "items", "clinical_in_title", "clinical_in_text_only"])
+
+
+def distinctive_table(items, units, n, min_items, fields, clinical_pattern):
+    """List, for each unit, the n terms most over-represented in its items compared with all the other items."""
+    text = items[fields].agg(" . ".join, axis=1).apply(lambda value: trends.terms_of(value, set()))
+    titles = items["title"].apply(lambda value: trends.terms_of(value, set()))
+    rows = []
+    for unit, table in units.items():
+        if unit == REFERENCE:
+            continue
+        inside = items["id"].isin(table["id"])
+        n_in, n_out = int(inside.sum()), int((~inside).sum())
+        in_count = Counter(term for terms in text[inside] for term in terms)
+        out_count = Counter(term for terms in text[~inside] for term in terms)
+        title_in = Counter(term for terms in titles[inside] for term in terms)
+        title_out = Counter(term for terms in titles[~inside] for term in terms)
+        found = []
+        for term, count in in_count.items():
+            if count >= min_items:
+                ratio = (count / n_in) / ((out_count[term] + 1) / (n_out + 1))
+                found.append((ratio, count, term))
+        for ratio, count, term in sorted(found, key=lambda row: (-row[0], -row[1], row[2]))[:n]:
+            rows.append((unit, term, count, round(100 * count / n_in, 1), out_count[term], round(100 * out_count[term] / n_out, 1),
+                         round(ratio, 1), title_in[term], title_out[term], bool(clinical_pattern.search(term))))
+    columns = ["unit", "term", "items_in_unit", "share_in_unit", "items_elsewhere", "share_elsewhere", "ratio",
+               "title_items_in_unit", "title_items_elsewhere", "in_clinical_list"]
+    return pd.DataFrame(rows, columns=columns)
 
 
 def sample_table(units, size, seed):
@@ -139,11 +184,11 @@ def sample_table(units, size, seed):
 
 
 def main():
-    """Read the options, measure each unit, write the four tables and print them."""
+    """Read the options, measure each unit, write the tables and print them."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--in", dest="items", default=str(trends.ITEMS_FILE), help=f"tagged items (default: {trends.ITEMS_FILE})")
     parser.add_argument("--topics", default=str(trends.TOPICS_FILE), help=f"topic of each item (default: {trends.TOPICS_FILE})")
-    parser.add_argument("--out-dir", default=str(OUT_DIR), help=f"folder for the four tables (default: {OUT_DIR})")
+    parser.add_argument("--out-dir", default=str(OUT_DIR), help=f"folder for the tables (default: {OUT_DIR})")
     parser.add_argument("--term", default="", help="terms to check, comma-separated")
     parser.add_argument("--url", default="", help="parts of a web address to check, comma-separated (e.g. zenodo)")
     parser.add_argument("--topic", default="", help="topic numbers to check, comma-separated (from data/topics.csv)")
@@ -152,6 +197,8 @@ def main():
     parser.add_argument("--recent-months", type=int, default=3, help="recent window, as in trends.py (a judgement call, default: 3)")
     parser.add_argument("--baseline-months", type=int, default=12, help="baseline window, as in trends.py (a judgement call, default: 12)")
     parser.add_argument("--clinical", default=str(CLINICAL_FILE), help=f"clinical word list (default: {CLINICAL_FILE})")
+    parser.add_argument("--distinctive", type=int, default=0, help="also list the N most distinctive terms of each unit (default: 0 = off)")
+    parser.add_argument("--min-items", type=int, default=5, help="distinctive terms: fewest items of the unit holding the term - a judgement call (default: 5)")
     parser.add_argument("--sample-size", type=int, default=10, help="recent items drawn per unit (default: 10)")
     parser.add_argument("--seed", type=int, default=0, help="seed of the random sample (default: 0)")
     args = parser.parse_args()
@@ -173,6 +220,13 @@ def main():
         "clinical": clinical_table(units, common.terms_pattern(common.load_terms(args.clinical))),
         "samples": sample_table(units, args.sample_size, args.seed),
     }
+    for unit, table in units.items():
+        if unit != REFERENCE and table.empty:
+            print(f"{unit}: no item in scope (items out of scope by decision are left out; --keep-out-of-scope keeps them)")
+    tables["distinctive_terms"] = pd.DataFrame()  # written empty without --distinctive, so an old file is not left behind
+    if args.distinctive > 0:
+        tables["distinctive_terms"] = distinctive_table(items, units, args.distinctive, args.min_items, split_list(args.fields),
+                                                        common.terms_pattern(common.load_terms(args.clinical)))
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 220)
@@ -190,7 +244,10 @@ def main():
             print(wide[window].T.to_string(max_colwidth=40))
     print("\n3. Clinical terms (config/clinical_terms.csv)")
     print(tables["clinical"].to_string(index=False, max_colwidth=60))
-    print(f"\nWrote four tables to {out_dir}/ (samples.csv has {len(tables['samples'])} items to read)")
+    if args.distinctive > 0:
+        print(f"\n4. Most distinctive terms ({args.distinctive} per unit, in at least {args.min_items} items of the unit)")
+        print(tables["distinctive_terms"].to_string(index=False, max_colwidth=40))
+    print(f"\nWrote {len(tables)} tables to {out_dir}/ (samples.csv has {len(tables['samples'])} items to read)")
 
 
 if __name__ == "__main__":

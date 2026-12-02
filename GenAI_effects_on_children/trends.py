@@ -44,14 +44,26 @@ Three outputs:
    share_baseline, empty when the unit is absent from the baseline),
    status ("new in recent window", "up", "down", "flat"), source_types_recent
    and n_source_types_recent, first_seen (whole file), example_title (the
-   newest recent item). Units in fewer than --min-items items over the two
+   newest recent item), months_recent (in how many different months of the
+   recent window the unit appears), p_value (one-sided Fisher exact test on
+   item counts: the chance of seeing at least this many recent items if the
+   unit were as common in the recent window as in the baseline; small = hard
+   to explain by chance) and q_value (the p_value corrected for the number of
+   units compared, Benjamini-Hochberg; thousands of terms are compared, so
+   a q_value near 1 means the rise is within what chance gives). Units in fewer than --min-items items over the two
    windows are left out (categories and topics are always kept).
 
 3. weak_signals.csv: the terms and topics (not categories, not outliers) of
    table 2 that are at the same time
    - still rare: in --weak-min to --weak-max items of the recent window,
    - rising: absent from the baseline, or ratio >= --min-ratio,
+   - unlikely to be chance: p_value <= --max-p (not corrected for the number
+     of terms compared; --max-p 1 switches this off),
+   - lasting: present in at least --min-months different months of the recent
+     window (one burst of coverage in a single month is not enough),
    - seen in at least --min-source-types source types in the recent window.
+   --weak-term-type limits the terms to two-word phrases, to single words, or
+   both (default). Sorted by kind (topics first), then p_value, then recent items.
    A topic is rare by the same item count as a term.
 
 Bias to keep in mind when reading the output (measured, not corrected):
@@ -60,14 +72,28 @@ a headline. With --fields title,text most terms come from abstracts, and a
 term needs to fit in a headline to reach a second source type. --fields title
 compares every source on headlines only.
 
+Chance check (--null-runs N, default 0 = off): the dates are shuffled among the
+items N times (window sizes kept), and the same weak-signal rules are applied
+to each shuffled copy. The numbers found are written to <prefix>_null.csv and
+summarised in the printout, next to the number found in the real data (each
+row also holds the weak-signal settings and the real count; with
+--null-runs 0 the file is written empty, so an old check is not left behind): they
+show how many weak signals chance alone gives with these rules (--null-seed
+fixes the shuffles, so the same input gives the same numbers).
+
 Every threshold (--recent-months, --baseline-months, --min-items, --weak-min,
---weak-max, --min-ratio, --min-source-types) is a judgement call.
+--weak-max, --min-ratio, --max-p, --min-months, --min-source-types) is a
+judgement call. The weak signals are leads to read, not findings: with this
+many terms compared, a few pass --max-p by chance alone.
 
 Examples:
     python trends.py
     python trends.py --exclude-url zenodo --out-prefix data/trends_no_zenodo --weak-out data/weak_signals_no_zenodo.csv
     python trends.py --fields title
     python trends.py --recent-months 6 --baseline-months 12 --min-ratio 1.5
+    python trends.py --weak-term-type phrases
+    python trends.py --max-p 1 --min-months 1
+    python trends.py --null-runs 20
     python trends.py --weak-max 15 --min-source-types 3 --show 30
     python trends.py --keep-out-of-scope --out-prefix /tmp/trends --weak-out /tmp/weak.csv
 """
@@ -76,7 +102,9 @@ import argparse
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from scipy.stats import fisher_exact
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 # Input files, written by categorize.py and cluster.py.
@@ -195,7 +223,18 @@ def unit_table(items, fields, ignore):
     return table[table["unit"].notna() & (table["unit"] != "")]
 
 
-def compare_windows(units, window_totals, min_items, topic_labels):
+def benjamini_hochberg(p_values):
+    """Correct a series of p-values for the number of tests (Benjamini-Hochberg false discovery rate)."""
+    values = p_values.to_numpy()
+    order = np.argsort(values, kind="stable")
+    ranked = values[order] * len(values) / np.arange(1, len(values) + 1)
+    corrected = np.minimum.accumulate(ranked[::-1])[::-1].clip(max=1)
+    result = np.empty(len(values))
+    result[order] = corrected
+    return pd.Series(result, index=p_values.index)
+
+
+def compare_windows(units, window_totals, window_sizes, min_items, topic_labels):
     """Compare each unit's weighted share in the two windows; return (table, number of terms below min_items)."""
     first_seen = units.groupby(["kind", "unit"])["date"].min()
     units = units[units["window"] != ""]
@@ -215,6 +254,10 @@ def compare_windows(units, window_totals, min_items, topic_labels):
     result = result[keep].copy()
     result["change"] = result["share_recent"] - result["share_baseline"]
     result["ratio"] = result["share_recent"] / result["share_baseline"].where(result["share_baseline"] > 0)
+    n_baseline, n_recent = window_sizes["baseline"], window_sizes["recent"]
+    result["p_value"] = [fisher_exact([[r, n_recent - r], [b, n_baseline - b]], alternative="greater")[1]
+                         for r, b in zip(result["items_recent"], result["items_baseline"])]
+    result["q_value"] = benjamini_hochberg(result["p_value"])
     result["status"] = "flat"
     result.loc[result["change"] > 0, "status"] = "up"
     result.loc[result["change"] < 0, "status"] = "down"
@@ -226,11 +269,13 @@ def compare_windows(units, window_totals, min_items, topic_labels):
     result["n_source_types_recent"] = by_unit["source_type"].nunique()
     result["first_seen"] = first_seen.dt.strftime("%Y-%m-%d")
     result["example_title"] = by_unit["title"].last()
+    result["months_recent"] = recent.assign(month=recent["date"].dt.strftime("%Y-%m")).groupby(keys)["month"].nunique()
     result = result.reset_index()
     # Shares, change and ratio are computed unrounded (thresholds are tested on them in
     # weak_signals); they are rounded here only to keep the file readable.
     result["n_source_types_recent"] = result["n_source_types_recent"].fillna(0).astype(int)
     result["source_types_recent"] = result["source_types_recent"].fillna("")
+    result["months_recent"] = result["months_recent"].fillna(0).astype(int)
     result.insert(2, "topic_label", result["unit"].map(topic_labels).where(result["kind"] == "topic", ""))
     result = result.sort_values(["kind", "change", "unit"], ascending=[True, False, True], kind="stable").reset_index(drop=True)
     return result, n_left_out
@@ -239,21 +284,42 @@ def compare_windows(units, window_totals, min_items, topic_labels):
 def round_shares(table):
     """Round the share, change and ratio columns for writing and printing."""
     columns = ["share_baseline", "share_recent", "change", "ratio"]
-    return table.assign(**{column: table[column].round(2) for column in columns})
+    return table.assign(**{column: table[column].round(2) for column in columns},
+                        **{column: table[column].round(4) for column in ["p_value", "q_value"]})
 
 
-def weak_signals(rising, outlier_names, weak_min, weak_max, min_ratio, min_source_types):
-    """Keep the terms and topics that are rare, rising and seen in enough source types in the recent window."""
+def weak_signals(rising, outlier_names, weak_min, weak_max, min_ratio, min_source_types, max_p, min_months, term_type):
+    """Keep the terms and topics that are rare, rising, unlikely to be chance, lasting and seen in enough source types."""
     outliers = (rising["kind"] == "topic") & rising["unit"].isin(outlier_names)
     candidates = rising[rising["kind"].isin(["term", "topic"]) & ~outliers]
+    is_phrase = candidates["unit"].str.contains(" ")
+    wanted_type = {"both": True, "phrases": is_phrase, "words": ~is_phrase}[term_type]
+    candidates = candidates[(candidates["kind"] != "term") | wanted_type]
     is_rising = (candidates["status"] == "new in recent window") | (candidates["ratio"] >= min_ratio)
     result = candidates[
         candidates["items_recent"].between(weak_min, weak_max)
         & is_rising
         & (candidates["n_source_types_recent"] >= min_source_types)
+        & (candidates["p_value"] <= max_p)
+        & (candidates["months_recent"] >= min_months)
     ]
-    return result.sort_values(["kind", "n_source_types_recent", "items_recent", "unit"],
-                              ascending=[False, False, False, True], kind="stable").reset_index(drop=True)
+    return result.sort_values(["kind", "p_value", "items_recent", "unit"],
+                              ascending=[False, True, False, True], kind="stable").reset_index(drop=True)
+
+
+def null_weak_counts(units, items, runs, seed, min_items, topic_labels, outlier_names, weak_args):
+    """Count the weak signals found in copies of the data whose dates are shuffled among the items (what chance gives)."""
+    ids = items["id"].to_numpy()
+    counts = []
+    for run in range(runs):
+        order = np.random.default_rng(seed + run).permutation(len(items))
+        windows = pd.Series(items["window"].to_numpy()[order], index=ids)
+        dates = pd.Series(items["date"].to_numpy()[order], index=ids)
+        shuffled = units.assign(window=units["id"].map(windows), date=units["id"].map(dates))
+        totals = items.assign(window=windows.reindex(ids).to_numpy()).groupby("window")["weight"].sum()
+        table, _ = compare_windows(shuffled, totals, windows.value_counts(), min_items, topic_labels)
+        counts.append(len(weak_signals(table, outlier_names, *weak_args)))
+    return counts
 
 
 def main():
@@ -267,13 +333,18 @@ def main():
     parser.add_argument("--ignore", default="", help="words to leave out on top of the common English words, comma-separated")
     parser.add_argument("--exclude-url", default="", help="leave out items whose url contains one of these texts, comma-separated (default: none)")
     parser.add_argument("--keep-out-of-scope", action="store_true", help="keep the items that have a value in the `scope` column of the topics file")
-    parser.add_argument("--recent-months", type=int, default=3, help="length of the recent window, back from the newest item a judgement call (default: 3)")
-    parser.add_argument("--baseline-months", type=int, default=12, help="length of the baseline window, just before the recent one a judgement call (default: 12)")
-    parser.add_argument("--min-items", type=int, default=5, help="table 2: a term must be in at least this many items of the two windows a judgement call (default: 5)")
-    parser.add_argument("--weak-min", type=int, default=3, help="weak signals: fewest items in the recent window a judgement call (default: 3)")
-    parser.add_argument("--weak-max", type=int, default=10, help="weak signals: most items in the recent window, i.e. 'still rare' a judgement call (default: 10)")
-    parser.add_argument("--min-ratio", type=float, default=2.0, help="weak signals: smallest share_recent / share_baseline a judgement call (default: 2.0)")
-    parser.add_argument("--min-source-types", type=int, default=2, help="weak signals: fewest source types in the recent window a judgement call (default: 2)")
+    parser.add_argument("--recent-months", type=int, default=3, help="length of the recent window, back from the newest item - a judgement call (default: 3)")
+    parser.add_argument("--baseline-months", type=int, default=12, help="length of the baseline window, just before the recent one - a judgement call (default: 12)")
+    parser.add_argument("--min-items", type=int, default=5, help="table 2: a term must be in at least this many items of the two windows - a judgement call (default: 5)")
+    parser.add_argument("--weak-min", type=int, default=3, help="weak signals: fewest items in the recent window - a judgement call (default: 3)")
+    parser.add_argument("--weak-max", type=int, default=10, help="weak signals: most items in the recent window, i.e. 'still rare' - a judgement call (default: 10)")
+    parser.add_argument("--min-ratio", type=float, default=2.0, help="weak signals: smallest share_recent / share_baseline - a judgement call (default: 2.0)")
+    parser.add_argument("--max-p", type=float, default=0.05, help="weak signals: largest p_value (uncorrected; 1 = no test) - a judgement call (default: 0.05)")
+    parser.add_argument("--min-months", type=int, default=2, help="weak signals: fewest different months of the recent window - a judgement call (default: 2)")
+    parser.add_argument("--weak-term-type", choices=["both", "phrases", "words"], default="both", help="weak signals: two-word phrases, single words or both - a judgement call (default: both)")
+    parser.add_argument("--null-runs", type=int, default=0, help="chance check: number of shuffled copies of the data to test (default: 0 = off)")
+    parser.add_argument("--null-seed", type=int, default=0, help="chance check: first seed of the shuffles (default: 0)")
+    parser.add_argument("--min-source-types", type=int, default=2, help="weak signals: fewest source types in the recent window - a judgement call (default: 2)")
     parser.add_argument("--show", type=int, default=15, help="rows of each table to print (default: 15)")
     args = parser.parse_args()
 
@@ -297,9 +368,11 @@ def main():
 
     month_table = monthly(items, partial)
     topic_labels = dict(zip(items["topic_name"], items["label"]))
-    rising, n_left_out = compare_windows(unit_table(items, fields, ignore), window_totals, args.min_items, topic_labels)
+    units = unit_table(items, fields, ignore)
+    rising, n_left_out = compare_windows(units, window_totals, window_sizes, args.min_items, topic_labels)
     outlier_names = set(items.loc[items["topic"] == OUTLIER_TOPIC, "topic_name"])
-    weak = weak_signals(rising, outlier_names, args.weak_min, args.weak_max, args.min_ratio, args.min_source_types)
+    weak_args = (args.weak_min, args.weak_max, args.min_ratio, args.min_source_types, args.max_p, args.min_months, args.weak_term_type)
+    weak = weak_signals(rising, outlier_names, *weak_args)
     rising, weak = round_shares(rising), round_shares(weak)
 
     outputs = {
@@ -308,13 +381,25 @@ def main():
         args.weak_out: weak,
         f"{args.out_prefix}_excluded.csv": excluded,
     }
+    # The chance-check file is always written (empty when --null-runs is 0), so an old one is never left behind,
+    # and each row carries the weak-signal settings and the real count, so a reader can check they match.
+    settings = dict(weak_found=len(weak), weak_min=args.weak_min, weak_max=args.weak_max, min_ratio=args.min_ratio,
+                    max_p=args.max_p, min_months=args.min_months, min_source_types=args.min_source_types,
+                    weak_term_type=args.weak_term_type, null_seed=args.null_seed)
+    null = None
+    columns = ["run", "weak_signals"] + list(settings)
+    outputs[f"{args.out_prefix}_null.csv"] = pd.DataFrame(columns=columns)
+    if args.null_runs > 0:
+        null = pd.DataFrame({"run": range(args.null_runs), "weak_signals": null_weak_counts(
+            units, items, args.null_runs, args.null_seed, args.min_items, topic_labels, outlier_names, weak_args)}).assign(**settings)
+        outputs[f"{args.out_prefix}_null.csv"] = null
     for path, table in outputs.items():
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         table.to_csv(path, index=False)
 
     # Printed summary
     pd.set_option("display.width", 200)
-    shown = ["unit", "items_baseline", "items_recent", "share_baseline", "share_recent", "change", "ratio", "n_source_types_recent"]
+    shown = ["unit", "items_baseline", "items_recent", "share_baseline", "share_recent", "change", "ratio", "n_source_types_recent", "p_value", "q_value"]
     print("\nCategories, weighted share of each window (%), biggest change first:")
     print(rising.loc[rising["kind"] == "category", shown].to_string(index=False))
     print(f"\nTopics, biggest change first (top {args.show}):")
@@ -325,11 +410,15 @@ def main():
           f"{n_left_out} rarer terms left out):")
     print(terms[shown].head(args.show).to_string(index=False))
     print(f"\nWeak signals: {args.weak_min}-{args.weak_max} recent items, absent from baseline or ratio >= {args.min_ratio}, "
-          f">= {args.min_source_types} source types in the recent window")
+          f">= {args.min_source_types} source types in the recent window, p_value <= {args.max_p}, >= {args.min_months} months, {args.weak_term_type}")
     counts = weak["kind"].value_counts()
     print(f"{len(weak)} found ({counts.get('term', 0)} terms, {counts.get('topic', 0)} topics); first {args.show}:")
     print(weak[shown + ["source_types_recent"]].head(args.show).to_string(index=False) if len(weak) else "(none)")
 
+    if null is not None:
+        found = null["weak_signals"]
+        print(f"Chance check: with the dates shuffled among the items ({args.null_runs} copies), the same rules found "
+              f"{found.mean():.1f} weak signals on average (smallest {found.min()}, largest {found.max()}); the real data gave {len(weak)}")
     print("\nWrote:")
     for path, table in outputs.items():
         print(f"  {len(table)} rows -> {path}")
