@@ -13,8 +13,12 @@ __pycache__/
 repo/
 .obsidian/
 
-# Personal Claude settings (CLAUDE.md and .claude/agents/ are committed)
-.claude/settings.local.json
+# Instructions for the AI assistant used while building: local only
+CLAUDE.md
+.claude/
+
+# Earlier course assignment, kept locally only
+Google Assignment/
 
 # Class notes stay local
 Class *.md

@@ -1,7 +1,7 @@
 """Run the whole weekly scan, step by step, and write a short summary of the run.
 
-What it runs, in this order (each step is its own script, run with the Python
-that runs this one, from this folder):
+What it runs, in this order (each step is its own script in pipeline/, run
+with the Python that runs this one, from this folder):
 
   1. collect_news.py, collect_academic.py, collect_policy.py   (web: new items only)
   2. clean.py, categorize.py, cluster.py                       (rebuild the items and topics)
@@ -63,9 +63,12 @@ from pathlib import Path
 
 import pandas as pd
 
-import common
+# The step scripts live in pipeline/ (run from this folder, as every script is).
+PIPELINE_DIR = Path("pipeline")
+sys.path.insert(0, str(PIPELINE_DIR))  # so that `import common` finds pipeline/common.py
+import common  # noqa: E402  (must come after the line above)
 
-# The steps of the weekly run, in order: (short name, script, options always given).
+# The steps of the weekly run, in order: (short name, script in PIPELINE_DIR, options always given).
 STEPS = [
     ("news", "collect_news.py", []),
     ("academic", "collect_academic.py", []),
@@ -95,7 +98,7 @@ TAIL_LINES = 15
 
 def step_command(name, script, options, args):
     """Return the command line of one step, with the options set by run_scan's own options."""
-    command = [sys.executable, script, *options]
+    command = [sys.executable, str(PIPELINE_DIR / script), *options]
     if name == "trends":
         command += ["--null-runs", str(args.null_runs)]
     if name == "cluster" and args.use_saved_topics:
@@ -113,7 +116,7 @@ def skip_reason(name, script, args, started):
         return f"before --from {args.start}"
     if name in COLLECT_STEPS and args.skip_collect:
         return "--skip-collect"
-    if name == OPTIONAL_STEP and not Path(script).exists():
+    if name == OPTIONAL_STEP and not (PIPELINE_DIR / script).exists():
         return f"{script} not written yet"
     if name == OPTIONAL_STEP and not os.environ.get(OPTIONAL_KEY):
         return f"{OPTIONAL_KEY} not set"
