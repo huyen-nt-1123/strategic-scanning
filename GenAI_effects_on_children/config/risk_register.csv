@@ -1,9 +1,9 @@
-risk_id,risk,pestle,categories,extra_terms,impact,probability,response,note
-R1,Emotional dependence on AI companions and toys,S,AI companions and toys; socio-emotional and mental health,,H,4,mitigate,Candidate. 'categories' = an item counts as evidence if it is tagged with ALL listed categories (so it is about both companions and wellbeing). Edit freely.
-R2,Children's data collected by AI toys and apps,L,privacy and data,,L,5,avoid,"Candidate. Single category: every privacy item counts, not only toys."
-R3,Harmful or inappropriate AI-generated content reaching young children,S,safety and harmful content; screen time and play,,H,5,mitigate,"Candidate. Covers deepfakes, 'slop' videos, unsafe chatbot answers."
-R4,Weaker language and cognitive development from reliance on AI answers,S,language and cognitive development; learning and school,,M,2,accept,Candidate.
-R5,"AI use displacing play, sleep and human interaction",S,screen time and play; parenting,,M,3,mitigate,Candidate.
-R6,"AI widening gaps between children (income, region, disability)",S,inequality and access,,H,5,mitigate,Candidate.
-R7,Regulation arriving after products reach children,P,regulation and policy,,L,1,accept,"Candidate. A regulation item is also a response to other risks, not only evidence of this one."
-R8,Parents and teachers without guidance to supervise AI use,S,parenting; learning and school,,M,3,transfer,Candidate.
+risk_id,risk,short_name,pestle,categories,extra_terms,impact,probability,response,note
+R1,Emotional dependence on AI companions and toys,Emotional dependence,S,AI companions and toys; socio-emotional and mental health,,H,4,mitigate,Candidate. 'categories' = an item counts as evidence if it is tagged with ALL listed categories (so it is about both companions and wellbeing). Edit freely.
+R2,Children's data collected by AI toys and apps,Children's data,L,privacy and data,,L,5,avoid,"Candidate. Single category: every privacy item counts, not only toys."
+R3,Harmful or inappropriate AI-generated content reaching young children,Harmful content,S,safety and harmful content; screen time and play,,H,5,mitigate,"Candidate. Covers deepfakes, 'slop' videos, unsafe chatbot answers."
+R4,Weaker language and cognitive development from reliance on AI answers,Weaker language & thinking,S,language and cognitive development; learning and school,,M,2,accept,Candidate.
+R5,"AI use displacing play, sleep and human interaction",Less play & contact,S,screen time and play; parenting,,M,3,mitigate,Candidate.
+R6,"AI widening gaps between children (income, region, disability)",Wider gaps,S,inequality and access,,H,5,mitigate,Candidate.
+R7,Regulation arriving after products reach children,Late regulation,P,regulation and policy,,L,1,accept,"Candidate. A regulation item is also a response to other risks, not only evidence of this one."
+R8,Parents and teachers without guidance to supervise AI use,Adults without guidance,S,parenting; learning and school,,M,3,transfer,Candidate.

@@ -62,8 +62,9 @@ Three outputs:
    - lasting: present in at least --min-months different months of the recent
      window (one burst of coverage in a single month is not enough),
    - seen in at least --min-source-types source types in the recent window.
-   --weak-term-type limits the terms to two-word phrases, to single words, or
-   both (default). Sorted by kind (topics first), then p_value, then recent items.
+   --weak-term-type limits the terms to two-word phrases (default, decided 2 Dec:
+   single words gave noise such as month names and non-English words), to single
+   words, or both. Sorted by kind (topics first), then p_value, then recent items.
    A topic is rare by the same item count as a term.
 
 Bias to keep in mind when reading the output (measured, not corrected):
@@ -341,7 +342,7 @@ def main():
     parser.add_argument("--min-ratio", type=float, default=2.0, help="weak signals: smallest share_recent / share_baseline - a judgement call (default: 2.0)")
     parser.add_argument("--max-p", type=float, default=0.05, help="weak signals: largest p_value (uncorrected; 1 = no test) - a judgement call (default: 0.05)")
     parser.add_argument("--min-months", type=int, default=2, help="weak signals: fewest different months of the recent window - a judgement call (default: 2)")
-    parser.add_argument("--weak-term-type", choices=["both", "phrases", "words"], default="both", help="weak signals: two-word phrases, single words or both - a judgement call (default: both)")
+    parser.add_argument("--weak-term-type", choices=["both", "phrases", "words"], default="phrases", help="weak signals: two-word phrases, single words or both - a judgement call (default: phrases, decided 2 Dec)")
     parser.add_argument("--null-runs", type=int, default=0, help="chance check: number of shuffled copies of the data to test (default: 0 = off)")
     parser.add_argument("--null-seed", type=int, default=0, help="chance check: first seed of the shuffles (default: 0)")
     parser.add_argument("--min-source-types", type=int, default=2, help="weak signals: fewest source types in the recent window - a judgement call (default: 2)")

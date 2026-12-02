@@ -80,6 +80,7 @@ PIPELINE = [
     "compare_trends.py",
     "what_if_terms.py",
     "risks.py",
+    "report_charts.py",
     "report.py",
 ]
 # Checking tools: run by hand, not part of the weekly run (said in their section title).

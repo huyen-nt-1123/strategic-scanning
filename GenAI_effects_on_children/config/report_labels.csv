@@ -120,3 +120,58 @@ column,p_value,Chance level (p-value),Chance of seeing at least this many recent
 column,q_value,"Chance level, corrected (q-value)",The p-value corrected for the number of words compared; close to 1 means the rise is within what chance gives.
 column,months_recent,Months seen (recent period),In how many different months of the recent period it appears.
 glossary,p-value,p-value,"The chance of seeing a rise at least this big if nothing had changed. A small p-value means the rise is unlikely to be pure luck. Thousands of words are compared, so some small p-values appear by chance."
+chart,effects,"What adults report GenAI does to children, by area of their life","Of the items that state a direction ({effect_period}), the share framed as harm, both, or benefit, from the benefit and harm words of config/effect_terms.csv. n = items that state a direction; 'none' = items in that area that state none. An item counts in each area it covers. This is how adults describe the effect, not proof that it happens."
+chart,framing,Effect framing per quarter,"Per quarter, of the items that state a direction: the share framed as harm and the share framed as benefit (items framed as both count in both lines). Dotted: the newest quarter, not over yet. Quarters with fewer than {min_quarter_items} such items are left out."
+chart,attention,Which areas get more or less attention,"Weighted share of items in each category: baseline period ({baseline_months} months, hollow) against recent period ({recent_months} months, filled). Orange = up, slate = down, grey = within {flat_change} points. In italics: context (the product, and adults responding), not effects on children."
+chart,risks,"Risks: how serious, how likely, how much is written","Impact and likelihood are the analyst's rating (config/risk_register.csv). Bubble size = items in the recent period; each label gives the items in the recent period and over all dates. Colour = the risk's share went up, down or stayed within {flat_change} points. The counts show how much adults write, not how likely the harm is."
+chart,evidence,What this evidence cannot tell us,"Who wrote the items and which ages they name. No item comes from children themselves: none of the sources collected is written by children."
+chart,signals,Weak signals: leads to read,"The first {signals_shown} weak signals of trends.py: still rare, rising, in at least {min_source_types} kinds of source. Items in the baseline period (hollow) and the recent period (filled). Leads to read, not findings: see the chance check."
+section,appendix,Appendix: the detail tables,"The tables behind each chart, and the topic, monthly and collection tables. The same tables open from the Details buttons of the dashboard."
+table,effects,Effect direction by area,"Items per area of a child's life and direction (an item counts in each area it covers)."
+table,framing,Effect direction by quarter,"Items that state a direction, per quarter."
+chart_text,evidence_left,Who is speaking,
+chart_text,evidence_right,Which ages are named,
+chart_text,harm,Harm,
+chart_text,both,Both,
+chart_text,benefit,Benefit,
+chart_text,none,none,
+chart_text,harm_line,Harm (incl. both),
+chart_text,benefit_line,Benefit (incl. both),
+chart_text,not_over,not over,
+chart_text,baseline_legend,Baseline ({baseline_months} months),
+chart_text,recent_legend,Recent ({recent_months} months),
+chart_text,up,Attention up,
+chart_text,down,Attention down,
+chart_text,flat,About the same,
+chart_text,likelihood_axis,Likelihood (analyst's rating),
+chart_text,impact_axis,Impact (analyst's rating),
+chart_text,items_axis,Items,
+chart_text,none_collected,"0, none collected",
+chart_text,risk_counts,{recent} recent · {all} all dates,
+text,chip_items,items analysed,
+text,chip_out,left out (out of scope),
+text,chip_direction,benefit / harm / both,
+text,chip_none,state no direction,
+text,chip_newest,newest item,
+short,peer_reviewed,Journals,
+short,preprint,Preprints,
+short,policy,Policy sites,
+short,news,News,
+short,children_source,Children,
+short,children,No age given,
+short,0-2,0-2,
+short,3-5,3-5,
+short,6-8,6-8,
+short,school (age not given),"School, no age",
+short,Gen Alpha,'Gen Alpha',
+short,several,Several ages,
+column,area,Area of a child's life,
+column,benefit,Benefit,
+column,harm,Harm,
+column,both,Both,
+column,none,No direction stated,
+column,with_direction,Items stating a direction,
+column,benefit_%,Benefit (%),
+column,harm_%,Harm (%),
+column,both_%,Both (%),
+column,quarter,Quarter,

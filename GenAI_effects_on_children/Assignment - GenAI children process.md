@@ -90,6 +90,84 @@ Weak signals after: 29, against 33.2 on average with shuffled dates. R3 (score 2
 
 **Second test, with only the files git keeps** (`data/raw/`, `run_log.csv` and the saved topics; `data/clean/` is not committed): two more problems. `--until` was read from `data/clean/items.csv`, now from the committed `data/item_topics.csv` (same newest date). `compare_trends.py` reads a second trends run made by hand, not committed: its cell now says which files are missing instead of stopping. After both changes: no error, same files again.
 
+### 8. Effect direction (2 Dec)
+**Problem:** the report charts showed how much is written about each subject, never which way GenAI acts on children, so none of them answered "what are the effects?".
+
+**Tried:** a word rule in `categorize.py`. Each item gets `effect_direction` (benefit, harm, both, none) from the benefit and harm words of `config/effect_terms.csv`, with the matched words kept in `benefit_terms` and `harm_terms`. The first list had 11 benefit and 13 harm words.
+
+**Checked:** `check_terms.py --kind effect` (new option) for every word: neighbour words, and a fixed-seed sample read in context.
+
+| Word | Items | In the intended sense (sample) | Decision |
+| --- | --- | --- | --- |
+| support* | 1,325 | 4 of 12 ("to support", "supported by", "AI-supported") | dropped |
+| effective* | 867 | 4 of 12 ("the effectiveness of" is a research question) | dropped |
+| gain* | 160 | 4 of 10 ("n-gain" score, "gained attention") | dropped |
+| expos* | 116 | 5 of 12 (sun exposure, ticks, medical) | dropped |
+| anxiety | 68 | 2 of 10 (mostly AI *reducing* anxiety, or medical) | dropped |
+| declin* | 28 | 1 of 10 | dropped |
+| concern* | 406 | 11 of 12 | kept |
+| risk* | 434 | 9 of 12 | kept, "risk factor/assessment/stratification/prediction/score", "risk of bias" excluded |
+| improv*, enhanc* | 847, 838 | 6 of 12 each (others are aims: "to improve") | kept |
+| positive | 300 | 5 of 10 | kept, "positive attitude/perception" excluded (opinions about AI) |
+| negative*, dependen* | 103, 117 | 6 of 10 | kept, "negative correlation", "dependent on", "dependent variable" excluded |
+
+The exclusions are in `config/effect_exclusions.csv`, blanked before matching as for the categories.
+
+**Result (3,977 items, before out-of-scope topics are removed):** benefit 1,225, harm 371, both 531, none 1,850. Share with no direction: news 91%, policy 89%, peer-reviewed 28%, preprints 31%. A seed-0 sample of 15 items per label, judged from title and matched words: about 9 of 15 harm, 11 of 15 benefit and 12 of 15 both looked right.
+
+| Category | Benefit | Harm | Both | None |
+| --- | --- | --- | --- | --- |
+| learning and school | 979 | 211 | 414 | 849 |
+| language and cognitive development | 478 | 73 | 203 | 223 |
+| socio-emotional and mental health | 201 | 74 | 149 | 121 |
+| inequality and access | 195 | 45 | 149 | 80 |
+| safety and harmful content | 51 | 110 | 125 | 160 |
+| privacy and data | 55 | 50 | 133 | 41 |
+| screen time and play | 41 | 17 | 32 | 53 |
+
+With `--min-effect-terms 2`: benefit 814, harm 160, both 95, none 2,908, so news almost never gets a direction. The default stays 1.
+
+**Limits:**
+- The rule reads wording, not findings. "To improve" is an aim, and "concerns" can be the author's or the participants'.
+- Headlines are too short, so the direction rests mostly on research abstracts.
+- Items about teachers using AI get a direction too.
+
+**Also:** `config/effect_areas.csv` splits the 10 categories into 7 areas of a child's life and 3 context categories (AI companions and toys = the product; parenting and regulation = adults' response), for the report charts. Old columns of `items_tagged.csv` are unchanged: compared with the output of the previous `categorize.py`, all equal, and two runs give the same file.
+
+### 9. Report and dashboard redesigned around the question (2 Dec)
+
+**Problem:** the charts showed how much was written per source and per category, not what the effects are; the report had long tables (17-row topic table with long links, 13-column risk table, 15-row weak-signal table) that overloaded the reader.
+
+**What was tried:** a clickable wireframe of six charts, reviewed chart by chart. Kept: framing over time, attention by area, evidence limits. Changed: the effects chart (add the % of good and bad framing), the risk chart (show each risk's name and its item counts), the weak signals (reduce the noise before publishing).
+
+**Result (`report.py`, 3,436 items in scope):**
+- 1,752 items state a direction: 59.0% benefit, 17.4% harm, 23.6% both; 49.0% of all items state none.
+- Effects chart, harm share: from 9% (language and thinking) to 44% (safety and harmful content). Privacy is mostly "both" (56%).
+- The report is now: key numbers, six charts (PNG pictures, `reports/charts/<date>/`) with one line each, what is new, and an appendix with every detail table. The dashboard shows the same six charts on one screen (3 x 2 tiles at 1440 x 900), each tile's tables in a "Details" pop-up. Charts are drawn once in `report_charts.py` (plotly) and used by both.
+- Risk chart: short names added to `config/risk_register.csv` (new `short_name` column); in the dashboard the bubbles carry the number and a list beside them gives name, score and item counts.
+
+**Weak-signal noise, measured with the chance check (20 shuffles of the dates):**
+
+| Setting | Weak signals found | Chance gives (mean) |
+| --- | --- | --- |
+| words + phrases (old default) | 29 | 33.2 |
+| words + phrases, month names and non-English function words ignored | 27 | 33.2 |
+| phrases only | 6 | 6.5 |
+
+An ignore list removed only 2 signals, so the noise is in single words, not in a few bad words. **Decided:** `trends.py --weak-term-type` default is now `phrases`. The six leads (children data, technology use, ai education, middle school, ai policy, research agenda) are still no more than chance gives, and the chart caption says so.
+
+**What went wrong:** the first dashboard drew the risk chart too wide, because plotly measured it before the grid had its final size. Fixed by resizing every chart once the page has loaded.
+
+**Rules review (rules-reviewer), fixed the same day:**
+- Two claims were written in advance instead of measured. "Mostly news and policy headlines" is now a measured share: 62% of the items with no direction are news or policy. "The youngest are named least" was removed from the evidence caption.
+- The framing chart crashed when no quarter reached `--min-quarter-items`. It now draws none and prints how many quarters were left out (2 of 17 with the default 20).
+- Legend window lengths and the weak-signal source-type count now come from the options and trends.py settings, not fixed text.
+- Every chart word (legends, axes, dashboard header) moved to `report_labels.csv` (new kind `chart_text`).
+- The framing chart's title, "Is the framing shifting?", suggested an answer. It is now "Effect framing per quarter".
+- A category missing from `config/effect_areas.csv` is reported with a WARNING.
+
+**Checks:** two runs give byte-identical report and dashboard; the notebook (17 scripts, `report_charts.py` added) runs with no error in a folder holding only the notebook, `config/` and `data/`, and writes the same report. The PNGs need kaleido to start Chrome; without it the report says the picture was not made and the run goes on.
+
 ### Still to do
 - `run_scan.py` and the weekly schedule (GitHub Actions, after I agree to create the repo and push).
 - Save the first snapshot (`report.py --save-snapshot`) so "new since the last scan" has a baseline.
