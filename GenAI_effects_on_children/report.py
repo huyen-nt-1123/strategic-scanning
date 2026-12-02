@@ -8,7 +8,9 @@ the comparison with the previous snapshot and a few counts):
   data/topics.csv and data/topic_groups.csv  (cluster.py)
   data/trends_monthly.csv, data/trends_rising.csv, data/weak_signals.csv  (trends.py)
   data/risk_evidence.csv  (risks.py)
-  data/run_log.csv  (the collectors)
+  data/run_log.csv  (the collectors; the lines of run_scan.py, which record
+      each step of a run with its time, are left out, so a rerun on the same
+      data still gives the same report)
 A missing input stops the run and names the script to run first.
 
 Outputs (no date or time of the run is written, so the same inputs give the
@@ -55,7 +57,17 @@ The seven sections (charts drawn by report_charts.py, wording in report_labels.c
      (hollow) against recent share (filled). Names from config/topic_names.csv
      (--topic-names, the analyst's names keyed by the topic_name of cluster.py);
      a topic without a name is shown by its typical words and listed at the end
-     of the run (topic names change when cluster.py is rerun).
+     of the run.
+     Names carried over: cluster.py renumbers the topics each time it runs, so
+     a topic whose topic_name is not in the names file takes the name of the
+     named topic of an earlier snapshot that holds the largest share of its
+     items, when that share is at least --name-overlap (a judgement call,
+     default 0.5). Snapshots are searched newest first (only those dated
+     before <date>), so a name follows the newest clustering that had it. An
+     earlier topic's name goes to one topic only: the one sharing the most
+     items with it (a topic that split keeps the name on its larger part).
+     Each carried name is listed in --name-matches (topic, name, snapshot,
+     earlier topic, shared items, share) and counted at the end of the run.
   7. Weak signals: a table (not a chart) of the first --signals-shown rows of
      weak_signals.csv: the phrase, items in the baseline and the recent window,
      growth, the source types, and the newest example linked to its item (the
@@ -180,6 +192,8 @@ DASHBOARD_GRID = {"effects": (7, 380), "framing": (5, 380), "volume": (5, 400), 
                   "topics": (6, 400), "signals": (6, 400), "risks": (12, 440)}
 # The analyst's plain names of the topics, keyed by the topic_name written by cluster.py.
 TOPIC_NAMES_FILE = Path("config/topic_names.csv")
+# Trace of the topic names carried over from an earlier snapshot (rebuilt each run).
+NAME_MATCHES_FILE = Path("data/topic_name_matches.csv")
 # Which areas of a child's life each category is, and its short name (decided 2 Dec, see categorize.py).
 EFFECT_AREAS_FILE = Path("config/effect_areas.csv")
 # The analyst's risk register: its optional short_name column labels the risk chart.
@@ -189,6 +203,8 @@ HEADLINE_SOURCES = ["news", "policy"]
 # The values of effect_direction written by categorize.py, in a fixed order.
 DIRECTIONS = ["benefit", "harm", "both", "none"]
 SNAPSHOT_DIR = Path("data/snapshots")
+# Name of run_scan.py in the run log: its lines are about the run, not the collection, and are left out.
+RUN_SCAN_NAME = "run_scan"
 # The source types in a fixed order (their colours are in report_charts.SOURCE_TONES).
 SOURCE_COLORS = {"peer_reviewed": "#257de0", "preprint": "#f47230", "policy": "#00b894", "news": "#f2a600"}
 # Age bands that give an age inside 0-8 (see categorize.py).
@@ -308,7 +324,7 @@ def collection_log(log_path):
     columns = ["time", "collector", "status", "message"]
     if set(columns) - set(log.columns):
         raise SystemExit(f"{log_path}: missing columns {sorted(set(columns) - set(log.columns))}")
-    log = log.sort_values("time", kind="stable")
+    log = log[log["collector"] != RUN_SCAN_NAME].sort_values("time", kind="stable")
     return log.groupby("collector").tail(1)[columns], int((log["status"] != "done").sum())
 
 
@@ -526,6 +542,31 @@ def attention_table(rising, areas):
     table["order"] = (table["group"] != "child_life_area").astype(int)
     table = table.sort_values(["order", "share_recent"], ascending=[True, False], kind="stable")
     return table[["unit", "label", "group", "share_baseline", "share_recent", "change", "items_baseline", "items_recent"]].reset_index(drop=True)
+
+
+def carry_names(items, names, snapshots, date, min_share):
+    """Give each unnamed topic the name of the earlier named topic sharing most of its items; return (names, trace)."""
+    columns = ["topic_name", "display_name", "snapshot", "earlier_topic", "shared_items", "share"]
+    folders = sorted((folder for folder in Path(snapshots).iterdir() if folder.is_dir() and is_date(folder.name) and folder.name < date),
+                     reverse=True) if Path(snapshots).exists() else []
+    current = items.loc[items["topic"] != int(OUTLIER_TOPIC), ["id", "topic_name"]]
+    sizes = current["topic_name"].value_counts()
+    # names whose topic_name still exists are used directly and are not carried to another topic
+    named, used, trace = dict(names), set(names.index) & set(sizes.index), []
+    for folder in folders:
+        earlier = pd.read_csv(folder / "items.csv", dtype=str, keep_default_na=False)[["id", "topic_name"]]
+        earlier = earlier[earlier["topic_name"].isin(names.index) & ~earlier["topic_name"].isin(used)]
+        pairs = current[~current["topic_name"].isin(named)].merge(earlier, on="id", suffixes=("", "_earlier"))
+        counts = pairs.groupby(["topic_name", "topic_name_earlier"]).size().reset_index(name="shared_items")
+        counts["share"] = counts["shared_items"] / counts["topic_name"].map(sizes)
+        # best earlier topic for each topic, then each earlier topic kept for the topic sharing the most items with it
+        counts = counts.sort_values(["shared_items", "topic_name", "topic_name_earlier"], ascending=[False, True, True], kind="stable")
+        best = counts.drop_duplicates("topic_name").drop_duplicates("topic_name_earlier")
+        for row in best[best["share"] >= min_share].itertuples():
+            named[row.topic_name] = names[row.topic_name_earlier]
+            used.add(row.topic_name_earlier)
+            trace.append([row.topic_name, names[row.topic_name_earlier], folder.name, row.topic_name_earlier, row.shared_items, round(row.share, 3)])
+    return pd.Series(named, dtype=str), pd.DataFrame(trace, columns=columns)
 
 
 def rising_topics(rising, topics, names, min_recent, n):
@@ -976,6 +1017,8 @@ def main():
     parser.add_argument("--baseline-months", type=int, default=12, help="baseline window, as in trends.py - a judgement call (default: 12)")
     parser.add_argument("--new-topic-share", type=float, default=0.5, help="a topic is new when more than this share of its items is new - a judgement call (default: 0.5)")
     parser.add_argument("--topic-names", default=str(TOPIC_NAMES_FILE), help=f"plain names of the topics (default: {TOPIC_NAMES_FILE})")
+    parser.add_argument("--name-overlap", type=float, default=0.5, help="a topic takes an earlier topic's name when at least this share of its items were in it - a judgement call (default: 0.5)")
+    parser.add_argument("--name-matches", default=str(NAME_MATCHES_FILE), help=f"trace of the names carried over (default: {NAME_MATCHES_FILE})")
     parser.add_argument("--topics-rising", type=int, default=8, help="topics drawn in the rising-topics chart (default: 8)")
     parser.add_argument("--min-topic-recent", type=int, default=10, help="rising-topics chart: fewest items in the recent window - a judgement call (default: 10)")
     parser.add_argument("--volume-months", type=int, default=24, help="months drawn in the items-per-month chart (default: 24)")
@@ -1025,6 +1068,9 @@ def main():
                signals=signals_table(tables["weak"], args.signals_shown, labels, items), flat_change=args.flat_change)
     ctx["framing"], n_dropped = framing_table(items, latest, args.min_quarter_items)
     names = pd.read_csv(args.topic_names, dtype=str, keep_default_na=False).set_index("topic_name")["display_name"] if Path(args.topic_names).exists() else pd.Series(dtype=str)
+    names, matches = carry_names(items, names, args.snapshots, date, args.name_overlap)
+    Path(args.name_matches).parent.mkdir(parents=True, exist_ok=True)
+    matches.to_csv(args.name_matches, index=False)
     ctx["rising_topics"], unnamed = rising_topics(tables["rising"], tables["topics"], names, args.min_topic_recent, args.topics_rising)
     missing = sorted(set(tables["rising"].loc[(tables["rising"]["kind"] == "category") & (tables["rising"]["unit"] != "none"), "unit"]) - set(areas["category"]))
     if missing:
@@ -1062,6 +1108,7 @@ def main():
         print(f"Previous snapshot: {previous.name}; {len(new_items)} new items, {len(new_topics)} new topics, "
               f"{len(new_weak)} new weak signals; {n_gone} of its items no longer in scope or kept")
     print(f"Rising topics: {len(ctx['rising_topics'])} drawn (at least {args.min_topic_recent} recent items)")
+    print(f"Topic names carried over from an earlier snapshot: {len(matches)} (trace in {args.name_matches})")
     if unnamed:
         print(f"Topics shown by their words, not named in {args.topic_names}: {', '.join(unnamed)}")
     if labels.missing:

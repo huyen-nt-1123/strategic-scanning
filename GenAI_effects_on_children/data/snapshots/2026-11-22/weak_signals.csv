@@ -1,0 +1,7 @@
+kind,unit,topic_label,items_baseline,items_recent,share_baseline,share_recent,change,ratio,p_value,q_value,status,source_types_recent,n_source_types_recent,first_seen,example_title,months_recent
+term,children data,,0,5,0.0,0.96,0.96,,0.0008,0.4825,new in recent window,news; peer_reviewed,2,2023-12-21,Chinese AI Toy Exposes 13 Million Private Conversations and Children’s Data,3
+term,technology use,,4,8,0.3,1.79,1.5,6.03,0.0022,0.5995,up,news; peer_reviewed,2,2023-10-17,Influence of Artificial Intelligence (AI) tools on learners’ critical thinking and academic performance: Basis for AI-driven instructional toolkit,4
+term,ai education,,7,8,0.52,1.79,1.27,3.45,0.0139,0.8415,up,news; peer_reviewed,2,2022-11-24,From Plagiarism to Critical Thinking: How Students at Different Educational Levels Perceive the Ethical Challenges of Generative AI,3
+term,middle school,,5,6,0.37,1.32,0.94,3.54,0.0291,0.9681,up,news; peer_reviewed,2,2023-10-25,Online professional development for elementary and middle school teachers: supporting disciplinary literacy instruction through inquiry and AI,2
+term,ai policy,,2,4,0.15,0.79,0.64,5.31,0.0333,0.9681,up,news; peer_reviewed; policy,3,2023-02-01,"Australian experts urge cautious, sector-specific AI policy for early childhood",2
+term,research agenda,,2,4,0.15,0.88,0.74,5.95,0.0333,0.9681,up,peer_reviewed; preprint,2,2025-12-03,Operationalizing NCII and CSAM Law in the Age of AI: Open Problems,2

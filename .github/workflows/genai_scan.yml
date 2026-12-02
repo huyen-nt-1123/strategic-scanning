@@ -1,0 +1,120 @@
+# Weekly scan of "GenAI and the new generation" (GenAI_effects_on_children/).
+#
+# What it does, every Monday at 06:00 UTC and whenever "Run workflow" is pressed:
+#   1. installs Python 3.14 and requirements.txt (torch from the CPU-only index:
+#      the default Linux torch brings several GB of GPU libraries)
+#   2. runs run_scan.py (collect, clean, categorize, cluster, trends, risks,
+#      report + snapshot); the options of the manual button are passed to it
+#   3. commits what the scan wrote that is tracked in git (raw data, snapshots,
+#      run log, saved topics, reports, dashboard) and pushes it to main; GitHub
+#      Pages then publishes the new dashboard
+#   4. opens an issue titled with the first line of reports/latest_scan.md
+#      ("Scan <date>: N new items, N new weak signals"), the summary as its body;
+#      GitHub emails it to the repository owner
+# If run_scan.py fails, steps 3 and 4 still run (the issue shows which step
+# failed and its last lines), then the workflow is marked as failed.
+#
+# Secret used: OPENALEX_API_KEY (Settings > Secrets and variables > Actions).
+# Without it the OpenAlex requests fail and are written to the run log.
+# ANTHROPIC_API_KEY is not given: the analyst note is not written yet.
+
+name: GenAI children weekly scan
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Monday 06:00 UTC (a judgement call: any weekly time works)
+  workflow_dispatch:
+    inputs:
+      options:
+        description: "Options for run_scan.py (e.g. --skip-collect, --from trends)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # commit the new data and report
+  issues: write     # open the "Scan <date>" issue
+
+concurrency:
+  group: genai-scan   # never two scans at once (both would push)
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: GenAI_effects_on_children
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==$(grep -i '^torch==' ../requirements.txt | cut -d= -f3)" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r ../requirements.txt
+
+      # The embeddings (data/embeddings.npy) are not in git: keep them between
+      # runs so cluster.py only embeds new texts; same for the sentence model.
+      - name: Restore embeddings and model
+        uses: actions/cache@v4
+        with:
+          path: |
+            GenAI_effects_on_children/data/embeddings.npy
+            GenAI_effects_on_children/data/embeddings_ids.csv
+            ~/.cache/huggingface
+          key: genai-embeddings-${{ github.run_id }}
+          restore-keys: genai-embeddings-
+
+      - name: Run the scan
+        id: scan
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SCAN_OPTIONS: ${{ github.event.inputs.options }}
+        run: |
+          set +e
+          # remove last week's summary, so a crash can never reuse it as this week's
+          rm -f reports/latest_scan.md
+          python run_scan.py $SCAN_OPTIONS
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ ! -f reports/latest_scan.md ]; then
+            printf '# Scan: run_scan.py stopped before writing its summary (exit code %s)\n\nSee the run log of this workflow run.\n' "$code" > reports/latest_scan.md
+          fi
+
+      - name: Commit the new data and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/raw data/snapshots data/run_log.csv data/topics.csv data/topic_groups.csv data/item_topics.csv reports
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "$(head -1 reports/latest_scan.md | sed 's/^# //')"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Open the scan issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="$(head -1 reports/latest_scan.md | sed 's/^# //')"
+          {
+            cat reports/latest_scan.md
+            echo
+            echo "Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/GenAI_effects_on_children/reports/dashboard.html"
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/issue_body.md
+          gh issue create --title "$title" --body-file /tmp/issue_body.md
+
+      - name: Mark the workflow failed if the scan failed
+        if: steps.scan.outputs.code != '0'
+        run: |
+          echo "run_scan.py ended with exit code ${{ steps.scan.outputs.code }}"
+          exit 1

@@ -168,8 +168,35 @@ An ignore list removed only 2 signals, so the noise is in single words, not in a
 
 **Checks:** two runs give byte-identical report and dashboard; the notebook (17 scripts, `report_charts.py` added) runs with no error in a folder holding only the notebook, `config/` and `data/`, and writes the same report. The PNGs need kaleido to start Chrome; without it the report says the picture was not made and the run goes on.
 
+### 10. First snapshot and `run_scan.py` (2 Dec)
+
+**Snapshot:** `report.py --save-snapshot` saved `data/snapshots/2026-11-22/` (named by the newest item): 3,436 items in scope, 38 topics, 6 weak signals, 8 risks. This is the baseline for "new since the last scan". The report and dashboard it rewrote were byte-identical to the committed ones.
+
+**`run_scan.py`:** runs the weekly steps in order: three collectors, clean, categorize, cluster, trends (`--null-runs 20`), risks, report (`--save-snapshot`), and the analyst note when it exists and a key is set. A failed collector doesn't stop the run, because the items collected before are still in `data/raw/`. Any other failed step stops it, and `--from <step>` restarts there. Each step's result goes to the run log. `reports/latest_scan.md` gets a title line for the GitHub issue ("Scan <date>: N new items, N new weak signals") and the table of steps.
+
+**Test run (on a copy of the folder in the scratchpad, never on the real data):**
+- Full run with collection: 9 steps done, analyst note skipped (not written), about 3 minutes (cluster 36 s, academic 32 s, policy 30 s, trends 29 s). OpenAlex 139 new rows, PubMed 2, arXiv 3.
+- Result against the 2026-11-22 snapshot: **141 new items, 0 new topics, 3 new weak signals**; 3,544 items in scope (564 out of scope); 33 items of the old snapshot no longer kept.
+
+**First real run (2 Dec evening, real folder):** 9 steps done, analyst note skipped. OpenAlex 139 new rows, PubMed 2, arXiv 3, 0 failed requests. Snapshot `data/snapshots/2026-12-02/`: 3,539 items in scope (570 out of scope). Against 2026-11-22: **146 new items, 0 new topics, 3 new weak signals**; 43 items of the old snapshot no longer kept. Weak signals now: topic "design, ai, childrens, marketing", "children data", "research agenda", "data protection", "kids ai" (before: children data, technology use, ai education, middle school, ai policy, research agenda).
+
+**What went wrong:** `cluster.py` ran again on the new items and renumbered the topics, so 7 of the 8 rising topics lost their name from `config/topic_names.csv` (keyed by `topic_name`, which starts with the topic number). The report shows their typical words instead. This will happen every week until the names are matched another way.
+
+**Changed (same evening):** `report.py` now carries a name over by shared items. A topic not named in the file takes the name of the earlier snapshot's named topic that holds the largest share of its items, if that share is at least `--name-overlap` (0.5, a judgement call). An earlier name goes to one topic only, the one sharing the most items with it. The trace is in `data/topic_name_matches.csv`. **Result:** 29 of 33 names carried over from the 2026-11-22 snapshot, 25 of them with a share of 0.8 or more (lowest 0.579, "Teachers and GenAI in education"). All 8 rising topics are named again. 4 names found no topic (their topics split or merged).
+
+**What went wrong:** the first version carried 0 names, because it treated every named topic as already used. Fixed: only names whose topic still exists count as used.
+
+**Rules review (rules-reviewer), fixed the same day:**
+- The issue title could report an old snapshot as this week's scan when `report.py` failed or was skipped. Now the counts are given only when `report.py` finished in this run; otherwise the title says "report not made" (tested with `--from analyst_note`).
+- A stray folder or a `.DS_Store` in `data/snapshots/` was taken as a snapshot. Now only folders named YYYY-MM-DD count (tested with both).
+- Collectors log failed requests but still exit 0, so a week with failed searches showed "done". Now the number of failed lines a collector adds to the log is written beside its step. This is not tested yet, because no request failed in the test run.
+- `report.py` read the real log even in a test run. It now gets `--run-log`.
+- `clean.py --until` defaults to today. `run_scan.py --until` passes a fixed date when a run must be repeated exactly.
+
+**What went wrong:** two reruns on the same data gave different reports. The only difference was the report's collection-log table: it showed run_scan's own timed lines. **Changed:** `report.py` leaves out the `run_scan` lines (they describe the run, not the collection). After that, two runs with `--skip-collect --until 2026-12-02` gave byte-identical report, dashboard and summary.
+
 ### Still to do
-- `run_scan.py` and the weekly schedule (GitHub Actions, after I agree to create the repo and push).
-- Save the first snapshot (`report.py --save-snapshot`) so "new since the last scan" has a baseline.
+- The weekly schedule (GitHub Actions workflow calling `run_scan.py`, after I agree to the push). GitHub Pages is already live.
+- Decide whether `run_scan.py` goes in the notebook (it reruns every step, which the notebook already does one by one).
 - "Who uses the AI" rule to bring back parent-facing health items; narrow "safety".
 - Word report and slides, with the source bias, the chance check and the limits of R3.

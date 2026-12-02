@@ -1,0 +1,42 @@
+topic_name,label,size
+-1_ai_education_learning_students,outliers,1133
+0_health_care_clinical_patients,out of scope: Clinical AI,384
+1_teachers_generative_ai_education,known categories,343
+2_schools_ai_school_classrooms,known categories,184
+3_chatbot_learning_english_language,known categories,138
+4_storytelling_children_stories_narrative,known categories,138
+5_toys_kids_toy_ai,known categories,136
+6_models_language_large_llms,out of scope: AI-model research,106
+7_chatgpt_teachers_education_learning,known categories,106
+8_kids_ai_parents_think,candidate new theme,99
+9_early_childhood_ai_education,known categories,91
+10_digital_learning_dan_teachers,known categories,89
+11_autism_asd_children_autistic,known categories,77
+12_rights_protection_childrens_children,known categories,67
+13_empathy_conversational_children_childrens,known categories,65
+14_chatbots_roleplay_kids_rlhf,known categories,60
+15_writing_feedback_students_chatgpt,known categories,57
+16_gen_alpha_slang_ai,candidate new theme,55
+17_abuse_sexual_child_material,known categories,54
+18_childhood_early_kindergarten_ai,known categories,52
+19_creativity_creative_art_ai,known categories,50
+20_mathematics_mathematical_chatgpt_teachers,known categories,49
+21_companions_kids_ai_companion,known categories,49
+22_generative_early_ai_childhood,known categories,46
+23_toys_play_toy_childrens,known categories,39
+24_safety_risks_og_child,known categories,37
+25_protect_safety_children_ai,known categories,34
+26_toddlers_stars_potter_harry,candidate new theme,33
+27_literacy_ai_explainable_latvia,known categories,32
+28_programming_ct_computational_students,known categories,30
+29_utterances_children_conversational_video,known categories,29
+30_chatbots_kids_ban_protect,known categories,28
+31_reading_comprehension_literacy_students,known categories,28
+32_babies_baby_toddler_ai,candidate new theme,26
+33_llms_reasoning_problems_chinese,out of scope: AI-model research,26
+34_youtube_slop_videos_flooding,known categories,25
+35_stereotypes_gender_biases_genai,known categories,25
+36_chatgpt_kids_entertained_antisocial,known categories,23
+37_design_ai_childrens_marketing,known categories,23
+38_learning_language_game_english,known categories,23
+39_parenting_interventions_registration_trial,out of scope: Clinical AI,20

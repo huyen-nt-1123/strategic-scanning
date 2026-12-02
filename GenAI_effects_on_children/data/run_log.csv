@@ -23,3 +23,18 @@ time,collector,status,target,message
 2026-11-22 22:12:23,academic,done,OpenAlex,"0 new rows, 0 skipped, 0 queries with failures, 0 queries capped"
 2026-11-22 22:12:53,academic,done,OpenAlex,"1168 new rows, 4 skipped, 0 queries with failures, 0 queries capped"
 2026-11-22 22:16:30,policy,done,,"1226 new rows, 778 new dropped, 0 failed searches; dropped items: 0 no readable date, 783 dated outside window, 0 no link, 0 source not a listed institution site; 4 windows at the 100-item cap"
+2026-12-02 21:32:23,news,done,,"181 new, 3989 total, 0 rejected, 0 failed"
+2026-12-02 21:32:23,run_scan,done,news,exit code 0 in 16 s
+2026-12-02 21:32:43,academic,done,OpenAlex,"139 new rows, 5 skipped, 0 queries with failures, 0 queries capped"
+2026-12-02 21:32:45,academic,done,PubMed,"2 new rows, 0 skipped, 0 queries with failures, 0 queries capped"
+2026-12-02 21:32:52,academic,done,arXiv,"3 new rows, 0 skipped, 0 queries with failures, 0 queries capped"
+2026-12-02 21:32:52,run_scan,done,academic,exit code 0 in 29 s
+2026-12-02 21:33:20,policy,done,,"375 new rows, 142 new dropped, 0 failed searches; dropped items: 0 no readable date, 187 dated outside window, 0 no link, 0 source not a listed institution site; 4 windows at the 100-item cap"
+2026-12-02 21:33:20,run_scan,done,policy,exit code 0 in 28 s
+2026-12-02 21:33:35,run_scan,done,clean,exit code 0 in 14 s
+2026-12-02 21:33:44,run_scan,done,categorize,exit code 0 in 10 s
+2026-12-02 21:34:20,run_scan,done,cluster,exit code 0 in 36 s
+2026-12-02 21:34:50,run_scan,done,trends,exit code 0 in 29 s
+2026-12-02 21:34:52,run_scan,done,risks,exit code 0 in 2 s
+2026-12-02 21:35:04,run_scan,done,report,exit code 0 in 12 s
+2026-12-02 21:35:04,run_scan,skipped,analyst_note,analyst_note.py not written yet

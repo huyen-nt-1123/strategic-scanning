@@ -1,0 +1,39 @@
+topic_name,label,size
+-1_ai_learning_education_students,outliers,1092
+0_health_care_clinical_patients,out of scope: Clinical AI,423
+1_children_childrens_ai_storytelling,known categories,279
+2_generative_teachers_genai_education,known categories,209
+3_ai_early_education_childhood,known categories,191
+4_schools_ai_school_civilian,known categories,172
+5_toys_furby_kids_puppy,known categories,129
+6_chatbot_learning_english_language,known categories,128
+7_chatgpt_teachers_education_students,known categories,105
+8_kids_ai_parents_children,candidate new theme,104
+9_dan_teachers_learning_digital,known categories,84
+10_autism_asd_children_autistic,known categories,71
+11_kids_companions_companion_ai,known categories,68
+12_rights_protection_childrens_children,known categories,62
+13_gen_alpha_ai_slang,candidate new theme,57
+14_writing_feedback_students_primary,known categories,54
+15_chatbots_kids_ai_companion,known categories,53
+16_language_models_llms_large,out of scope: AI-model research,52
+17_creativity_creative_art_ai,known categories,52
+18_abuse_sexual_child_material,known categories,50
+19_mathematics_mathematical_chatgpt_teachers,known categories,49
+20_protect_safety_children_ai,known categories,39
+21_childhood_early_kindergarten_ai,known categories,38
+22_generative_early_childhood_ai,known categories,38
+23_teachers_ai_use_intelligence,known categories,37
+24_toys_play_toy_childrens,known categories,33
+25_models_language_asr_large,out of scope: AI-model research,32
+26_literacy_ai_explainable_latvia,known categories,31
+27_safety_risks_risk_ai,known categories,30
+28_programming_gifted_education_ai,known categories,27
+29_toddlers_stars_aigenerated_babies,candidate new theme,26
+30_reading_comprehension_literacy_students,known categories,26
+31_llms_reasoning_models_large,out of scope: AI-model research,25
+32_chatbots_kids_protect_ban,known categories,24
+33_rlhf_chatgpt_human_kids,known categories,23
+34_slop_youtube_videos_flooding,known categories,22
+35_toddler_baby_babies_ai,candidate new theme,21
+36_stereotypes_gender_children_ai,known categories,21
