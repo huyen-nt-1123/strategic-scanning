@@ -16,28 +16,45 @@ Charts:
   volume_chart      items found per month, stacked by source type; the unfinished month paler
 The weak signals are a table, not a chart (report.py writes it).
 
-Look: the "Architectural Ledger" design system (DESIGN.md at the vault root):
-Inter for text, deep charcoal ink, no borders, recessive grid. Benefit uses the
-system's success green and harm its warning orange (checked with the dataviz
-skill's validate_palette.js: every check passes, colour-blind separation 12.4),
-"both" the neutral outline grey. Attention up / down uses charcoal and slate,
-never green or orange, so it is never read as harm or benefit.
+Look: the "Civic Sage" design system (civic_sage_design_system.md in this
+folder): PT Sans for text, Crimson Pro for titles, dark green-grey ink, faint
+grid. Harm uses the system's "risk" terracotta and benefit its "positive"
+green, "both" the neutral outline grey. Attention up uses the "trending"
+ochre and down the "tertiary" blue, never green or terracotta, so a change of
+attention is never read as harm or benefit. Source types use four separate
+hues. Every set was checked with the dataviz skill's validate_palette.js on a
+white card: all checks pass; harm / benefit has a colour-blind separation of
+7.4 (the 6-8 band, allowed because bars carry % labels, gaps and a legend).
+DARK maps each colour to its dark-mode step; the dashboard swaps them in the
+browser when dark mode is on.
 """
 
 import plotly.graph_objects as go
 
-# Diverging pair: harm (warning orange), benefit (success green), and the neutral "both" between them.
-HARM, BENEFIT, BOTH = "#e8742a", "#006d35", "#c4c7c7"
-# Change of attention: up (charcoal), down (slate), about the same (grey); not harm / benefit colours on purpose.
-UP, DOWN, FLAT = "#0b1c30", "#7d8ea8", "#c4c7c7"
-# Source types in the volume chart: tonal steps of the charcoal ink (the design system keeps colour for
-# success / warning). Fixed order, the colour follows the source; a legend names each one.
-SOURCE_TONES = {"peer_reviewed": "#0b1c30", "preprint": "#4a5d7a", "policy": "#8a9bb5", "news": "#c9d3e3"}
+# Diverging pair: harm (risk terracotta), benefit (positive green), and the neutral "both" (outline-variant grey) between them.
+HARM, BENEFIT, BOTH = "#A7382B", "#006C49", "#BFC9C4"
+# Change of attention: up (trending ochre), down (tertiary blue), about the same (grey); not harm / benefit colours on purpose.
+UP, DOWN, FLAT = "#8D4F00", "#405E9E", "#BFC9C4"
+# Source types in the volume chart: four separate hues (teal, blue, sand, plum) that pass the palette checks.
+# Fixed order, the colour follows the source; a legend names each one.
+SOURCE_TONES = {"peer_reviewed": "#00806A", "preprint": "#405E9E", "policy": "#B8822E", "news": "#9C5B8F"}
 # Opacity of the newest month when it is not over, so its lower count is not read as a fall.
 PARTIAL_OPACITY = 0.4
-# Text, secondary text and grid lines (on_surface, on_surface_variant, a faint outline).
-INK, MUTED, GRID = "#0b1c30", "#444748", "#e5eaf3"
-FONT = dict(family="Inter, system-ui, -apple-system, Segoe UI, sans-serif", size=12, color=INK)
+# Text, secondary text and grid lines (on-surface, on-surface-variant, surface-container-high).
+INK, MUTED, GRID = "#181D18", "#404945", "#E5E9E2"
+FONT = dict(family="PT Sans, system-ui, -apple-system, Segoe UI, sans-serif", size=12, color=INK)
+# Chart titles (only drawn in the report pictures; the dashboard shows titles in HTML).
+TITLE_FONT = "Crimson Pro, Georgia, serif"
+# Dark mode of the dashboard: each colour above and its dark-mode replacement (the report pictures stay light).
+# The marks are lighter steps of the same hues, checked with validate_palette.js on the dark card (#1C211C):
+# all checks pass; harm / benefit sits in the allowed 6-8 colour-blind band (6.4), like light mode, and the
+# dark text written inside those bars has a contrast of at least 5.4:1. "white" is the gap between bars and
+# the text inside harm / benefit bars; "#ffffff" is the card behind the chart. DOWN is also the preprint colour,
+# so it has one dark step for both.
+DARK_TEXT, DARK_CARD = "#101510", "#1C211C"
+DARK = {HARM: "#DA6D5D", BENEFIT: "#019F68", BOTH: "#5A635F", UP: "#D28425", DOWN: "#7496E3",
+        "#00806A": "#26B094", "#B8822E": "#BF8F34", "#9C5B8F": "#C27CBB",
+        INK: "#DFE4DC", MUTED: "#BFC9C4", GRID: "#313631", "white": DARK_TEXT, "#ffffff": DARK_CARD}
 # A % is written inside a bar segment only when the segment is at least this wide (in %), so a number never overflows a thin segment.
 INSIDE_LABEL_MIN = 7
 # Bubble diameter in pixels = BUBBLE_BASE + BUBBLE_SCALE x square root of the items (area grows with the count, a small risk stays visible).
@@ -50,7 +67,7 @@ CELL_SPREAD = 0.6
 
 def base_layout(fig, title, height=None, legend=True):
     """Apply the shared look: white template, small margins, title top left, legend in one row above the plot."""
-    fig.update_layout(template="simple_white", font=FONT, title=dict(text=title, x=0, xanchor="left", font=dict(size=15, family="Manrope, Inter, sans-serif")),
+    fig.update_layout(template="simple_white", font=FONT, title=dict(text=title, x=0, xanchor="left", font=dict(size=18, family=TITLE_FONT)),
                       paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
                       margin=dict(t=56, b=36, l=10, r=16), showlegend=legend, height=height, bargap=0.35,
                       legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=11)),
@@ -69,7 +86,7 @@ def effects_chart(table, title, say):
         fig.add_bar(y=rows["area"], x=rows[column], orientation="h", name=name, marker_color=color,
                     marker_line=dict(color="white", width=2), customdata=rows[[count, "with_direction"]],
                     text=[f"{v:.0f}%" if v >= INSIDE_LABEL_MIN else "" for v in rows[column]], textposition="inside", insidetextanchor="middle",
-                    textfont=dict(color="white" if color == BENEFIT else INK, size=11),
+                    textfont=dict(color=INK if color == BOTH else "white", size=11),
                     hovertemplate="%{y}<br>" + name + ": %{x:.1f}% (%{customdata[0]} / %{customdata[1]})<extra></extra>")
     for area, n, none in zip(rows["area"], rows["with_direction"], rows["none"]):
         fig.add_annotation(x=1.01, xref="paper", y=area, text=f"n={n} <span style='color:{MUTED}'>(+{none} {say('none')})</span>",
@@ -103,7 +120,7 @@ def framing_chart(table, title, say):
 
 
 def change_color(change, flat):
-    """Orange when the share rose by more than `flat` points, slate when it fell by more, grey otherwise."""
+    """Ochre when the share rose by more than `flat` points, blue when it fell by more, grey otherwise."""
     return UP if change > flat else DOWN if change < -flat else FLAT
 
 

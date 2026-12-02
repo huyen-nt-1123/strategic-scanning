@@ -104,9 +104,14 @@ of the category table come from trends.py's file.
 The dashboard draws its charts with plotly. By default the plotly script is
 loaded from the internet (--plotly-js cdn); with --plotly-js inline it is
 copied into the file (about 4 MB), so the page works offline. Its look follows
-the "Architectural Ledger" design system (DESIGN.md at the vault root): Manrope
-headings, Inter text (loaded from Google Fonts, system fonts when offline),
-layers of background colour instead of borders, numbers right-aligned.
+the "Civic Sage" design system (civic_sage_design_system.md in this folder):
+Crimson Pro titles, PT Sans text, PT Mono numbers (loaded from Google Fonts,
+system fonts when offline), warm paper background, white cards with a thin
+outline, a left rail linking to each section (hidden on narrow screens),
+big numbers coloured by meaning (benefit green, harm terracotta, weak signals
+ochre), numbers right-aligned. Dark mode follows the computer's setting, or the
+button at the top (the choice is remembered by the browser); the charts then
+take the dark colours of report_charts.DARK.
 
 Most wording for readers (section titles, chart titles, captions, legend and
 axis names, one-line explanations of each table, column headings, the plain
@@ -135,6 +140,7 @@ Examples:
 
 import argparse
 import html
+import json
 import os
 import re
 from pathlib import Path
@@ -815,80 +821,139 @@ def build_dashboard(ctx, plotly_js):
                (f"{recent:.0f}", L.say("text", "chip_per_month", before=f"{baseline:.0f}", **V)),
                (f"{d['benefit']:.0f}%", L.say("text", "chip_benefit")), (f"{d['harm']:.0f}%", L.say("text", "chip_harm")),
                (f"{d['both']:.0f}%", L.say("text", "chip_both")), (f"{len(ctx['weak'])}", L.say("text", "chip_signals"))]
-    metric_html = "".join(f"<div class='metric'><span class='value'>{html.escape(v)}</span><span class='label'>{html.escape(t)}</span></div>" for v, t in metrics)
+    tones = ["", "", "positive", "risk", "", "trending"]  # colour of each big number: benefit green, harm terracotta, weak signals ochre
+    metric_html = "".join(f"<div class='metric {tone}'><span class='value'>{html.escape(v)}</span><span class='label'>{html.escape(t)}</span></div>"
+                          for (v, t), tone in zip(metrics, tones))
     title = L.say("text", "dashboard_title")
+    about = L.say("text", "disclaimer_title")
+    dark_map = json.dumps({k.lower(): v for k, v in charts.DARK.items()})  # light colour -> dark colour, for the script at the end of the page
+    nav = "".join(f"<a href='#{key}'>{html.escape(L.say('chart', key))}</a>" for key in SECTIONS) + f"<a href='#about'>{html.escape(about)}</a>"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}, {ctx['date']}</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=PT+Mono&family=PT+Sans:wght@400;700&display=swap">
 <style>
-/* "Architectural Ledger": layers of background colour instead of borders, sharp corners, charcoal ink, Manrope headings, Inter data. */
-:root {{ --surface: #f8f9ff; --low: #eff4ff; --card: #ffffff; --highest: #d3e4fe; --ink: #0b1c30; --muted: #444748;
-  --outline: #c4c7c7; --head: Manrope, Inter, system-ui, sans-serif; --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }}
+/* "Civic Sage": warm paper surfaces, forest-sage anchors, white cards with a 1px outline, 12px corners, Crimson Pro titles, PT Sans text, PT Mono numbers. */
+:root {{ --surface: #F6FBF3; --low: #F1F5ED; --container: #EBEFE8; --high: #E5E9E2; --card: #FFFFFF; --variant: #DBE5E0;
+  --ink: #181D18; --muted: #404945; --outline: #707975; --line: #BFC9C4; --primary: #0E5244; --primary-soft: #2D6A5B;
+  --positive: #006C49; --risk: #A7382B; --trending: #8D4F00; --trending-soft: #FFDCC0;
+  --head: "Crimson Pro", Georgia, serif; --body: "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "PT Mono", ui-monospace, Menlo, monospace;
+  --fast: 120ms ease-out; --enter: 260ms cubic-bezier(.2, 0, 0, 1); --shadow: rgba(24, 29, 24, .08); color-scheme: light; }}
+/* Dark mode: the design system's dark tokens; cards on surface-container, the page one step darker. */
+:root[data-theme="dark"] {{ --surface: #101510; --low: #181D18; --container: #262B26; --high: #313631; --card: #1C211C; --variant: #404945;
+  --ink: #DFE4DC; --muted: #BFC9C4; --outline: #89938F; --line: #404945; --primary: #95D3C0; --primary-soft: #2D6A5B;
+  --positive: #6FDBA8; --risk: #FFB4A8; --trending: #FFB877; --trending-soft: #6C3B00; --shadow: rgba(0, 0, 0, .4); color-scheme: dark; }}
 * {{ box-sizing: border-box; }}
+html {{ scroll-behavior: smooth; }}
 body {{ margin: 0; background: var(--surface); color: var(--ink); font: 14px/1.5 var(--body); }}
-a {{ color: var(--ink); text-decoration-color: var(--outline); text-underline-offset: 3px; }} a:hover {{ text-decoration-color: var(--ink); }}
-.wrap {{ max-width: 1360px; margin: 0 auto; padding: 0 28px; }}
-header {{ padding: 36px 0 20px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; }}
-.titles {{ flex: 1 1 560px; }}
-.eyebrow {{ font: 600 11.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }}
-h1 {{ margin: 6px 0 8px; font: 800 clamp(1.8rem, 3vw, 2.6rem)/1.1 var(--head); letter-spacing: -.02em; }}
-.objective {{ margin: 0; font-size: 15px; color: var(--muted); max-width: 760px; }}
-.jump {{ font: 600 12px var(--body); color: var(--muted); }}
-.metrics {{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: var(--low); margin-bottom: 20px; }}
-.metric {{ background: var(--card); padding: 14px 18px; }}
-.metric .value {{ display: block; font: 700 2rem/1.15 var(--head); font-variant-numeric: tabular-nums; }}
-.metric .label {{ display: block; font: 500 12px var(--body); color: var(--muted); }}
-main {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }}
-.card {{ background: var(--card); padding: 18px 20px 14px; border-radius: 2px; min-width: 0; }}
-.card h2 {{ margin: 0; font: 700 17px/1.3 var(--head); }}
-.sub {{ margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }}
-.read, .note {{ margin: 0 0 10px; font-size: 12.5px; color: var(--muted); max-width: 820px; }}
-details {{ margin-top: 10px; background: var(--low); padding: 8px 14px; border-radius: 2px; }}
-summary {{ cursor: pointer; font: 600 11.5px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }}
+a {{ color: var(--primary); text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color var(--fast); }}
+a:hover {{ text-decoration-color: var(--primary); }}
+.shell {{ display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1600px; margin: 0 auto; }}
+nav {{ position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 16px; border-right: 1px solid var(--line); background: var(--low); }}
+.brand {{ display: block; margin: 0 8px 20px; font: 600 20px/1.2 var(--head); color: var(--primary); text-decoration: none; }}
+nav a:not(.brand) {{ display: block; padding: 8px 10px; margin-bottom: 2px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.3;
+  border-left: 3px solid transparent; transition: background var(--fast), color var(--fast); }}
+nav a:not(.brand):hover {{ background: var(--container); color: var(--ink); }}
+nav a.active {{ background: var(--variant); color: var(--primary); font-weight: 700; border-left-color: var(--primary); }}
+.content {{ min-width: 0; max-width: 1360px; padding: 0 24px 48px; }}
+header {{ padding: 40px 0 24px; display: flex; gap: 24px; align-items: flex-start; }} .titles {{ flex: 1; min-width: 0; }}
+.theme {{ flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--primary); font: 700 13px/20px var(--body); cursor: pointer; transition: background var(--fast); }}
+.theme:hover {{ background: var(--container); }} .theme .icon {{ font-size: 16px; line-height: 1; }}
+.tag {{ display: inline-block; padding: 4px 12px; border-radius: 9999px; background: var(--variant); color: var(--primary); font: 700 12px/16px var(--body); letter-spacing: .2px; }}
+h1 {{ margin: 14px 0 10px; font: 600 44px/48px var(--head); letter-spacing: -.5px; color: var(--ink); max-width: 1100px; text-wrap: balance; }}
+.objective {{ margin: 0; font-size: 16px; line-height: 24px; color: var(--muted); max-width: 780px; }}
+.metrics {{ display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }}
+.metric {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; border-top: 4px solid var(--primary-soft); }}
+.metric.positive {{ border-top-color: var(--positive); }} .metric.risk {{ border-top-color: var(--risk); }} .metric.trending {{ border-top-color: var(--trending); }}
+.metric .value {{ display: block; font: 600 36px/44px var(--head); font-variant-numeric: tabular-nums; color: var(--primary); }}
+.metric.positive .value {{ color: var(--positive); }} .metric.risk .value {{ color: var(--risk); }} .metric.trending .value {{ color: var(--trending); }}
+.metric .label {{ display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }}
+main {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }}
+.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 20px 16px; min-width: 0; scroll-margin-top: 16px;
+  transition: box-shadow var(--enter); }}
+.card:hover {{ box-shadow: 0 8px 24px var(--shadow); }}
+.card h2 {{ margin: 0; font: 600 26px/32px var(--head); color: var(--ink); }}
+.sub {{ margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }}
+.read, .note {{ margin: 0 0 10px; font-size: 13px; color: var(--muted); max-width: 820px; }}
+details {{ margin-top: 12px; background: var(--low); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--container); }}
+summary {{ cursor: pointer; font: 700 13px/20px var(--body); color: var(--primary); transition: color var(--fast); }}
+summary:hover {{ color: var(--primary-soft); }}
 details[open] summary {{ margin-bottom: 8px; }}
-details details {{ background: var(--card); margin-top: 6px; }} details details summary {{ text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--ink); }}
-h4 {{ margin: 16px 0 4px; font: 700 13.5px var(--head); }}
-.scroll {{ overflow-x: auto; }} .signals {{ overflow-y: auto; margin-top: 12px; }}
-table {{ border-collapse: separate; border-spacing: 0 2px; font-size: 12.5px; width: 100%; }}
-th {{ text-align: left; font: 600 11.5px var(--body); color: var(--muted); padding: 6px 10px; vertical-align: bottom; position: sticky; top: 0; background: var(--card); }}
+details details {{ background: var(--card); margin-top: 8px; }} details details summary {{ font-weight: 400; color: var(--ink); }}
+h4 {{ margin: 18px 0 4px; font: 700 15px/20px var(--body); color: var(--ink); }}
+.scroll {{ overflow-x: auto; }} .signals {{ overflow-y: auto; margin-top: 14px; border: 1px solid var(--container); border-radius: 8px; }}
+table {{ border-collapse: collapse; font-size: 13px; width: 100%; }}
+th {{ text-align: left; font: 700 12px/16px var(--body); letter-spacing: .2px; color: var(--muted); padding: 8px 10px; vertical-align: bottom;
+  position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); }}
 details th {{ background: var(--low); }}
-td {{ padding: 7px 10px; vertical-align: top; }}
-tbody tr:nth-child(odd) td {{ background: rgba(211, 228, 254, .35); }} tbody tr:hover td {{ background: var(--highest); }}
-th.num, td.num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-.signals td:first-child {{ font-weight: 600; white-space: nowrap; }} .signals td:nth-child(2), .signals td:nth-child(3) {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}
-.about {{ margin-top: 40px; background: var(--low); padding: 36px 0 56px; }}
-.about h2 {{ margin: 0 0 12px; font: 700 1.25rem var(--head); }} .about p {{ max-width: 900px; color: var(--muted); margin: 0 0 10px; }}
-.about details {{ background: var(--card); }}
-dl {{ display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; font-size: 13px; }} dt {{ font-weight: 600; }} dd {{ margin: 0; color: var(--muted); }}
-@media (max-width: 1000px) {{ .card {{ grid-column: 1 / -1 !important; }} .metrics {{ grid-template-columns: repeat(3, 1fr); }} }}
-@media (max-width: 600px) {{ .wrap {{ padding: 0 14px; }} .metrics {{ grid-template-columns: repeat(2, 1fr); }} }}
+td {{ padding: 7px 10px; vertical-align: top; border-bottom: 1px solid var(--container); }}
+tbody tr:nth-child(even) td {{ background: var(--low); }} tbody tr:hover td {{ background: var(--variant); }}
+th.num, td.num {{ text-align: right; white-space: nowrap; }} td.num {{ font: 13px/18px var(--mono); }}
+.signals td:first-child {{ font-weight: 700; white-space: nowrap; color: var(--trending); }}
+.signals td:nth-child(2), .signals td:nth-child(3) {{ white-space: nowrap; font: 13px/18px var(--mono); }}
+.about {{ margin-top: 48px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 12px; padding: 28px 32px 24px; scroll-margin-top: 16px; }}
+.about h2 {{ margin: 0 0 12px; font: 600 28px/34px var(--head); }} .about p {{ max-width: 900px; color: var(--muted); margin: 0 0 12px; font-size: 15px; line-height: 23px; }}
+dl {{ display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; font-size: 13px; }} dt {{ font-weight: 700; }} dd {{ margin: 0; color: var(--muted); }}
+footer {{ margin-top: 24px; font-size: 12px; color: var(--outline); }}
+@media (max-width: 1199px) {{ .shell {{ grid-template-columns: 1fr; }} nav {{ display: none; }} .card {{ grid-column: 1 / -1 !important; }}
+  .metrics {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
+@media (max-width: 767px) {{ .content {{ padding: 0 16px 32px; }} main {{ gap: 16px; }} h1 {{ font-size: 32px; line-height: 36px; letter-spacing: -.25px; }}
+  .metrics {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }} .card h2 {{ font-size: 22px; line-height: 28px; }} }}
+@media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; }} html {{ scroll-behavior: auto; }} }}
 </style></head><body>
-<div class="wrap">
+<div class="shell">
+<nav aria-label="Sections"><a class="brand" href="#top">{html.escape(L.say('text', 'dashboard_eyebrow').split(' · ')[0])}</a>{nav}</nav>
+<div class="content" id="top">
   <header><div class="titles">
-    <span class="eyebrow">{html.escape(L.say('text', 'dashboard_eyebrow'))} · {ctx['latest']:%d %B %Y}</span>
+    <span class="tag">{html.escape(L.say('text', 'dashboard_eyebrow'))} {ctx['latest']:%d %B %Y}</span>
     <h1>{html.escape(title)}</h1>
     <p class="objective">{html.escape(L.say('text', 'dashboard_objective'))}</p></div>
-    <a class="jump" href="#about">{html.escape(L.say('text', 'disclaimer_title'))} ↓</a>
+    <button class="theme" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">☾</span><span class="name">Dark mode</span></button>
   </header>
   <div class="metrics">{metric_html}</div>
   <main>{''.join(cards)}</main>
+  <section class="about" id="about">
+    <h2>{html.escape(about)}</h2>
+    <p>{html.escape(SOURCE_BIAS)} {html.escape(evidence_note(ctx['items'], L))}</p>
+    <p>{html.escape(L.explain('section', 'about', **V))} {html.escape(key_numbers(ctx))} {html.escape(new_sentence(ctx))}</p>
+    <details><summary>{html.escape(L.say('section', 'glossary'))}</summary><dl>{glossary}</dl></details>
+    {''.join(f"<details><summary>{html.escape(t)}</summary><p class='note'>{html.escape(n)}</p><div class='scroll'>{b}</div></details>" for t, n, b in more)}
+  </section>
 </div>
-<section class="about" id="about"><div class="wrap">
-  <h2>{html.escape(L.say('text', 'disclaimer_title'))}</h2>
-  <p>{html.escape(SOURCE_BIAS)} {html.escape(evidence_note(ctx['items'], L))}</p>
-  <p>{html.escape(L.explain('section', 'about', **V))} {html.escape(key_numbers(ctx))} {html.escape(new_sentence(ctx))}</p>
-  <details><summary>{html.escape(L.say('section', 'glossary'))}</summary><dl>{glossary}</dl></details>
-  {''.join(f"<details><summary>{html.escape(t)}</summary><p class='note'>{html.escape(n)}</p><div class='scroll'>{b}</div></details>" for t, n, b in more)}
-</div></section>
+</div>
 <script>
 // plotly measures each chart when it is drawn; resize once the fonts and the grid are final
-window.addEventListener("load", () => document.querySelectorAll(".plotly-graph-div").forEach(d => Plotly.Plots.resize(d)));
+window.addEventListener("load", () => {{ document.querySelectorAll(".plotly-graph-div").forEach(d => Plotly.Plots.resize(d)); paint(); }});
+// dark mode: swap each chart colour for its dark step (report_charts.DARK), keeping the light version to swap back
+const DARK = {dark_map};
+const swap = text => text.replace(/#[0-9a-f]{{6}}\\b|"white"/gi, c => {{ const d = DARK[c.replace(/"/g, "").toLowerCase()]; return d ? (c[0] === '"' ? `"${{d}}"` : d) : c; }});
+function paint() {{
+  const dark = document.documentElement.dataset.theme === "dark", button = document.querySelector(".theme");
+  button.setAttribute("aria-pressed", dark); button.querySelector(".icon").textContent = dark ? "☀" : "☾";
+  button.querySelector(".name").textContent = dark ? "Light mode" : "Dark mode";
+  document.querySelectorAll(".plotly-graph-div").forEach(d => {{
+    d.light ??= [JSON.stringify(d.data), JSON.stringify(d.layout)];
+    Plotly.react(d, ...d.light.map(t => JSON.parse(dark ? swap(t) : t)));
+  }});
+}}
+document.querySelector(".theme").addEventListener("click", () => {{
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next; localStorage.setItem("theme", next); paint();
+}});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {{
+  if (!localStorage.getItem("theme")) {{ document.documentElement.dataset.theme = e.matches ? "dark" : "light"; paint(); }}
+}});
+// highlight in the left rail the section being read
+const links = new Map([...document.querySelectorAll("nav a[href^='#']")].map(a => [a.getAttribute("href").slice(1), a]));
+const spy = new IntersectionObserver(entries => entries.forEach(e => {{ if (e.isIntersecting) {{ links.forEach(a => a.classList.remove("active")); links.get(e.target.id)?.classList.add("active"); }} }}),
+  {{ rootMargin: "-20% 0px -70% 0px" }});
+document.querySelectorAll("main .card, #about").forEach(el => spy.observe(el));
 </script>
 </body></html>
 """
-
 
 def main():
     """Read the options and inputs, build the report and the dashboard, optionally save the snapshot, print a summary."""
