@@ -48,3 +48,21 @@ time,collector,status,target,message
 2026-12-02 21:56:45,run_scan,done,risks,exit code 0 in 4 s
 2026-12-02 21:57:34,run_scan,done,report,exit code 0 in 49 s
 2026-12-02 21:57:34,run_scan,skipped,analyst_note,analyst_note.py not written yet
+2026-12-07 18:26:49,news,done,,"127 new, 4116 total, 0 rejected, 0 failed"
+2026-12-07 18:26:49,run_scan,done,news,exit code 0 in 18 s
+2026-12-07 18:27:05,academic,failed,"https://api.openalex.org/works {'filter': 'from_publication_date:2022-11-01,title_and_abstract.search:(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot OR ""conversational agent"") AND (""young children"" OR preschool OR kindergarten OR ""early child",401 Client Error: Unauthorized for url: https://api.openalex.org/works?filter=from_publication_date%3A2022-11-01%2Ctitle_and_abstract.search%3A%28%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+ChatGPT+OR+%22large+language+model%22+OR+chatbot+OR+%22conversational+agent%22%29+AND+%28%22young+children%22+OR+preschool+OR+kindergarten+OR+%22early+childhood%22+OR+toddler+OR+infant%29&sort=publication_date%3Adesc&per-page=200&page=1&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%
+2026-12-07 18:27:21,academic,failed,"https://api.openalex.org/works {'filter': 'from_publication_date:2022-11-01,title_and_abstract.search:(""generative AI"" OR ""generative artificial intelligence"" OR ChatGPT OR ""large language model"" OR chatbot) AND (""primary school"" OR ""elementary school"")', 'sort': 'publication_date:desc', 'per-page':",401 Client Error: Unauthorized for url: https://api.openalex.org/works?filter=from_publication_date%3A2022-11-01%2Ctitle_and_abstract.search%3A%28%22generative+AI%22+OR+%22generative+artificial+intelligence%22+OR+ChatGPT+OR+%22large+language+model%22+OR+chatbot%29+AND+%28%22primary+school%22+OR+%22elementary+school%22%29&sort=publication_date%3Adesc&per-page=200&page=1&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cabstract_inverted_index%2Ctype%2Cis_retracted&api_key=***
+2026-12-07 18:27:36,academic,failed,"https://api.openalex.org/works {'filter': 'from_publication_date:2022-11-01,title_and_abstract.search:(""AI toy"" OR ""smart toy"" OR ""AI companion"" OR ""AI-powered toy"") AND (children OR child OR kids)', 'sort': 'publication_date:desc', 'per-page': 200, 'page': 1, 'select': 'id,doi,display_name,publicat",401 Client Error: Unauthorized for url: https://api.openalex.org/works?filter=from_publication_date%3A2022-11-01%2Ctitle_and_abstract.search%3A%28%22AI+toy%22+OR+%22smart+toy%22+OR+%22AI+companion%22+OR+%22AI-powered+toy%22%29+AND+%28children+OR+child+OR+kids%29&sort=publication_date%3Adesc&per-page=200&page=1&select=id%2Cdoi%2Cdisplay_name%2Cpublication_date%2Cabstract_inverted_index%2Ctype%2Cis_retracted&api_key=***
+2026-12-07 18:27:36,academic,done,OpenAlex,"0 new rows, 0 skipped, 3 queries with failures, 0 queries capped"
+2026-12-07 18:27:38,academic,done,PubMed,"0 new rows, 0 skipped, 0 queries with failures, 0 queries capped"
+2026-12-07 18:27:48,academic,done,arXiv,"1 new rows, 0 skipped, 0 queries with failures, 0 queries capped"
+2026-12-07 18:27:48,run_scan,done,academic,exit code 0 in 59 s
+2026-12-07 18:28:20,policy,done,,"281 new rows, 124 new dropped, 0 failed searches; dropped items: 0 no readable date, 218 dated outside window, 0 no link, 0 source not a listed institution site; 8 windows at the 100-item cap"
+2026-12-07 18:28:20,run_scan,done,policy,exit code 0 in 32 s
+2026-12-07 18:28:41,run_scan,done,clean,exit code 0 in 21 s
+2026-12-07 18:28:55,run_scan,done,categorize,exit code 0 in 14 s
+2026-12-07 18:30:28,run_scan,done,cluster,exit code 0 in 93 s
+2026-12-07 18:31:13,run_scan,done,trends,exit code 0 in 45 s
+2026-12-07 18:31:15,run_scan,done,risks,exit code 0 in 3 s
+2026-12-07 18:31:40,run_scan,done,report,exit code 0 in 24 s
+2026-12-07 18:31:40,run_scan,skipped,analyst_note,analyst_note.py not written yet
