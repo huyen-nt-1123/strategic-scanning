@@ -1,0 +1,5 @@
+kind,unit,topic_label,items_baseline,items_recent,share_baseline,share_recent,change,ratio,p_value,q_value,status,source_types_recent,n_source_types_recent,first_seen,example_title,months_recent
+topic,40_design_marketing_childrens_ai,known categories,3,8,0.21,1.74,1.53,8.17,0.0015,0.8421,up,peer_reviewed; policy; preprint,3,2023-04-03,Protective-Design Pre-Emption in Child-Facing Generative AI,3
+term,children data,,0,5,0.0,0.91,0.91,,0.0011,0.7976,new in recent window,news; peer_reviewed,2,2023-12-21,Chinese AI Toy Exposes 13 Million Private Conversations and Children’s Data,3
+term,new york,,6,7,0.39,1.01,0.62,2.58,0.0288,1.0,up,news; peer_reviewed; policy,3,2023-01-12,How New York Parents Pushed AI Out of Kindergarten,3
+term,child safety,,10,9,0.49,1.14,0.65,2.34,0.0349,1.0,up,news; peer_reviewed,2,2023-02-03,Colin Jost Sparks Audience Backlash on Saturday Night Live With AI Toy Joke About Child Safety,3

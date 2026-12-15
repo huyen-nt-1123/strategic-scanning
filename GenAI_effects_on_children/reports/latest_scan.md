@@ -1,6 +1,6 @@
-# Scan 2026-12-06: 60 new items, 0 new weak signals
+# Scan 2026-12-14: 67 new items, 3 new weak signals
 
-Compared with the snapshot of 2026-12-02.
+Compared with the snapshot of 2026-12-06.
 
 | Step | Script | Status | Note |
 | --- | --- | --- | --- |
@@ -15,4 +15,4 @@ Compared with the snapshot of 2026-12-02.
 | report | `report.py` | done |  |
 | analyst_note | `analyst_note.py` | skipped | analyst_note.py not written yet |
 
-Report: `reports/2026-12-06.md`. Dashboard: `reports/dashboard.html`.
+Report: `reports/2026-12-14.md`. Dashboard: `reports/dashboard.html`.
